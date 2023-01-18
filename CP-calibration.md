@@ -61,6 +61,10 @@ For state D, the value is calculated as a sequence of the difference B-C and C-D
 | C-D   | (1948 + 1636) / 2    | 1792 mV       |
 | D     | 1792 - (2100 - 1792) | 1484 mV       |
 
+When the calculated values are displayed on the graph, they should have a linear course.
+
+![CP simulation C](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/cp-cal-graph.png)
+
 From these values `board.cfg` will look like this:
 
 ```bash

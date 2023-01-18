@@ -18,7 +18,7 @@ Wire `CP_OUT` is connected to the EV, `CP_SENS` is connected to ESP32 adc.
 ![CP sensing circuit](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/cp-sens-circuit.png)
 
 For this circuit there is simulation with EV side.
-Because EVSE state detection is performed only on high voltage, a DC power supply can be used in the simulation.
+Because state detection is performed only on high voltage, a DC power supply can be used in the simulation.
 
 **State A**
 

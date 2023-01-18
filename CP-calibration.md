@@ -6,7 +6,7 @@ Next table descibe J1772 specification pilot states. ([source](https://www.ti.co
 | State | High voltage | Low voltage | Frequency | Resistance |
 |-------|--------------|-------------|-----------|------------|
 | A     | 12 V         | N/A         | N/A       | N/A        |
-| B     | 9 V          | -12 V       | 1 kHz     | 2.74 kΩ    |
+| B     | 9 V          | - 12 V      | 1 kHz     | 2.74 kΩ    |
 | C     | 6 V          | - 12V       | 1 kHz     | 882 Ω      |
 | D     | 3 V          | - 12V       | 1 kHz     | 246 Ω      |
 | E     | 0 V          | 0 V         | N/A       |            |

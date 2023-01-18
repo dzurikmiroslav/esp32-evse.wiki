@@ -1,7 +1,7 @@
 Control pilot calibration is performed by setting the right `PILOT_DOWN_TRESHOLD_X` values in `board.cfg`.
 These values are used for detection EVSE states and diode short error.
 
-Next table descibe J1772 specification pilot states.
+Next table descibe J1772 specification pilot states. ([source](https://www.ti.com/lit/ug/tidub87/tidub87.pdf))
 
 | State | High voltage | Low voltage | Frequency | Resistance |
 |-------|--------------|-------------|-----------|------------|
@@ -12,7 +12,7 @@ Next table descibe J1772 specification pilot states.
 | E     | 0 V          | 0 V         | N/A       |            |
 | F     | N/A          | -12 V       | N/A       |            |
 
-On following example, sensing CP voltage is provided by voltage divider with shift (R2, R4, R6).
+On following example circuit, sensing CP voltage is provided by voltage divider with shift (R2, R4, R6).
 Wire `CP_OUT` is connected to the EV, `CP_SENS` is connected to ESP32 adc.
 
 ![CP sensing circuit](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/cp-sens-circuit.png)
@@ -40,3 +40,37 @@ For this circuit there is simulation with EV side:
 For diode short detection, just detect -6V in the lower voltage. 
 
 ![CP simulation negative](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/cp-sim-neg.png)
+
+In next table is measured values for EV states.
+
+| State       | ADC voltage |
+|-------------|-------------|
+| A           | 2560 mV     |
+| B           | 2251 mV     |
+| C           | 1948 mV     |
+| D           | 1636 mV     |
+| Low voltage | 728 mV      |
+
+Next, calculate midpoint voltage between states, that will be used as down threshold.
+For state D, the value is calculated as a sequence of the difference B-C and C-D.
+
+| State | Calculation          | Down treshold |
+|-------|----------------------|---------------|
+| A-B   | (2560 + 2251) / 2    | 2406 mV       |
+| B-C   | (2251 + 1948) / 2    | 2100 mV       |
+| C-D   | (1948 + 1636) / 2    | 1792 mV       |
+| D     | 1792 - (2100 - 1792) | 1484 mV       |
+
+From these values `board.cfg` will look like this:
+
+```bash
+PILOT_DOWN_TRESHOLD_12=2406
+PILOT_DOWN_TRESHOLD_9=2100
+PILOT_DOWN_TRESHOLD_6=1792
+PILOT_DOWN_TRESHOLD_3=1484
+PILOT_DOWN_TRESHOLD_N12=728
+```
+
+**Note**
+When designing a new voltage divider, remember the ESP32 adc [_suggested range_](https://docs.espressif.com/projects/esp-idf/en/v4.4.3/esp32/api-reference/peripherals/adc.html#_CPPv425adc1_config_channel_atten14adc1_channel_t11adc_atten_t).
+(adc is configured for attenuation 11dB)

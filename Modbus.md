@@ -9,7 +9,7 @@ Modbus RTU can be set in serial settings, any serial interface (UART, RS-485) ca
 
 ![Serial settings](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/web-settings-serial.png "Serial settings")
 
-## Table of Modbus registers
+### Table of Modbus registers
 
 | Register Address | Number Of Registers | Access | Description | Representation |
 |---|---|---|---|---|

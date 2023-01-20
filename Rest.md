@@ -1,5 +1,3 @@
-# REST API
-
 > Version 1.0
 
 REST API are listening on port 80.

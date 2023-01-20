@@ -1,5 +1,3 @@
-# Board config
-
 Board config file is named _board.cfg_ is stored on _cfg_ partition. 
 During flashing there is option _BOARD_CONFIG_DEPLOY_ for deploy config and option _BOARD_CONFIG_ say which config will be deployed.
 This is required only first time, or after changing configuratrion.

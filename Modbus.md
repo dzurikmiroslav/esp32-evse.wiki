@@ -33,18 +33,19 @@ Modbus RTU can be set in serial settings, any serial interface (UART, RS-485) ca
 | 215 | 2 | R | L3 current in mA | uint32 |
 | 300 | 1 | R/W | Socket outlet (enabled=1, disabled=0) | uint16 |
 | 301 | 1 | R/W | RCM (enabled=1, disabled=0) | uint16 |
-| 302 | 1 | R/W | Require authorization to start charging (enabled=1, disabled=0) | uint16 |
-| 303 | 1 | R/W | Default charging current in A*10, stored in NVS | uint16 |
-| 304 | 2 | R/W | Default session consumption limit in Ws, stored in NVS | uint32 |
-| 306 | 2 | R/W | Default session elapsed time limit in s, stored in NVS | uint32 |
-| 308 | 1 | R/W | Default session underpower limit in W, stored in NVS | uint16 |
-| 309 | 1 | R/W | Socket lock operating time in ms | uint16 |
-| 310 | 1 | R/W | Socket lock break time in ms | uint16 |
-| 311 | 1 | R/W | Socket lock detection (unlock_high=0, locked_high=1) | uint16 |
-| 312 | 1 | R/W | Socket lock retry count | uint16 |
-| 313 | 1 | R/W | Energy meter mode (NONE=0, CUR=1, CUR_VLT=2, PULSE=3) | uint16 |
-| 314 | 1 | R/W | Energy meter voltage in V, when is not measured | uint16 |
-| 315 | 1 | R/W | Energy meter pulse amount in Wh | uint16 |
+| 302 | 1 | R/W | Temperature threshold in dg.C | uint16 |
+| 303 | 1 | R/W | Require authorization to start charging (enabled=1, disabled=0) | uint16 |
+| 304 | 1 | R/W | Default charging current in A*10, stored in NVS | uint16 |
+| 305 | 2 | R/W | Default session consumption limit in Ws, stored in NVS | uint32 |
+| 307 | 2 | R/W | Default session elapsed time limit in s, stored in NVS | uint32 |
+| 309 | 1 | R/W | Default session underpower limit in W, stored in NVS | uint16 |
+| 310 | 1 | R/W | Socket lock operating time in ms | uint16 |
+| 311 | 1 | R/W | Socket lock break time in ms | uint16 |
+| 312 | 1 | R/W | Socket lock detection (unlock_high=0, locked_high=1) | uint16 |
+| 313 | 1 | R/W | Socket lock retry count | uint16 |
+| 314 | 1 | R/W | Energy meter mode (NONE=0, CUR=1, CUR_VLT=2, PULSE=3) | uint16 |
+| 315 | 1 | R/W | Energy meter voltage in V, when is not measured | uint16 |
+| 316 | 1 | R/W | Energy meter pulse amount in Wh | uint16 |
 | 400 | 2 | R | Uptime in s | uint32 |
 | 402 | 16 | R | App version | char[16] |
 | 418 | 1 | W | Restart (value 1 must be written) | uint16 |

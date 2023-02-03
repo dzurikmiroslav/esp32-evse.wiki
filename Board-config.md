@@ -20,16 +20,16 @@ All board configs are stored in [_cfg_](https://github.com/dzurikmiroslav/esp32-
 | BUTTION_WIFI_GPIO               | WiFi button gpio                              | uint32                   |
 | PILOT_PWM_GPIO                  | CP pwm generator gpio                         | uint32                   |
 | PILOT_ADC_CHANNEL               | CP sensing adc channel                        | uint32                   |
-| PILOT_DOWN_TRESHOLD_12          | A state high voltage down treshold in mV      | uint16                   |
-| PILOT_DOWN_TRESHOLD_9           | B state high voltage down treshold in mV      | uint16                   |
-| PILOT_DOWN_TRESHOLD_6           | C state high voltage down treshold in mV      | uint16                   |
-| PILOT_DOWN_TRESHOLD_3           | D state high voltage down treshold in mV      | uint16                   |
-| PILOT_DOWN_TRESHOLD_N12         | B,C,D state low voltage treshold in mV        | uint16                   |
+| PILOT_DOWN_THRESHOLD_12          | A state high voltage down threshold in mV      | uint16                   |
+| PILOT_DOWN_THRESHOLD_9           | B state high voltage down threshold in mV      | uint16                   |
+| PILOT_DOWN_THRESHOLD_6           | C state high voltage down threshold in mV      | uint16                   |
+| PILOT_DOWN_THRESHOLD_3           | D state high voltage down threshold in mV      | uint16                   |
+| PILOT_DOWN_THRESHOLD_N12         | B,C,D state low voltage threshold in mV        | uint16                   |
 | PROXIMITY                       | Has PP detection                              | bool                     |
 | PROXIMITY_ADC_CHANNEL           | PP sensing adc channel                        | uint32                   |
-| PROXIMITY_DOWN_TRESHOLD_13      | Cable 13A down treshold                       | uint16                   |
-| PROXIMITY_DOWN_TRESHOLD_20      | Cable 20A down treshold                       | uint16                   |
-| PROXIMITY_DOWN_TRESHOLD_32      | Cable 32A down treshold                       | uint16                   |
+| PROXIMITY_DOWN_THRESHOLD_13      | Cable 13A down threshold                       | uint16                   |
+| PROXIMITY_DOWN_THRESHOLD_20      | Cable 20A down threshold                       | uint16                   |
+| PROXIMITY_DOWN_THRESHOLD_32      | Cable 32A down threshold                       | uint16                   |
 | AC_RELAY_GPIO                   | AC relay gpio for controlling mains contactor | uint32                   |
 | SOCKET_LOCK                     | Has socket lock                               | bool                     |
 | SOCKET_LOCK_A_GPIO              |                                               | uint32                   |
@@ -56,8 +56,6 @@ All board configs are stored in [_cfg_](https://github.com/dzurikmiroslav/esp32-
 | AUX_2_GPIO                      |                                               | bool                     |
 | AUX_3                           |                                               | bool                     |
 | AUX_3_GPIO                      |                                               | bool                     |
-| TEMP_SENSOR                     | Temperature sensor                            | bool                     |
-| TEMP_SENSOR_GPIO                | Temperature sensor gpio                       | uint32                   |
 | SERIAL_1                        | Type of serial                                | enum(none, uart, rs485)  |
 | SERIAL_1_NAME                   | Name of serial                                | chart[16]                |
 | SERIAL_1_RXD_GPIO               | Serial rx gpio                                | uint32                   |
@@ -73,5 +71,9 @@ All board configs are stored in [_cfg_](https://github.com/dzurikmiroslav/esp32-
 | SERIAL_3_RXD_GPIO *             | Serial rx gpio                                | uint32                   |
 | SERIAL_3_TXD_GPIO *             | Serial tx gpio                                | uint32                   |
 | SERIAL_3_RTS_GPIO *             | Serial rts gpio                               | uint32                   |
+| ONEWIRE                         | Has onewire bus                               | bool                     |
+| ONEWIRE_GPIO                    | Onewire bus gpio                              | uint32                   |
+| ONEWIRE_TEMP_SENSOR             | Has temperature sensor on onewire             | bool                     |
+
 
 **Note** Serial 3 is available only on MCU that have more than two uarts.

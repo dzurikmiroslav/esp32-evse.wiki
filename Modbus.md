@@ -44,9 +44,8 @@ Modbus RTU can be set in serial settings, any serial interface (UART, RS-485) ca
 | 311 | 1 | R/W | Socket lock break time in ms | uint16 |
 | 312 | 1 | R/W | Socket lock detection (unlock_high=0, locked_high=1) | uint16 |
 | 313 | 1 | R/W | Socket lock retry count | uint16 |
-| 314 | 1 | R/W | Energy meter mode (NONE=0, CUR=1, CUR_VLT=2, PULSE=3) | uint16 |
+| 314 | 1 | R/W | Energy meter mode (DUMMY_1P=0, DUMMY_3P=1, CUR=2, CUR_VLT=3) | uint16 |
 | 315 | 1 | R/W | Energy meter voltage in V, when is not measured | uint16 |
-| 316 | 1 | R/W | Energy meter pulse amount in Wh | uint16 |
 | 400 | 2 | R | Uptime in s | uint32
 | 402 | 1 | R | Low temperature in dg.C*100 | int16 |
 | 403 | 1 | R | High temperature in dg.C*100 | int16 |

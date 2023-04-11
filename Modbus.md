@@ -14,18 +14,18 @@ Modbus RTU can be set in serial settings, any serial interface (UART, RS-485) ca
 | Register Address | Number Of Registers | Access | Description | Representation |
 |---|---|---|---|---|
 | 100 | 1 | R | EVSE state (A=0, B=1, C=2, D=3, E=4, F=5) | uint16 |
-| 101 | 2 | R | EVSE error number (NONE=0, PILOT_FAULT=1, DIODE_SHORT=2, LOCK_FAULT=3, UNLOCK_FAULT=4, RCM_TRIGGERED=5, RCM_SELFTEST_FAULT=6) | uint32 |
+| 101 | 2 | R | EVSE error bits | uint32 |
 | 103 | 1 | R/W | Charging enabled (enabled=1, disabled=0) | uint16 |
 | 104 | 1 | R | Pending auhorization before start charging, when authorization is required (1 when pending otherwise 0) | uint16 |
 | 105 | 1 | R/W | Charging current in A*10 | uint16 |
-| 106 | 2 | R/W | Consumption limit in Ws | uint32 |
+| 106 | 2 | R/W | Consumption limit in Wh | uint32 |
 | 108 | 2 | R/W | Charging time limit in s | uint32 |
 | 110 | 1 | R/W | Underpower limit in W | uint16 |
 | 111 | 1 | W | Authorize to start charging when is pending (value 1 must be written) | uint16 |
 | 200 | 1 | R | Charging power in W | uint16 |
 | 201 | 2 | R | Session time in s | uint32 |
 | 203 | 2 | R | Charging time in s | uint32 |
-| 205 | 2 | R | Consumption in Ws | uint32 |
+| 205 | 2 | R | Consumption in Wh | uint32 |
 | 207 | 2 | R | L1 voltage in mV | uint32 |
 | 209 | 2 | R | L2 voltage in mV | uint32 |
 | 211 | 2 | R | L3 voltage in mV | uint32 |
@@ -37,7 +37,7 @@ Modbus RTU can be set in serial settings, any serial interface (UART, RS-485) ca
 | 302 | 1 | R/W | Temperature threshold in dg.C | uint16 |
 | 303 | 1 | R/W | Require authorization to start charging (enabled=1, disabled=0) | uint16 |
 | 304 | 1 | R/W | Default charging current in A*10, stored in NVS | uint16 |
-| 305 | 2 | R/W | Default consumption limit in Ws, stored in NVS | uint32 |
+| 305 | 2 | R/W | Default consumption limit in Wh, stored in NVS | uint32 |
 | 307 | 2 | R/W | Default charging time limit in s, stored in NVS | uint32 |
 | 309 | 1 | R/W | Default underpower limit in W, stored in NVS | uint16 |
 | 310 | 1 | R/W | Socket lock operating time in ms | uint16 |

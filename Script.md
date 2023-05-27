@@ -70,3 +70,13 @@ Use with `import board_config`. This module providing values from `board.cfg`.
 | serial_3 | Type of serial 2 (int), possible values as `serial_1` |
 | onewire | Has onewire bus (bool) |
 | onewire_temp_sensor | Has temperature sensor on onewire (bool) |
+
+## `aux` module
+
+Use with `import aux`. This module providing access to AUX.
+
+| Function | Description |
+|---|---|
+| aux.write | Set digital output (string)(bool) |
+| aux.read | Get digital input (string)(bool) |
+| aux.analog_read | Get analog input (string)(real) |

@@ -19,10 +19,34 @@ Use with `import evse`. Root level module, for controlling charging controller.
 | evse.charging_time | Get session time in s (int) |
 | evse.consumption | Get consumption in Wh (int) |
 | evse.voltage | Get voltages in V (list real) |
-| evse.current | Get currnent in A (list real) |
+| evse.current | Get current in A (list real) |
 | evse.add_driver | Add driver (driver) |
 | evse.remove_driver | Remove driver (driver) |
 | evse.delay | Delay for given ms (int) |
+
+### Driver
+
+Driver is object instance which has predefined event methods there is no super class from creating driver. 
+
+* `loop`: called every script task loop, approx 50ms
+* `every_100ms`: called every 100ms
+* `every_250ms`: called every 250ms
+* `every_1s`: called every second
+
+Example:
+```berry
+import evse
+import aux
+
+class MyDriver
+  def every_1s()
+    evse.set_enabled(aux.read('IN1'))
+  end
+end
+
+var driver = MyDriver()
+evse.add_driver(driver)
+```
 
 ## `board_config` module
 
@@ -46,21 +70,3 @@ Use with `import board_config`. This module providing values from `board.cfg`.
 | serial_3 | Type of serial 2 (int), possible values as `serial_1` |
 | onewire | Has onewire bus (bool) |
 | onewire_temp_sensor | Has temperature sensor on onewire (bool) |
-
-
-```berry
-import evse
-import aux
-
-
-class MyDriver
-  def every_1s()
-    
-    evse.log(aux.read('IN1'))
-  end
-end
-
-var d = MyDriver()
-
-evse.add_driver(d)
-```

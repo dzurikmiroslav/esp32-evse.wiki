@@ -13,7 +13,7 @@ Modbus RTU can be set in serial settings, any serial interface (UART, RS-485) ca
 
 | Register Address | Number Of Registers | Access | Description | Representation |
 |---|---|---|---|---|
-| 100 | 1 | R | EVSE state (A=0, B=1, C=2, D=3, E=4, F=5) | uint16 |
+| 100 | 1 | R | EVSE state (A, B0, B1, C0, C1, D0, D1, E, F) | char[2] |
 | 101 | 2 | R | EVSE error bits | uint32 |
 | 103 | 1 | R/W | Charging enabled (enabled=1, disabled=0) | uint16 |
 | 104 | 1 | R | Pending auhorization before start charging, when authorization is required (1 when pending otherwise 0) | uint16 |

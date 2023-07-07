@@ -21,8 +21,8 @@
 | GND    | Ground                                 | System ground                            |
 | 12V    | 12V                                    |                                          |
 | OUT1   | Low side output 1                      |                                          |
-| OUT2   | Low side output 1                      |                                          |
-| OUT3   | Low side output 1                      |                                          |
+| OUT2   | Low side output 2                      |                                          |
+| OUT3   | Low side output 3                      |                                          |
 | OUT4   | High side output 1                     |                                          |
 | IN1    | Digital input 1                        |                                          |
 | IN2    | Digital input 2                        |                                          |

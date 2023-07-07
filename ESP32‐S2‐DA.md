@@ -7,9 +7,6 @@
 ### Buttons
 
 ### Led`s
-Here is a simple footnote[^1]. With some additional text after it.
-
-[^1]: My reference.
 
 
 ### Terminals
@@ -31,14 +28,14 @@ Here is a simple footnote[^1]. With some additional text after it.
 | IN2    | Digital input 2                        |
 | IN3    | Analog input 3                         |
 | GND    | Ground                                 |
-| DATA   | 1-Wire bus[^1]                  |
+| DATA   | 1-Wire bus [<sup>1</sup>](#ter1)       |
 | 5V     | 5V power supply                        |
 | 12V    | 12V power supply                       |
-| A+     | RS-485 A+ pin     [^2]                 |
-| B-     | RS-485 B- pin      [^2]                |
+| A+     | RS-485 A+ pin [<sup>2</sup>](#ter2)    |
+| B-     | RS-485 B- pin [<sup>2</sup>](#ter2)    |
 | UART   | UART serial bus (with 5V power supply) |
 | AR_RLY | Relay output for AC contactor          |
-| PE     | Protective Earth[^1]            |
+| PE     | Protective Earth [<sup>3</sup>](#ter3) |
 | N      | Neutral                                |
 | L      | Line                                   |
 | L1     | L1 voltage sensing                     |
@@ -49,4 +46,6 @@ Here is a simple footnote[^1]. With some additional text after it.
 | CT3    | L3 current transformer                 |
 | RCM    | Residual current monitor (RCM14-01)    |
 
-[^1]: My footnote
+<a id="ter1">1: 1-Wire bus for external temperature sensor DS18B20</a>
+<a id="ter2">2: RS-485 bus with 120Ω terminator resistor</a>
+<a id="ter3">3: Contected to GND</a>

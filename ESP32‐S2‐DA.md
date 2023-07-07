@@ -44,4 +44,4 @@
 | CT1    | L1 current transformer                 |                                          |
 | CT2    | L2 current transformer                 |                                          |
 | CT3    | L3 current transformer                 |                                          |
-| RCM    | Residual current monitor (RCM14-01)    |                                          |
+| RCM    | Residual current monitor     |          RCM14-01                                |

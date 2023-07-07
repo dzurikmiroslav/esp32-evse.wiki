@@ -36,12 +36,12 @@
 | UART   | UART serial bus (with 5V power supply) |                                          |
 | AR_RLY | Relay output for AC contactor          |                                          |
 | PE     | Protective Earth                       | Contected to system ground               |
-| N      | Neutral                                |                                          |
-| L      | Line                                   |                                          |
-| L1     | L1 voltage sensing                     |                                          |
-| L2     | L2 voltage sensing                     |                                          |
-| L3     | L3 voltage sensing                     |                                          |
+| N      | Neutral                                | Neutral conductor, power grid            |
+| L      | Line                                   | Phase, power grid                        |
+| L1     | L1 voltage input                       |                                          |
+| L2     | L2 voltage input                       |                                          |
+| L3     | L3 voltage input                       |                                          |
 | CT1    | L1 current transformer                 |                                          |
 | CT2    | L2 current transformer                 |                                          |
 | CT3    | L3 current transformer                 |                                          |
-| RCM    | Residual current monitor     |          RCM14-01                                |
+| RCM    | Residual current monitor               | RCM14-01                                 |

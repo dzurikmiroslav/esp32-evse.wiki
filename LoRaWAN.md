@@ -4,7 +4,7 @@ For communication over LoRaWAN network I used Dragino RS485-LN (Modbus to LoRaWA
 Dragino configuration
 
 ```AT
-AT+TDC=600000
+AT+TDC=60000
 AT+DECRYPT=0
 AT+MBFUN=0
 AT+BAUDR=9600

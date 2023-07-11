@@ -1,5 +1,6 @@
 # ESP32-S2 DIY ALPHA
 
+## Desciption
 
 ![Pinout](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-terminals.png)
 
@@ -56,3 +57,13 @@
 | CT2    | L2 current transformer                 |                                          |
 | CT3    | L3 current transformer                 |                                          |
 | RCM    | Residual current monitor               | RCM14-01                                 |
+
+## Connection examples
+
+## With socket outlet
+
+![Wiring socket outlet](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-wiring-lock.png)
+
+## With fixed cable
+
+![Wiring fixed cable](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-wiring-cable.png)

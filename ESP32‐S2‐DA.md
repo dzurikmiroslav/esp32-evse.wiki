@@ -1,6 +1,5 @@
 # ESP32-S2 DIY ALPHA
 
-## Pinout
 
 ![Pinout](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-terminals.png)
 

@@ -36,16 +36,17 @@ Modbus RTU can be set in serial settings, any serial interface (UART, RS-485) ca
 | 301 | 1 | R/W | RCM (enabled=1, disabled=0) | uint16 |
 | 302 | 1 | R/W | Temperature threshold in dg.C | uint16 |
 | 303 | 1 | R/W | Require authorization to start charging (enabled=1, disabled=0) | uint16 |
-| 304 | 1 | R/W | Default charging current in A*10, stored in NVS | uint16 |
-| 305 | 2 | R/W | Default consumption limit in Wh, stored in NVS | uint32 |
-| 307 | 2 | R/W | Default charging time limit in s, stored in NVS | uint32 |
-| 309 | 1 | R/W | Default underpower limit in W, stored in NVS | uint16 |
-| 310 | 1 | R/W | Socket lock operating time in ms | uint16 |
-| 311 | 1 | R/W | Socket lock break time in ms | uint16 |
-| 312 | 1 | R/W | Socket lock detection (unlock_high=0, locked_high=1) | uint16 |
-| 313 | 1 | R/W | Socket lock retry count | uint16 |
-| 314 | 1 | R/W | Energy meter mode (DUMMY_1P=0, DUMMY_3P=1, CUR=2, CUR_VLT=3) | uint16 |
-| 315 | 1 | R/W | Energy meter voltage in V, when is not measured | uint16 |
+| 304 | 1 | R/W | Max charging current in A, stored in NVS | uint16 |
+| 305 | 1 | R/W | Default charging current in A*10, stored in NVS | uint16 |
+| 306 | 2 | R/W | Default consumption limit in Wh, stored in NVS | uint32 |
+| 308 | 2 | R/W | Default charging time limit in s, stored in NVS | uint32 |
+| 310 | 1 | R/W | Default underpower limit in W, stored in NVS | uint16 |
+| 311 | 1 | R/W | Socket lock operating time in ms | uint16 |
+| 312 | 1 | R/W | Socket lock break time in ms | uint16 |
+| 313 | 1 | R/W | Socket lock detection (unlock_high=0, locked_high=1) | uint16 |
+| 314 | 1 | R/W | Socket lock retry count | uint16 |
+| 315 | 1 | R/W | Energy meter mode (DUMMY_1P=0, DUMMY_3P=1, CUR=2, CUR_VLT=3) | uint16 |
+| 316 | 1 | R/W | Energy meter voltage in V, when is not measured | uint16 |
 | 400 | 2 | R | Uptime in s | uint32
 | 402 | 1 | R | Low temperature in dg.C*100 | int16 |
 | 403 | 1 | R | High temperature in dg.C*100 | int16 |

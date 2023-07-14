@@ -14,14 +14,11 @@ The dimensions of the board are 150x122 mm, designed to fit into the UM122 enclo
 
 
 ### LEDs
-| Name | Meaning  | Color | Description                                                                                                                                                                  |
-|------|----------|-------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| WIFI | WiFi     | Blue  | off - no WiFi connection <br/> on - connected to WiFi <br/> flashing (on/off 100/900ms) - Started WiFi AP <br/> flashing (on/off 1900/100ms) - WiFi AP has client connection |
-| CHR  | Charging | Green | off - no vehicle conected <br/> flashing - vehicle connected but not charging <br/> on - vehicle charging                                                                    |
-| ERR  | Error    | Red   | off - no error <br/> on - is in error state                                                                                                                                  |
-
-
-   
+| Name | Meaning  | Color | Description                                                                                                                                   |
+|------|----------|-------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| WIFI | WiFi     | Blue  | on - connected to WiFi <br/> flashing (on/off 100/900ms) - Started WiFi AP <br/> flashing (on/off 1900/100ms) - WiFi AP has client connection |
+| CHR  | Charging | Green | flashing - vehicle connected but not charging <br/> on - vehicle charging                                                                     |
+| ERR  | Error    | Red   | on - is in error state (E) <br/> flashing - is in not available state (F)                                                                     |
 
 ### Terminals
 

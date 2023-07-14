@@ -4,6 +4,8 @@
 
 ![Pinout](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-terminals.png)
 
+The dimensions of the board are 150x122 mm, designed to fit into the UM122 enclosure.
+
 ### Buttons
 | Name  | Meaning                                              | Note          |
 |-------|------------------------------------------------------|---------------|
@@ -11,7 +13,7 @@
 | RESET | Restart controller                                   | ESP en pin    |
 
 
-### Led`s
+### LEDs
 | Name | Meaning  | Color | Description                                                                                                                                                                  |
 |------|----------|-------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | WIFI | WiFi     | Blue  | off - no WiFi connection <br/> on - connected to WiFi <br/> flashing (on/off 100/900ms) - Started WiFi AP <br/> flashing (on/off 1900/100ms) - WiFi AP has client connection |
@@ -76,10 +78,10 @@ Residual Current Monitor (RCM) is optional, if is not available it must be disab
 
 ![Wiring socket outlet](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-wiring-lock.png)
 
-Set **Max charging current** to the value of the circuit breaker that protects the EVSE.
+Set `Max charging current` to the value of the circuit breaker that protects the EVSE.
 
 ## With fixed cable
 
 ![Wiring fixed cable](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-wiring-cable.png)
 
-Set **Max charging current** to the lower value of the circuit breaker that protects the EVSE or cable maximum current.
+Set `Max charging current` to the lower value of the circuit breaker that protects the EVSE or cable maximum current.

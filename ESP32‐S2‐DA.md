@@ -1,5 +1,3 @@
-# ESP32-S2 DIY ALPHA
-
 ## Desciption
 
 ![Pinout](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-terminals.png)
@@ -71,14 +69,27 @@ When you have current transformers and voltages connection, can be set `Energy m
 
 Residual Current Monitor (RCM) is optional, if is not available it must be disabled in settings.
 
-## With socket outlet
+### With socket outlet
 
 ![Wiring socket outlet](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-wiring-lock.png)
 
 Set `Max charging current` to the value of the circuit breaker that protects the EVSE.
 
-## With fixed cable
+### With fixed cable
 
 ![Wiring fixed cable](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-wiring-cable.png)
 
 Set `Max charging current` to the lower value of the circuit breaker that protects the EVSE or cable maximum current.
+
+## Wallbox build
+
+Placed in standard plastic electrical box (300x400x200mm). Based on connection with socket outlet with additional features:
+
+* Low tariff enable input
+* RCM
+* Nextion display NX4827P043-011C-Y
+* Dragino LoraWAN module
+
+![Wallbox](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-wallbox.jpg)
+
+Emergency stop button not wired yet...

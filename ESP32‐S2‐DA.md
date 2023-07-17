@@ -65,7 +65,7 @@ CT1 - CT3 are current transformers for measuring charging current, they are opti
 
 When you have setup without current transformers and voltages connection set `Energy meter Type` to `Dummy single phase` or `Dummy three phase`, power will be calculated from actual charging current and provided `AC voltage`.
 
-When you have only current transformers, can be set `Energy meter Type` to _Current sensing_, power will be calculated from measured  current and provided `AC voltage`.
+When you have only current transformers, can be set `Energy meter Type` to `Current sensing`, power will be calculated from measured  current and provided `AC voltage`.
 
 When you have current transformers and voltages connection, can be set `Energy meter Type` to `Current and voltage sensing`, power will be calculated from measured current and voltage.
 

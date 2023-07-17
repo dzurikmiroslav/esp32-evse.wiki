@@ -16,12 +16,13 @@ Modbus RTU can be set in serial settings, any serial interface (UART, RS-485) ca
 | 100 | 1 | R | EVSE state (A, B0, B1, C0, C1, D0, D1, E, F) | char[2] |
 | 101 | 2 | R | EVSE error bits | uint32 |
 | 103 | 1 | R/W | Charging enabled (enabled=1, disabled=0) | uint16 |
-| 104 | 1 | R | Pending auhorization before start charging, when authorization is required (1 when pending otherwise 0) | uint16 |
-| 105 | 1 | R/W | Charging current in A*10 | uint16 |
-| 106 | 2 | R/W | Consumption limit in Wh | uint32 |
-| 108 | 2 | R/W | Charging time limit in s | uint32 |
-| 110 | 1 | R/W | Underpower limit in W | uint16 |
-| 111 | 1 | W | Authorize to start charging when is pending (value 1 must be written) | uint16 |
+| 104 | 1 | R/W | Charger available (available=1, available=0) | uint16 |
+| 105 | 1 | R | Pending authorization before start charging, when authorization is required (1 when pending otherwise 0) | uint16 |
+| 106 | 1 | R/W | Charging current in A*10 | uint16 |
+| 107 | 2 | R/W | Consumption limit in Wh | uint32 |
+| 109 | 2 | R/W | Charging time limit in s | uint32 |
+| 111 | 1 | R/W | Underpower limit in W | uint16 |
+| 112 | 1 | W | Authorize to start charging when is pending (value 1 must be written) | uint16 |
 | 200 | 1 | R | Charging power in W | uint16 |
 | 201 | 2 | R | Session time in s | uint32 |
 | 203 | 2 | R | Charging time in s | uint32 |

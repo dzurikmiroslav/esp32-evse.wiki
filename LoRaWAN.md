@@ -1,6 +1,11 @@
 For communication over LoRaWAN network I used Dragino RS485-LN (Modbus to LoRaWAN Converter).
 
-Dragino configuration
+## EVSE configuration
+
+Set RS-485 serial interface type for modbus mode, and baud rate: 9600, data bits: 8, stop bits: 1, parity: disable.
+(You can set your own configuration parameters, but don't forget to set equal: AT+BAUDR, AT+PARITY, AT+DATABIT, AT+STOPBIT settings in Dragino)
+
+## Dragino configuration
 
 ```AT
 AT+TDC=60000
@@ -28,7 +33,10 @@ AT+DATACUT4=13,2,4~7+10~11
 AT+CMDDL4=0
 ```
 
-TTN payload decoder
+## The Things Network
+
+After sucesffuly added Dragino to your app, set JavaScript payload decoder:
+
 ```js
 function decodeUplink(input) {
   function uint32(idx) {

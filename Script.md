@@ -80,3 +80,15 @@ Use with `import aux`. This module providing access to AUX.
 | aux.write | Set digital output (string)(bool) |
 | aux.read | Get digital input (string)(bool) |
 | aux.analog_read | Get analog input (string)(real) |
+
+## `mqtt_client` module
+
+Use with `import mqtt_client`. Module provide `mqtt_client` class with properties
+
+* `init`: constructor with signature`(uri: string [, user: string] [, password: string]])`
+* `deinit`: desctructor
+* `connect`: method with signature `(on_connect: closure)`
+* `connected`: boolean property
+* `publish`: method with signature `(topic: string, data: string [, qos: number = 1] [, retry: number = 0]])`
+* `set_on_message`: method with signature `(on_message: closure)`
+* `subscribe`: method with signature `(topic: string [, qos: number = 1])`

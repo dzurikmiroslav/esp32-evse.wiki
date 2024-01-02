@@ -133,6 +133,19 @@ This module providing access to MQTT broker. Not globally loaded, need require t
 | mqtt.client:unsubscribe  | `(topic: string):nil`                                                          | Unsubscribe from topic     |
 | mqtt.client:publish      | `(topic: string, data: string [, qos: number = 1] [, retry: number = 0]]):nil` | Publish message            |
 
+Example:
+```lua
+local mqtt = require("mqtt")
+
+local client = mqtt.client("mqtt://broker.hivemq.com:1883")
+
+client:setonconnect(function()
+ client:publish("test/message", "Connected!")
+end)
+
+client:connect()
+```
+
 ## `json` module
 This module JSON serialization & deserialization. Not globally loaded, need require this module.
 

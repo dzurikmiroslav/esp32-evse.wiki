@@ -165,3 +165,70 @@ local value = {
 }
 print(json.encode(value, true))
 ```
+
+## Complex example
+Here is example with two drivers, first handling emergency stop button, second sending telemetry data to thingsboard cloud.
+For better code readability, each driver is in its own script file, the main script `init.lua` imports them.
+
+File `/data/init.lua`:
+```lua
+evse.adddriver(require("emstop"))
+evse.adddriver(require("tb"))
+```
+
+Fili `/data/emstop.lua`:
+```lua
+local aux = require("aux")
+
+return {
+  every1s = function ()
+    local emstop = aux.read("IN2")
+    if not emstop ~= evse.getavailable() then
+      evse.setavailable(not emstop)
+    end
+  end
+}
+```
+
+File `/data/tb.lua`:
+```lua
+local mqtt = require("mqtt")
+local json = require("json")
+
+local client = mqtt.client("mqtt://demo.thingsboard.io:1883", "your password")
+
+client:setonconnect(function()
+  print("tb contected")
+end)
+
+client:connect()
+
+function send()
+  local payload = {}
+  local state = evse.getstate()
+  payload["session"] = (state >= evse.STATEB1 and state <= evse.STATED2) and 1 or 0
+  payload["charging"] = (state == evse.STATE_C2 or state == evse.STATE_D2) and 1 or 0
+  payload["enabled"] = evse.getenabled() and 1 or 0
+  payload["power"]  = evse.getpower()
+  payload["consumption"] = evse.getconsumption()
+  payload["voltageL1"], payload["voltageL2"], payload["voltageL3"] = evse.getvoltage()
+  payload["currentL1"], payload["currentL2"], payload["currentL3"] = evse.getcurrent()
+  payload["temperature"] = evse.gethightemperature()
+  payload["uptime"] = os.clock()
+
+  client:publish("v1/devices/me/telemetry", json.encode(payload))
+end
+
+local counter = 0
+
+return {
+  every1s = function ()
+    if counter == 60 then
+      send()
+      counter = 0
+    end
+    counter = counter + 1
+  end
+}
+
+```

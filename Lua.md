@@ -1,6 +1,6 @@
 Script capability allows custom functionality of controller, is based on [Lua](https://lua.org/).
 
-Script settings are in web interface, when you can enable/disable this feature and browsing print messages. 
+Script settings are in web interface, when you can enable/disable this feature and browsing print output. 
 In Files web interface, you can edit Lua sources. At startup file `/data/init.lua` will be executed.
 Lua sources also can be edited through WebDAV, just open in file browser url: `dav://<IP>/dav/data/`. I recommended this way, because you can use favorite Lua IDE...
 

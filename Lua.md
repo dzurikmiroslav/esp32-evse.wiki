@@ -103,6 +103,13 @@ This module providing values from `board.cfg`. Not globally loaded, need require
 | boardconfig.auxout                 | AUX digital output names (string array)                          |
 | boardconfig.auxain                 | AUX analog input names (string array)                            |
 
+Example:
+```lua
+local boardconfig = require("boardconfig")
+
+print("device name:", boardconfig.devicename)
+```
+
 ## `aux` module
 This module providing access to AUX. Not globally loaded, need require this module.
 
@@ -129,7 +136,19 @@ This module providing access to MQTT broker. Not globally loaded, need require t
 ## `json` module
 This module JSON serialization & deserialization. Not globally loaded, need require this module.
 
-| Function    | Signature                                      | Description                    |
-|-------------|------------------------------------------------|--------------------------------|
-| json.encode | `(table\|number\|boolean\|string\|nil):string` | Encode Lua value to JSON       |
-| json.decode | `(string):table\|number\|boolean\|string\|nil` | Decode from JSON to Lua value  |
+| Function    | Signature                                                           | Description                    |
+|-------------|---------------------------------------------------------------------|--------------------------------|
+| json.encode | `(table\|number\|boolean\|string\|nil[, formated: boolean]):string` | Encode Lua value to JSON       |
+| json.decode | `(string):table\|number\|boolean\|string\|nil`                      | Decode from JSON to Lua value  |
+
+Example:
+```lua
+local json = require("json")
+
+local value = {
+  num = 123,
+  str = "abc",
+  logical = true
+}
+print(json.encode(value, true))
+```

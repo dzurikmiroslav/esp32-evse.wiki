@@ -15,45 +15,46 @@ In addition to the standard Lua functionality, there is additional modules for c
 
 Root level module, for controlling charging controller. Globally loaded, not need require this module.
 
-| Constant                    | Value  | Description              |
-|-----------------------------|--------|--------------------------|
-| evse.STATEA                 | 0      | State A                  |
-| evse.STATEB1                | 1      | State B1                 |
-| evse.STATEB2                | 2      | State B2                 |
-| evse.STATEC1                | 3      | State C1                 |
-| evse.STATEC2                | 4      | State C2                 |
-| evse.STATED1                | 5      | State D1                 |
-| evse.STATED2                | 6      | State D2                 |
-| evse.STATEE                 | 7      | State E                  |
-| evse.STATEF                 | 8      | State F                  |
-| evse.ERRPILOTFAULTBIT       | 1 << 0 | Error pilot_fault        |
-| evse.ERRDIODESHORTBIT       | 1 << 1 | Error diode_short        |
-| evse.ERRLOCKFAULTBIT        | 1 << 2 | Error lock_fault         |
-| evse.ERRUNLOCKFAULTBIT      | 1 << 3 | Error unlock_fault       |
-| evse.ERRRCMTRIGGEREDBIT     | 1 << 4 | Error rcm_triggered      |
-| evse.ERRRCMSELFTESTFAULTBIT | 1 << 5 | Error rcm_selftest_fault |
-| evse.ERRTEMPERATUREHIGHBIT  | 1 << 6 | Error temperature_high   |
-| evse.ERRTEMPERATUREFAULTBIT | 1 << 7 | Error temperature_fault  |
+| Constant                    | Description              |
+|-----------------------------|--------------------------|
+| evse.STATEA                 | State A                  |
+| evse.STATEB1                | State B1                 |
+| evse.STATEB2                | State B2                 |
+| evse.STATEC1                | State C1                 |
+| evse.STATEC2                | State C2                 |
+| evse.STATED1                | State D1                 |
+| evse.STATED2                | State D2                 |
+| evse.STATEE                 | State E                  |
+| evse.STATEF                 | State F                  |
+| evse.ERRPILOTFAULTBIT       | Error pilot_fault        |
+| evse.ERRDIODESHORTBIT       | Error diode_short        |
+| evse.ERRLOCKFAULTBIT        | Error lock_fault         |
+| evse.ERRUNLOCKFAULTBIT      | Error unlock_fault       |
+| evse.ERRRCMTRIGGEREDBIT     | Error rcm_triggered      |
+| evse.ERRRCMSELFTESTFAULTBIT | Error rcm_selftest_fault |
+| evse.ERRTEMPERATUREHIGHBIT  | Error temperature_high   |
+| evse.ERRTEMPERATUREFAULTBIT | Error temperature_fault  |
 
-| Function                | Description                                                 |
-|-------------------------|-------------------------------------------------------------|
-| evse.getstate           | Get state (number), possible values `evse.STATE...`         |
-| evse.geterror           | Get error bits (number), possible values `evse.ERR...` bits |
-| evse.getenabled         | Get charging enabled (bool)                                 |
-| evse.setenabled         | Set charging enabled (bool)                                 |
-| evse.getavailable       | Get controller available (bool)                             |
-| evse.setavailable       | Set controller available (bool)                             |
-| evse.getchargingcurrent | Get charging current in A*10 (int)                          |
-| evse.setchargingcurrent | Set charging current in A*10 (int)                          |
-| evse.getpower           | Get charging power in W (int)                               |
-| evse.getchargingtime    | Get charging time in s (int)                                |
-| evse.getsessiontime     | Get session time in s (int)                                 |
-| evse.getconsumption     | Get consumption in Wh (int)                                 |
-| evse.getvoltage         | Get voltages in V (number, number, number)                  |
-| evse.getcurrent         | Get current in A (number, number, number)                   |
-| evse.getlowtemperature  | Get low temperature (number)                                |
-| evse.gethightemperature | Get high temperature (number)                               |
-| evse.adddriver          | Add driver (driver table)                                   |
+
+| Function                | Signature                 | Description                                        |
+|-------------------------|---------------------------|----------------------------------------------------|
+| evse.getstate           | `():number`               | Get state, possible values `evse.STATE...`         |
+| evse.geterror           | `():number`               | Get error bits, possible values `evse.ERR...` bits |
+| evse.getenabled         | `():boolean`              | Get charging enabled                               |
+| evse.setenabled         | `(boolean):nil`           | Set charging enabled                               |
+| evse.getavailable       | `():boolean`              | Get controller available                           |
+| evse.setavailable       | `(boolean):nil`           | Set controller available                           |
+| evse.getchargingcurrent | `():number`               | Get charging current in A*10                       |
+| evse.setchargingcurrent | `(number):nil`            | Set charging current in A*10                       |
+| evse.getpower           | `():number`               | Get charging power in W                            |
+| evse.getchargingtime    | `():number`               | Get charging time in s                             |
+| evse.getsessiontime     | `():number`               | Get session time in s                              |
+| evse.getconsumption     | `():number`               | Get consumption in Wh                              |
+| evse.getvoltage         | `():number,number,number` | Get voltages in V                                  |
+| evse.getcurrent         | `():number,number,number` | Get current in A                                   |
+| evse.getlowtemperature  | `():number`               | Get low temperature                                |
+| evse.gethightemperature | `():number`               | Get high temperature                               |
+| evse.adddriver          | `(table):nil`             | Add driver                                         |
 
 ### Driver
 Driver is table instance which has predefined event methods:
@@ -105,11 +106,11 @@ This module providing values from `board.cfg`. Not globally loaded, need require
 ## `aux` module
 This module providing access to AUX. Not globally loaded, need require this module.
 
-| Function       | Description                       |
-|----------------|-----------------------------------|
-| aux.write      | Set digital output (string)(bool) |
-| aux.read       | Get digital input (string)(bool)  |
-| aux.analogread | Get analog input (string)(int)    |
+| Function       | Signature          | Description              |
+|----------------|--------------------|--------------------------|
+| aux.write      | `(string):boolean` | Set digital output value |
+| aux.read       | `(string):boolean` | Get digital input value  |
+| aux.analogread | `(string):number`  | Get analog input value   |
 
 ## `mqtt` module
 This module providing access to MQTT broker. Not globally loaded, need require this module.
@@ -117,8 +118,8 @@ This module providing access to MQTT broker. Not globally loaded, need require t
 | Function                 | Signature                                                                      | Description                |
 |--------------------------|--------------------------------------------------------------------------------|----------------------------|
 | mqtt.client              | `(uri: string [, user: string] [, password: string]]):table`                   | Create mqtt client         |
-| mqtt.client:setonconnect | `(cb:function):nil`                                                            | Set on connect handler     |
-| mqtt.client:setonmessage | `(cb:function):nil`                                                            | Set on message handler     |
+| mqtt.client:setonconnect | `(function):nil`                                                            | Set on connect handler     |
+| mqtt.client:setonmessage | `(function):nil`                                                            | Set on message handler     |
 | mqtt.client:connect      | `():nil`                                                                       | Connects to the broker     |
 | mqtt.client:disconnect   | `():nil`                                                                       | Disconnect from the broker |
 | mqtt.client:subscribe    | `(topic: string [, qos: number = 1]):nil`                                      | Subscribe to topic         |

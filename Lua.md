@@ -5,11 +5,11 @@ In Files web interface, you can edit Lua sources. At startup file `/data/init.lu
 Lua sources also can be edited through WebDAV, just open in file browser url: `dav://<IP>/dav/data/`. I recommended this way, because you can use favorite Lua IDE...
 
 In addition to the standard Lua functionality, there is additional modules for controlling charging controller:
-* evse
-* boardconfig
-* aux
-* json
-* mqtt
+* [`evse`](#evse-module)
+* [`boardconfig`](#boardconfig-module)
+* [`aux`](#aux-module)
+* [`mqtt`](#mqtt-module)
+* [`json`](#json-module)
 
 ## `evse` module
 
@@ -58,10 +58,10 @@ Root level module, for controlling charging controller. Globally loaded, not nee
 
 ### Driver
 Driver is table instance which has predefined event methods:
-* loop: called every script task loop, approx 50ms
-* every100ms: called every 100ms
-* every250ms: called every 250ms
-* every1s: called every second
+* `loop`: called every script task loop, approx 50ms
+* `every100ms`: called every 100ms
+* `every250ms`: called every 250ms
+* `every1s`: called every second
 
 Example:
 ```lua
@@ -126,3 +126,10 @@ This module providing access to MQTT broker. Not globally loaded, need require t
 | mqtt.client:unsubscribe  | `(topic: string):nil`                                                          | Unsubscribe from topic     |
 | mqtt.client:publish      | `(topic: string, data: string [, qos: number = 1] [, retry: number = 0]]):nil` | Publish message            |
 
+## `json` module
+This module JSON serialization & deserialization. Not globally loaded, need require this module.
+
+| Function    | Signature                                      | Description                    |
+|-------------|------------------------------------------------|--------------------------------|
+| json.encode | `(table\|number\|boolean\|string\|nil):string` | Encode Lua value to JSON       |
+| json.decode | `(string):table\|number\|boolean\|string\|nil` | Decode from JSON to Lua value  |

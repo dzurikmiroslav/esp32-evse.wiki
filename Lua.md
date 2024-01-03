@@ -16,7 +16,7 @@ In addition to the standard Lua functionality, there is additional modules for c
 Root level module, for controlling charging controller. Globally loaded, not need require this module.
 
 | Constant                    | Description              |
-|-----------------------------|--------------------------|
+| --------------------------- | ------------------------ |
 | evse.STATEA                 | State A                  |
 | evse.STATEB1                | State B1                 |
 | evse.STATEB2                | State B2                 |
@@ -37,7 +37,7 @@ Root level module, for controlling charging controller. Globally loaded, not nee
 
 
 | Function                | Signature                 | Description                                        |
-|-------------------------|---------------------------|----------------------------------------------------|
+| ----------------------- | ------------------------- | -------------------------------------------------- |
 | evse.getstate           | `():number`               | Get state, possible values `evse.STATE...`         |
 | evse.geterror           | `():number`               | Get error bits, possible values `evse.ERR...` bits |
 | evse.getenabled         | `():boolean`              | Get charging enabled                               |
@@ -78,7 +78,7 @@ evse.adddriver(mydriver)
 This module providing values from `board.cfg`. Not globally loaded, need require this module.
 
 | Constant                      | Description                      |
-|-------------------------------|----------------------------------|
+| ----------------------------- | -------------------------------- |
 | boardconfig.ENERGYMETERNONE   | Energy meter none                |
 | boardconfig.ENERGYMETERCUR    | Energy meter current             |
 | boardconfig.ENERGYMETERCURVLT | Energy meter current and voltage |
@@ -87,7 +87,7 @@ This module providing values from `board.cfg`. Not globally loaded, need require
 | boardconfig.SERIALRS485       | Serial RS485                     |
 
 | Value                              | Description                                                      |
-|------------------------------------|------------------------------------------------------------------|
+| ---------------------------------- | ---------------------------------------------------------------- |
 | boardconfig.devicename             | Name of the device (string)                                      |
 | boardconfig.proximity              | Has PP detection (bool)                                          |
 | boardconfig.socketlock             | Has socket lock (bool)                                           |
@@ -114,7 +114,7 @@ print("device name:", boardconfig.devicename)
 This module providing access to AUX. Not globally loaded, need require this module.
 
 | Function       | Signature          | Description              |
-|----------------|--------------------|--------------------------|
+| -------------- | ------------------ | ------------------------ |
 | aux.write      | `(string):boolean` | Set digital output value |
 | aux.read       | `(string):boolean` | Get digital input value  |
 | aux.analogread | `(string):number`  | Get analog input value   |
@@ -123,10 +123,10 @@ This module providing access to AUX. Not globally loaded, need require this modu
 This module providing access to MQTT broker. Not globally loaded, need require this module.
 
 | Function                 | Signature                                                                      | Description                |
-|--------------------------|--------------------------------------------------------------------------------|----------------------------|
+| ------------------------ | ------------------------------------------------------------------------------ | -------------------------- |
 | mqtt.client              | `(uri: string [, user: string] [, password: string]]):table`                   | Create mqtt client         |
-| mqtt.client:setonconnect | `(function):nil`                                                            | Set on connect handler     |
-| mqtt.client:setonmessage | `(function):nil`                                                            | Set on message handler     |
+| mqtt.client:setonconnect | `(function):nil`                                                               | Set on connect handler     |
+| mqtt.client:setonmessage | `(function):nil`                                                               | Set on message handler     |
 | mqtt.client:connect      | `():nil`                                                                       | Connects to the broker     |
 | mqtt.client:disconnect   | `():nil`                                                                       | Disconnect from the broker |
 | mqtt.client:subscribe    | `(topic: string [, qos: number = 1]):nil`                                      | Subscribe to topic         |
@@ -149,10 +149,10 @@ client:connect()
 ## `json` module
 This module JSON serialization & deserialization. Not globally loaded, need require this module.
 
-| Function    | Signature                                                           | Description                    |
-|-------------|---------------------------------------------------------------------|--------------------------------|
-| json.encode | `(table\|number\|boolean\|string\|nil[, formated: boolean]):string` | Encode Lua value to JSON       |
-| json.decode | `(string):table\|number\|boolean\|string\|nil`                      | Decode from JSON to Lua value  |
+| Function    | Signature                                                           | Description                   |
+| ----------- | ------------------------------------------------------------------- | ----------------------------- |
+| json.encode | `(table\|number\|boolean\|string\|nil[, formated: boolean]):string` | Encode Lua value to JSON      |
+| json.decode | `(string):table\|number\|boolean\|string\|nil`                      | Decode from JSON to Lua value |
 
 Example:
 ```lua

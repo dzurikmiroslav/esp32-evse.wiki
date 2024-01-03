@@ -8,7 +8,7 @@ All board configs are stored in [_cfg_](https://github.com/dzurikmiroslav/esp32-
 ## File format
 
 | Key                             | Description                                   | Representation           |
-|---------------------------------|-----------------------------------------------|--------------------------|
+| ------------------------------- | --------------------------------------------- | ------------------------ |
 | DEVICE_NAME                     | Name of the device                            | char[32]                 |
 | LED_CHARGING                    | Has charging led                              | bool                     |
 | LED_CHARGING_GPIO               | Charging led gpio                             | uint32                   |
@@ -80,17 +80,17 @@ All board configs are stored in [_cfg_](https://github.com/dzurikmiroslav/esp32-
 | AUX_AIN_2_NAME                  | Analog input 2 name                           | bool                     |
 | AUX_AIN_2_ADC_CHANNEL           | Analog input 2 adc channel                    | uint32                   |
 | SERIAL_1                        | Type of serial                                | enum(none, uart, rs485)  |
-| SERIAL_1_NAME                   | Name of serial                                | char[16]                |
+| SERIAL_1_NAME                   | Name of serial                                | char[16]                 |
 | SERIAL_1_RXD_GPIO               | Serial rx gpio                                | uint32                   |
 | SERIAL_1_TXD_GPIO               | Serial tx gpio                                | uint32                   |
 | SERIAL_1_RTS_GPIO               | Serial rts gpio                               | uint32                   |
 | SERIAL_2                        | Type of serial                                | enum(none, uart, rs485)  |
-| SERIAL_2_NAME                   | Name of serial                                | char[16]                |
+| SERIAL_2_NAME                   | Name of serial                                | char[16]                 |
 | SERIAL_2_RXD_GPIO               | Serial rx gpio                                | uint32                   |
 | SERIAL_2_TXD_GPIO               | Serial tx gpio                                | uint32                   |
 | SERIAL_2_RTS_GPIO               | Serial rts gpio                               | uint32                   |
 | SERIAL_3 *                      | Type of serial                                | enum(none, uart, rs485)  |
-| SERIAL_3_NAME *                 | Name of serial                                | char[16]                |
+| SERIAL_3_NAME *                 | Name of serial                                | char[16]                 |
 | SERIAL_3_RXD_GPIO *             | Serial rx gpio                                | uint32                   |
 | SERIAL_3_TXD_GPIO *             | Serial tx gpio                                | uint32                   |
 | SERIAL_3_RTS_GPIO *             | Serial rts gpio                               | uint32                   |

@@ -4,11 +4,11 @@ These values are used for detection EVSE states and diode short error.
 Next table descibe J1772 specification pilot states. ([source](https://www.ti.com/lit/ug/tidub87/tidub87.pdf))
 
 | State | High voltage | Low voltage | Frequency | Resistance |
-|-------|--------------|-------------|-----------|------------|
+| ----- | ------------ | ----------- | --------- | ---------- |
 | A     | 12 V         | N/A         | N/A       | N/A        |
-| B     | 9 V          | - 12 V      | 1 kHz     | 2.74 kΩ    |
-| C     | 6 V          | - 12V       | 1 kHz     | 882 Ω      |
-| D     | 3 V          | - 12V       | 1 kHz     | 246 Ω      |
+| B     | 9 V          | - 12 V      | 1 kHz     | 2.74 kΩ    |
+| C     | 6 V          | - 12V       | 1 kHz     | 882 Ω      |
+| D     | 3 V          | - 12V       | 1 kHz     | 246 Ω      |
 | E     | 0 V          | 0 V         | N/A       |            |
 | F     | N/A          | -12 V       | N/A       |            |
 
@@ -45,7 +45,7 @@ For diode short detection, just detect -6V in the lower voltage.
 In next table is measured values for EV states.
 
 | State       | ADC voltage |
-|-------------|-------------|
+| ----------- | ----------- |
 | A           | 2560 mV     |
 | B           | 2251 mV     |
 | C           | 1948 mV     |
@@ -56,11 +56,11 @@ Next, calculate midpoint voltage between states, that will be used as down thres
 For state D, the value is calculated as a sequence of the difference B-C and C-D.
 
 | State | Calculation          | Down threshold |
-|-------|----------------------|---------------|
-| A-B   | (2560 + 2251) / 2    | 2406 mV       |
-| B-C   | (2251 + 1948) / 2    | 2100 mV       |
-| C-D   | (1948 + 1636) / 2    | 1792 mV       |
-| D     | 1792 - (2100 - 1792) | 1484 mV       |
+| ----- | -------------------- | -------------- |
+| A-B   | (2560 + 2251) / 2    | 2406 mV        |
+| B-C   | (2251 + 1948) / 2    | 2100 mV        |
+| C-D   | (1948 + 1636) / 2    | 1792 mV        |
+| D     | 1792 - (2100 - 1792) | 1484 mV        |
 
 When the calculated values are displayed on the graph, they should have a linear course.
 

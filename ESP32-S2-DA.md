@@ -6,14 +6,14 @@ The dimensions of the board are 150x122 mm, designed to fit into the UM122 enclo
 
 ### Buttons
 | Name  | Meaning                                              | Note          |
-|-------|------------------------------------------------------|---------------|
+| ----- | ---------------------------------------------------- | ------------- |
 | BOOT  | Activate WiFi AP, during restart enter flashing mode | ESP gpio0 pin |
 | RESET | Restart controller                                   | ESP en pin    |
 
 
 ### LEDs
 | Name | Meaning  | Color | Description                                                                                                                                   |
-|------|----------|-------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| ---- | -------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | WIFI | WiFi     | Blue  | on - connected to WiFi <br/> flashing (on/off 100/900ms) - Started WiFi AP <br/> flashing (on/off 1900/100ms) - WiFi AP has client connection |
 | CHR  | Charging | Green | flashing - vehicle connected but not charging <br/> on - vehicle charging                                                                     |
 | ERR  | Error    | Red   | on - is in error state (E) <br/> flashing - is in not available state (F)                                                                     |
@@ -21,7 +21,7 @@ The dimensions of the board are 150x122 mm, designed to fit into the UM122 enclo
 ### Terminals
 
 | Name   | Meaning                                | Note                                     |
-|--------|----------------------------------------|------------------------------------------|
+| ------ | -------------------------------------- | ---------------------------------------- |
 | B      | Detection of the locking actuator      |                                          |
 | R      | Control of the locking actuator        |                                          |
 | W      | Control of the locking actuator        |                                          |

@@ -26,7 +26,7 @@ To access variable in Nextion display, must be defined component with objname (v
 
 | Variable  | Description                                                                                              | Type   |
 | --------- | -------------------------------------------------------------------------------------------------------- | ------ |
-| state     | EVSE state (A=0, B=1, C=2, D=3, E=4, F=5)                                                                | number |
+| state     | EVSE state (A, B0, B1, C0, C1, D0, D1, E, F)                                                             | string |
 | en        | Charging enabled (enabled=1, disabled=0)                                                                 | number |
 | err       | Error bits                                                                                               | number |
 | pendAuth  | Pending authorization before start charging, when authorization is required (1 when pending otherwise 0) | number |

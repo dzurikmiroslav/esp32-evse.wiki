@@ -126,7 +126,7 @@ This module providing access to MQTT broker. Not globally loaded, need require t
 | ------------------------ | ------------------------------------------------------------------------------ | -------------------------- |
 | mqtt.client              | `(uri: string [, user: string] [, password: string]]):table`                   | Create mqtt client         |
 | mqtt.client:setonconnect | `(function):nil`                                                               | Set on connect handler     |
-| mqtt.client:setonmessage | `(function):nil`                                                               | Set on message handler     |
+| mqtt.client:setonmessage | `(function(topic: string, data: string):nil):nil`                              | Set on message handler     |
 | mqtt.client:connect      | `():nil`                                                                       | Connects to the broker     |
 | mqtt.client:disconnect   | `():nil`                                                                       | Disconnect from the broker |
 | mqtt.client:subscribe    | `(topic: string [, qos: number = 1]):nil`                                      | Subscribe to topic         |

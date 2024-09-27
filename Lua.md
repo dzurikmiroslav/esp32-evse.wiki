@@ -207,7 +207,7 @@ function send()
   local payload = {}
   local state = evse.getstate()
   payload["session"] = (state >= evse.STATEB1 and state <= evse.STATED2) and 1 or 0
-  payload["charging"] = (state == evse.STATE_C2 or state == evse.STATE_D2) and 1 or 0
+  payload["charging"] = (state == evse.STATEC2 or state == evse.STATED2) and 1 or 0
   payload["enabled"] = evse.getenabled() and 1 or 0
   payload["power"]  = evse.getpower()
   payload["consumption"] = evse.getconsumption()

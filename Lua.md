@@ -1,19 +1,79 @@
 Script capability allows custom functionality of controller, is based on [Lua](https://lua.org/).
 
 Script settings are in web interface, when you can enable/disable this feature and browsing print output. 
-In Files web interface, you can edit Lua sources. At startup file `/data/init.lua` will be executed.
-Lua sources also can be edited through WebDAV, just open in file browser url: `dav://<IP>/dav/data/`. I recommended this way, because you can use favorite Lua IDE...
+In Files web interface, you can edit Lua sources. At startup file `/usr/lua/init.lua` (or `/usr/lua/init.luac` if it's provided) will be executed.
+Lua sources also can be edited through WebDAV, just open in file browser url: `dav://<IP>/dav/usr/`. I recommended this way, because you can use favorite Lua IDE...
 
 In addition to the standard Lua functionality, there is additional modules for controlling charging controller:
+* [`component`](#component-module)
 * [`evse`](#evse-module)
 * [`boardconfig`](#boardconfig-module)
 * [`aux`](#aux-module)
 * [`mqtt`](#mqtt-module)
 * [`json`](#json-module)
 
+## `component` module
+
+This module provide core functionality for registering user components. Globally loaded, not need require this module.
+
+At start, only once ist called startup file (`/usr/lua/init.lua`), When you need write some functionally stuff, which is called periodically or on some event must be provided as component.
+Component is based on Lua coroutines and adds user friendly persistent configuration trought parameters. 
+Currently registered components are displayed in web interface, also with parameters form.
+
+| Function           | Signature     | Description             |
+|--------------------|---------------|-------------------------|
+| component.register | `(table):nil` | Register user component |
+
+### Component table definition
+
+| Key         | Signature                | Description                                                             |
+|-------------|--------------------------|-------------------------------------------------------------------------|
+| id          | `string`                 | Component unique id                                                     |
+| name        | `string`                 | Component name                                                          |
+| description | `string\|nil`            | Component description                                                   |
+| params      | `table\|nil`             | Parameters definition                                                   |
+| start       | `(table\|nil):coroutine` | Function where is created coroutine, argument is parameters value table |
+
+### Component parameter table definition
+
+| Key     | Signature                      | Description                                                         |
+|---------|--------------------------------|---------------------------------------------------------------------|
+| type    | `string`                       | Type of parameter, possible values: `"string"\|"number"\|"boolean"` |
+| name    | `string`                       | Parameter name                                                      |
+| default | `string\|number\|boolean\|nil` | Default value                                                       |
+
+Component example:
+
+```lua
+component.register({
+    id = "component1",
+    name = "Test component 1",
+    description = "The test component 1",
+    params = {
+        message = { type = "string", name = "Message", default = "Hello world!" }
+    },
+    start = function(params)
+        message = params.message
+        return coroutine.create(function()
+            while true do
+                print(message)
+                coroutine.yield(1000)
+            end
+        end)
+    end
+})
+```
+Created coroutine in `start` function may have infinity loop, but must be in it placed calling `coroutine.yield`.
+Paramter of `coroutine.yield` is optional number, which mean number of miliseconds wich coroutine is ommited from resumining.  
+No need to worry about started coroutine terminating, is terminated during script VM reloading or when user change component parameter values.
+
+This will looks like in web interface:
+
+![Script settings](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/web-settings-script.png "Script settings")
+
 ## `evse` module
 
-Root level module, for controlling charging controller. Globally loaded, not need require this module.
+Root level module, for controlling charging controller.
 
 | Constant                    | Description              |
 | --------------------------- | ------------------------ |
@@ -35,7 +95,6 @@ Root level module, for controlling charging controller. Globally loaded, not nee
 | evse.ERRTEMPERATUREHIGHBIT  | Error temperature_high   |
 | evse.ERRTEMPERATUREFAULTBIT | Error temperature_fault  |
 
-
 | Function                | Signature                 | Description                                        |
 | ----------------------- | ------------------------- | -------------------------------------------------- |
 | evse.getstate           | `():number`               | Get state, possible values `evse.STATE...`         |
@@ -54,27 +113,9 @@ Root level module, for controlling charging controller. Globally loaded, not nee
 | evse.getcurrent         | `():number,number,number` | Get current in A                                   |
 | evse.getlowtemperature  | `():number`               | Get low temperature                                |
 | evse.gethightemperature | `():number`               | Get high temperature                               |
-| evse.adddriver          | `(table):nil`             | Add driver                                         |
-
-### Driver
-Driver is table instance which has predefined event methods:
-* `loop`: called every script task loop, approx 50ms
-* `every100ms`: called every 100ms
-* `every250ms`: called every 250ms
-* `every1s`: called every second
-
-Example:
-```lua
-local mydriver = {
-  every1s = function()
-    evse.setenabled(aux.read("IN1"))
-  end
-}
-
-evse.adddriver(mydriver)
-```
 
 ## `boardconfig` module
+
 This module providing values from `board.cfg`. Not globally loaded, need require this module.
 
 | Constant                      | Description                      |
@@ -111,6 +152,7 @@ print("device name:", boardconfig.devicename)
 ```
 
 ## `aux` module
+
 This module providing access to AUX. Not globally loaded, need require this module.
 
 | Function       | Signature          | Description              |
@@ -120,6 +162,7 @@ This module providing access to AUX. Not globally loaded, need require this modu
 | aux.analogread | `(string):number`  | Get analog input value   |
 
 ## `mqtt` module
+
 This module providing access to MQTT broker. Not globally loaded, need require this module.
 
 | Function                 | Signature                                                                      | Description                |
@@ -147,6 +190,7 @@ client:connect()
 ```
 
 ## `json` module
+
 This module JSON serialization & deserialization. Not globally loaded, need require this module.
 
 | Function    | Signature                                                           | Description                   |
@@ -167,6 +211,7 @@ print(json.encode(value, true))
 ```
 
 ## Complex example
+
 Here is example with two drivers, first handling emergency stop button, second sending telemetry data to thingsboard cloud.
 For better code readability, each driver is in its own script file, the main script `init.lua` imports them.
 

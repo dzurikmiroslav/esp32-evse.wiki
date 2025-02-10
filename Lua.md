@@ -5,14 +5,15 @@ In Files web interface, you can edit Lua sources. At startup file `/usr/lua/init
 Lua sources also can be edited through WebDAV, just open in file browser url: `dav://<IP>/dav/usr/`. I recommended this way, because you can use favorite Lua IDE...
 
 In addition to the standard Lua functionality, there is additional modules for controlling charging controller:
-* [`component`](#component-module)
-* [`evse`](#evse-module)
-* [`boardconfig`](#boardconfig-module)
-* [`aux`](#aux-module)
-* [`mqtt`](#mqtt-module)
-* [`json`](#json-module)
+* [component](#component-module)
+* [evse](#evse-module)
+* [boardconfig](#boardconfig-module)
+* [aux](#aux-module)
+* [mqtt](#mqtt-module)
+* [json](#json-module)
+* [serial](#serial-module)
 
-## `component` module
+## Component module
 
 This module provide core functionality for registering user components. Globally loaded, not need require this module.
 
@@ -71,7 +72,7 @@ This will looks like in web interface:
 
 ![Script settings](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/web-settings-script.png "Script settings")
 
-## `evse` module
+## Evse module
 
 Root level module, for controlling charging controller.
 
@@ -114,7 +115,7 @@ Root level module, for controlling charging controller.
 | evse.getlowtemperature  | `():number`               | Get low temperature                                |
 | evse.gethightemperature | `():number`               | Get high temperature                               |
 
-## `boardconfig` module
+## Boardconfig module
 
 This module providing values from `board.cfg`. Not globally loaded, need require this module.
 
@@ -123,26 +124,24 @@ This module providing values from `board.cfg`. Not globally loaded, need require
 | boardconfig.ENERGYMETERNONE   | Energy meter none                |
 | boardconfig.ENERGYMETERCUR    | Energy meter current             |
 | boardconfig.ENERGYMETERCURVLT | Energy meter current and voltage |
-| boardconfig.SERIALNONE        | Serial none                      |
-| boardconfig.SERIALUART        | Serial UART                      |
-| boardconfig.SERIALRS485       | Serial RS485                     |
+| boardconfig.SERIALTYPENONE    | Serial type none                 |
+| boardconfig.SERIALTYPEUART    | Serial type UART                 |
+| boardconfig.SERIALTYPERS485   | Serial type RS485                |
 
-| Value                              | Description                                                      |
-| ---------------------------------- | ---------------------------------------------------------------- |
-| boardconfig.devicename             | Name of the device (string)                                      |
-| boardconfig.proximity              | Has PP detection (bool)                                          |
-| boardconfig.socketlock             | Has socket lock (bool)                                           |
-| boardconfig.rcm                    | Has residual current monitor (bool)                              |
-| boardconfig.energymeter            | Energy meter (int), possible values `boardconfig.ENERGYMETER...` |
-| boardconfig.energymeterthreephases | Is energy meter three phases (bool)                              |
-| boardconfig.serial1                | Type of serial 1 (int), possible values `boardconfig.SERIAL...`  |
-| boardconfig.serial2                | Type of serial 2 (int), possible values `boardconfig.SERIAL...`  |
-| boardconfig.serial3                | Type of serial 3 (int), possible values `boardconfig.SERIAL...`  |
-| boardconfig.onewire                | Has onewire bus (bool)                                           |
-| boardconfig.onewiretempsensor      | Has temperature sensor on onewire (bool)                         |
-| boardconfig.auxin                  | AUX digital input names (string array)                           |
-| boardconfig.auxout                 | AUX digital output names (string array)                          |
-| boardconfig.auxain                 | AUX analog input names (string array)                            |
+| Value                              | Description                                                                 |
+|------------------------------------|-----------------------------------------------------------------------------|
+| boardconfig.devicename             | Name of the device (string)                                                 |
+| boardconfig.proximity              | Has PP detection (boolean)                                                  |
+| boardconfig.socketlock             | Has socket lock (boolean)                                                   |
+| boardconfig.rcm                    | Has residual current monitor (boolean)                                      |
+| boardconfig.energymeter            | Energy meter (number), possible values `boardconfig.ENERGYMETER...`         |
+| boardconfig.energymeterthreephases | Is energy meter three phases (boolean)                                      |
+| boardconfig.serials                | Type of serials (number array), possible values `boardconfig.SERIALTYPE...` |
+| boardconfig.onewire                | Has onewire bus (boolean)                                                   |
+| boardconfig.temperaturesensor      | Has temperature sensor on onewire (boolean)                                 |
+| boardconfig.auxinputs              | AUX digital input names (string array)                                      |
+| boardconfig.auxoutputs             | AUX digital output names (string array)                                     |
+| boardconfig.auxanaloginputs        | AUX analog input names (string array)                                       |
 
 Example:
 ```lua
@@ -151,7 +150,7 @@ local boardconfig = require("boardconfig")
 print("device name:", boardconfig.devicename)
 ```
 
-## `aux` module
+## Aux module
 
 This module providing access to AUX. Not globally loaded, need require this module.
 
@@ -161,18 +160,16 @@ This module providing access to AUX. Not globally loaded, need require this modu
 | aux.read       | `(string):boolean` | Get digital input value  |
 | aux.analogread | `(string):number`  | Get analog input value   |
 
-## `mqtt` module
+## Mqtt module
 
 This module providing access to MQTT broker. Not globally loaded, need require this module.
 
 | Function                 | Signature                                                                      | Description                |
 | ------------------------ | ------------------------------------------------------------------------------ | -------------------------- |
 | mqtt.client              | `(uri: string [, user: string] [, password: string]]):table`                   | Create mqtt client         |
-| mqtt.client:setonconnect | `(function):nil`                                                               | Set on connect handler     |
-| mqtt.client:setonmessage | `(function(topic: string, data: string):nil):nil`                              | Set on message handler     |
-| mqtt.client:connect      | `():nil`                                                                       | Connects to the broker     |
+| mqtt.client:connect      | `():boolean`                                                                   | Connects to the broker, durring wail call `coroutine.yield`, on succes return `true`     |
 | mqtt.client:disconnect   | `():nil`                                                                       | Disconnect from the broker |
-| mqtt.client:subscribe    | `(topic: string [, qos: number = 1]):nil`                                      | Subscribe to topic         |
+| mqtt.client:subscribe    | `(topic: string, callback: function(topic: string, data: string)):nil`         | Subscribe to topic         |
 | mqtt.client:unsubscribe  | `(topic: string):nil`                                                          | Unsubscribe from topic     |
 | mqtt.client:publish      | `(topic: string, data: string [, qos: number = 1] [, retry: number = 0]]):nil` | Publish message            |
 
@@ -182,16 +179,16 @@ local mqtt = require("mqtt")
 
 local client = mqtt.client("mqtt://broker.hivemq.com:1883")
 
-client:setonconnect(function()
- client:publish("test/message", "Connected!")
-end)
-
-client:connect()
+if client:connect() then
+  client:subscribe("test/message", function(topic, data)
+    print(topic, data)
+  end)
+end
 ```
 
-## `json` module
+## Json module
 
-This module JSON serialization & deserialization. Not globally loaded, need require this module.
+This module providing JSON serialization & deserialization. Not globally loaded, need require this module.
 
 | Function    | Signature                                                           | Description                   |
 | ----------- | ------------------------------------------------------------------- | ----------------------------- |
@@ -208,6 +205,29 @@ local value = {
   logical = true
 }
 print(json.encode(value, true))
+```
+
+## Serial module
+
+This module providing serial port communication. Not globally loaded, need require this module.
+
+| Function     | Signature        | Description                                             |
+|--------------|------------------|---------------------------------------------------------|
+| serial.open  | `():table\|nil`  | Open serial port, if is available or not already opened |
+| serial:read  | `():string\|nil` | Read bytes from RX buffer or return `nil` if is empty   |
+| serial:write | `(string):nil`   | Write bytes to TX buffer                                |
+| serial:flush | `():nil`         | Flush TX buffer                                         |
+
+Example:
+```lua
+local serial = require("serial")
+
+local port = serial.open()
+
+local rcv = port:read()
+print(rcv)
+
+port:write("AT?")
 ```
 
 ## Complex example

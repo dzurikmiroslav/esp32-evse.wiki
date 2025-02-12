@@ -104,8 +104,8 @@ Root level module, for controlling charging controller.
 | evse.setenabled         | `(boolean):nil`           | Set charging enabled                               |
 | evse.getavailable       | `():boolean`              | Get controller available                           |
 | evse.setavailable       | `(boolean):nil`           | Set controller available                           |
-| evse.getchargingcurrent | `():number`               | Get charging current in A*10                       |
-| evse.setchargingcurrent | `(number):nil`            | Set charging current in A*10                       |
+| evse.getchargingcurrent | `():number`               | Get charging current in A                          |
+| evse.setchargingcurrent | `(number):nil`            | Set charging current in A                          |
 | evse.getpower           | `():number`               | Get charging power in W                            |
 | evse.getchargingtime    | `():number`               | Get charging time in s                             |
 | evse.getsessiontime     | `():number`               | Get session time in s                              |

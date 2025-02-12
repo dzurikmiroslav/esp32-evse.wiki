@@ -232,68 +232,139 @@ port:write("AT?")
 
 ## Complex example
 
-Here is example with two drivers, first handling emergency stop button, second sending telemetry data to thingsboard cloud.
-For better code readability, each driver is in its own script file, the main script `init.lua` imports them.
+Here is example with two components, first handling stop button, second make integration to ThingsBoard cloud.
+For better code readability, each component is in its own script file, the main script `init.lua` imports them.
 
-File `/data/init.lua`:
+File `/usr/lua/init.lua`:
 ```lua
-evse.adddriver(require("emstop"))
-evse.adddriver(require("tb"))
+component.register(require("stopbutton"))
+component.register(require("thingsboard"))
 ```
 
-Fili `/data/emstop.lua`:
+Fili `/usr/lua/stopbutton.lua`:
 ```lua
+local evse = require("evse")
 local aux = require("aux")
+local boardconfig = require("boardconfig")
+
+function contains(table, value)
+    for _, v in ipairs(table) do
+        if v == value then
+            return true
+        end
+    end
+    return false
+end
 
 return {
-  every1s = function ()
-    local emstop = aux.read("IN2")
-    if not emstop ~= evse.getavailable() then
-      evse.setavailable(not emstop)
+    id = "stopbutton",
+    name = "Stop button",
+    description = "Set charger not available when AUX input has targeted value",
+    params = {
+        aux = { type = "string", name = "Input name", default = "IN1" },
+        activehigh = { type = "boolean", name = "Active high", default = true }
+    },
+    start = function(params)
+        print("starting stopbutton...")
+
+        if not contains(boardconfig.auxinputs, params.aux) then
+            error("unknow aux input")
+        end
+
+        return coroutine.create(function()
+            while true do
+                local value = aux.read(params.aux)
+                if (not params.activehigh) then
+                    value = not value
+                end
+                if not value ~= evse.getavailable() then
+                    evse.setavailable(not value)
+                end
+                coroutine.yield(1000)
+            end
+        end)
     end
-  end
 }
 ```
 
-File `/data/tb.lua`:
+File `/usr/lua/thingsboard.lua`:
 ```lua
+local evse = require("evse")
 local mqtt = require("mqtt")
 local json = require("json")
 
-local client = mqtt.client("mqtt://demo.thingsboard.io:1883", "your password")
-
-client:setonconnect(function()
-  print("tb contected")
-end)
-
-client:connect()
-
-function send()
-  local payload = {}
-  local state = evse.getstate()
-  payload["session"] = (state >= evse.STATEB1 and state <= evse.STATED2) and 1 or 0
-  payload["charging"] = (state == evse.STATEC2 or state == evse.STATED2) and 1 or 0
-  payload["enabled"] = evse.getenabled() and 1 or 0
-  payload["power"]  = evse.getpower()
-  payload["consumption"] = evse.getconsumption()
-  payload["voltageL1"], payload["voltageL2"], payload["voltageL3"] = evse.getvoltage()
-  payload["currentL1"], payload["currentL2"], payload["currentL3"] = evse.getcurrent()
-  payload["temperature"] = evse.gethightemperature()
-  payload["uptime"] = os.clock()
-
-  client:publish("v1/devices/me/telemetry", json.encode(payload))
-end
-
-local counter = 0
-
 return {
-  every1s = function ()
-    if counter == 60 then
-      send()
-      counter = 0
+    id = "thingsboard",
+    name = "ThingsBooard",
+    description = "ThingsBooard MQTT connector",
+    params = {
+        token = { type = "string", name = "Access token" }
+    },
+    start = function(params)
+        print("starting thingsboard connector...")
+
+        if not params.token then
+            error("require access token")
+        end
+
+        local client = mqtt.client("mqtt://demo.thingsboard.io:1883", params.token)
+
+        return coroutine.create(function()
+            repeat
+                print("connecting...")
+            until client:connect()
+            print("conected!")            
+
+            client:subscribe("v1/devices/me/rpc/request/+", function(topic, data)
+                local payload = json.decode(data)
+                local reqid = string.sub(topic, #"v1/devices/me/rpc/request/" + 1)
+                local restopic = "v1/devices/me/rpc/response/" .. reqid
+
+                function response(value)
+                    client:publish(restopic, json.encode({ value = value }))
+                end
+
+                local methods = {
+                    ["getEnabled"] = function()
+                        response(evse.getenabled())
+                    end,
+                    ["setEnabled"] = function(param)
+                        evse.setenabled(param)
+                    end,
+                    ["getChargingCurrent"] = function()
+                        response(evse.getchargingcurrent())
+                    end,
+                    ["setChargingCurrent"] = function(param)
+                        evse.setchargingcurrent(param)
+                    end
+                }
+
+                if methods[payload.method] ~= nil then
+                    methods[payload.method](payload.params)
+                end
+            end)
+
+            while true do
+                local payload = {}
+                local state = evse.getstate()
+                payload["session"] = state >= evse.STATEB1 and state <= evse.STATED2
+                payload["charging"] = state == evse.STATEC2 or state == evse.STATED2
+                payload["enabled"] = evse.getenabled()
+                payload["available"] = evse.getavailable()
+                payload["error"] = evse.geterror() > 0
+                payload["consumption"] = evse.getconsumption()
+                payload["power"] = evse.getpower()
+                payload["temperature"] = evse.gethightemperature()
+                payload["uptime"] = os.clock()
+                payload["currentL1"], payload["currentL2"], payload["currentL3"] = evse.getcurrent()
+                payload["voltageL1"], payload["voltageL3"], payload["voltageL3"] = evse.getvoltage()
+
+                client:publish("v1/devices/me/telemetry", json.encode(payload))
+
+                coroutine.yield(60000)
+            end
+        end)
     end
-    counter = counter + 1
-  end
 }
 
 ```

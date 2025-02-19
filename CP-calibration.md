@@ -66,7 +66,7 @@ When the calculated values are displayed on the graph, they should have a linear
 
 ![CP simulation C](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/cp-cal-graph.png)
 
-From these values `board.cfg` will look like this:
+From these values `board.yaml` will look like this:
 
 ```bash
 pilot:

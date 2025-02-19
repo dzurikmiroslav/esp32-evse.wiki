@@ -22,13 +22,13 @@ Component is based on Lua coroutines and adds user friendly persistent configura
 Currently registered components are displayed in web interface, also with parameters form.
 
 | Function           | Signature     | Description             |
-|--------------------|---------------|-------------------------|
+| ------------------ | ------------- | ----------------------- |
 | component.register | `(table):nil` | Register user component |
 
 ### Component table definition
 
 | Key         | Signature                | Description                                                             |
-|-------------|--------------------------|-------------------------------------------------------------------------|
+| ----------- | ------------------------ | ----------------------------------------------------------------------- |
 | id          | `string`                 | Component unique id                                                     |
 | name        | `string`                 | Component name                                                          |
 | description | `string\|nil`            | Component description                                                   |
@@ -38,7 +38,7 @@ Currently registered components are displayed in web interface, also with parame
 ### Component parameter table definition
 
 | Key     | Signature                      | Description                                                         |
-|---------|--------------------------------|---------------------------------------------------------------------|
+| ------- | ------------------------------ | ------------------------------------------------------------------- |
 | type    | `string`                       | Type of parameter, possible values: `"string"\|"number"\|"boolean"` |
 | name    | `string`                       | Parameter name                                                      |
 | default | `string\|number\|boolean\|nil` | Default value                                                       |
@@ -129,7 +129,7 @@ This module providing values from `board.cfg`. Not globally loaded, need require
 | boardconfig.SERIALTYPERS485   | Serial type RS485                |
 
 | Value                              | Description                                                                 |
-|------------------------------------|-----------------------------------------------------------------------------|
+| ---------------------------------- | --------------------------------------------------------------------------- |
 | boardconfig.devicename             | Name of the device (string)                                                 |
 | boardconfig.proximity              | Has PP detection (boolean)                                                  |
 | boardconfig.socketlock             | Has socket lock (boolean)                                                   |
@@ -164,14 +164,14 @@ This module providing access to AUX. Not globally loaded, need require this modu
 
 This module providing access to MQTT broker. Not globally loaded, need require this module.
 
-| Function                 | Signature                                                                      | Description                |
-| ------------------------ | ------------------------------------------------------------------------------ | -------------------------- |
-| mqtt.client              | `(uri: string [, user: string] [, password: string]]):table`                   | Create mqtt client         |
-| mqtt.client:connect      | `():boolean`                                                                   | Connects to the broker, durring wail call `coroutine.yield`, on succes return `true`     |
-| mqtt.client:disconnect   | `():nil`                                                                       | Disconnect from the broker |
-| mqtt.client:subscribe    | `(topic: string, callback: function(topic: string, data: string)):nil`         | Subscribe to topic         |
-| mqtt.client:unsubscribe  | `(topic: string):nil`                                                          | Unsubscribe from topic     |
-| mqtt.client:publish      | `(topic: string, data: string [, qos: number = 1] [, retry: number = 0]]):nil` | Publish message            |
+| Function                | Signature                                                                      | Description                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| mqtt.client             | `(uri: string [, user: string] [, password: string]]):table`                   | Create mqtt client                                                                   |
+| mqtt.client:connect     | `():boolean`                                                                   | Connects to the broker, durring wail call `coroutine.yield`, on succes return `true` |
+| mqtt.client:disconnect  | `():nil`                                                                       | Disconnect from the broker                                                           |
+| mqtt.client:subscribe   | `(topic: string, callback: function(topic: string, data: string)):nil`         | Subscribe to topic                                                                   |
+| mqtt.client:unsubscribe | `(topic: string):nil`                                                          | Unsubscribe from topic                                                               |
+| mqtt.client:publish     | `(topic: string, data: string [, qos: number = 1] [, retry: number = 0]]):nil` | Publish message                                                                      |
 
 Example:
 ```lua
@@ -212,7 +212,7 @@ print(json.encode(value, true))
 This module providing serial port communication. Not globally loaded, need require this module.
 
 | Function     | Signature        | Description                                             |
-|--------------|------------------|---------------------------------------------------------|
+| ------------ | ---------------- | ------------------------------------------------------- |
 | serial.open  | `():table\|nil`  | Open serial port, if is available or not already opened |
 | serial:read  | `():string\|nil` | Read bytes from RX buffer or return `nil` if is empty   |
 | serial:write | `(string):nil`   | Write bytes to TX buffer                                |

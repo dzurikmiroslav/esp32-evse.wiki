@@ -1,4 +1,4 @@
-Control pilot calibration is performed by setting the right `PILOT_DOWN_THRESHOLD_X` values in `board.cfg`.
+Control pilot calibration is performed by setting the right `pilot.levels` values in `board.yaml`.
 These values are used for detection EVSE states and diode short error.
 
 Next table descibe J1772 specification pilot states. ([source](https://www.ti.com/lit/ug/tidub87/tidub87.pdf))
@@ -69,11 +69,8 @@ When the calculated values are displayed on the graph, they should have a linear
 From these values `board.cfg` will look like this:
 
 ```bash
-PILOT_DOWN_THRESHOLD_12=2406
-PILOT_DOWN_THRESHOLD_9=2100
-PILOT_DOWN_THRESHOLD_6=1792
-PILOT_DOWN_THRESHOLD_3=1484
-PILOT_DOWN_THRESHOLD_N12=728
+pilot:
+  levels: [2406, 2100, 1792, 1484, 728]
 ```
 
 **Note**

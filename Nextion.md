@@ -26,7 +26,7 @@ To access variable in Nextion display, must be defined component with objname (v
 
 | Variable  | Description                                                                                              | Type   |
 | --------- | -------------------------------------------------------------------------------------------------------- | ------ |
-| state     | EVSE state (A, B0, B1, C0, C1, D0, D1, E, F)                                                             | string |
+| state     | EVSE state (A, B1, B2, C1, C2, D1, D2, E, F)                                                             | string |
 | en        | Charging enabled (enabled=1, disabled=0)                                                                 | number |
 | err       | Error bits                                                                                               | number |
 | pendAuth  | Pending authorization before start charging, when authorization is required (1 when pending otherwise 0) | number |
@@ -36,6 +36,7 @@ To access variable in Nextion display, must be defined component with objname (v
 | sesTime   | Session time in s                                                                                        | number |
 | power     | Charging power in W                                                                                      | number |
 | consum    | Consumption in Wh                                                                                        | number |
+| totConsum | Total consumption in Wh                                                                                  | number |
 | vltL1     | L1 voltage in V*100                                                                                      | number |
 | vltL2     | L2 voltage in V*100                                                                                      | number |
 | vltL3     | L3 voltage in V*100                                                                                      | number |
@@ -52,6 +53,7 @@ To access variable in Nextion display, must be defined component with objname (v
 | appVer    | App version                                                                                              | string |
 | heap      | Used heap size                                                                                           | number |
 | maxHeap   | Max heap size                                                                                            | number |
+| rtc       | Set Nextion rtc0-5                                                                                       | number |
 
 ## Simple example
 

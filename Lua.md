@@ -128,7 +128,7 @@ This module providing access to energy meter. Not globally loaded, need require 
 
 | Function                    | Signature                 | Description                                                             |
 | --------------------------- | ------------------------- | ----------------------------------------------------------------------- |
-| energymeter.getmodel        | `():number`               | Get mode, possible values `energymeter.MODEDUMMY...`                    |
+| energymeter.getmode         | `():number`               | Get mode, possible values `energymeter.MODEDUMMY...`                    |
 | energymeter.getacvoltage    | `():number`               | AC voltage in V (for power calculation in mode `MODEDUMMY` & `MODECUR`) |
 | energymeter.getthreephases  | `():boolean`              | Get three phases                                                        |
 | energymeter.getpower        | `():number`               | Get charging power in W                                                 |

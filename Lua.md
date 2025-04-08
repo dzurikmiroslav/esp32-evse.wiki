@@ -97,24 +97,35 @@ Root level module, for controlling charging controller.
 | evse.ERRTEMPERATUREHIGHBIT  | Error temperature_high   |
 | evse.ERRTEMPERATUREFAULTBIT | Error temperature_fault  |
 
-| Function                | Signature                 | Description                                                    |
-| ----------------------- | ------------------------- | -------------------------------------------------------------- |
-| evse.getstate           | `():number`               | Get state, possible values `evse.STATE...`                     |
-| evse.geterror           | `():number`               | Get error bits, possible values `evse.ERR...` bits             |
-| evse.getenabled         | `():boolean`              | Get charging enabled                                           |
-| evse.setenabled         | `(boolean):nil`           | Set charging enabled                                           |
-| evse.getavailable       | `():boolean`              | Get controller available                                       |
-| evse.setavailable       | `(boolean):nil`           | Set controller available                                       |
-| evse.getchargingcurrent | `():number`               | Get charging current in A                                      |
-| evse.setchargingcurrent | `(number):nil`            | Set charging current in A                                      |
-| evse.getpower           | `():number`               | Get charging power in W (deprecated, use `energymeter` module) |
-| evse.getchargingtime    | `():number`               | Get charging time in s (deprecated, use `energymeter` module)  |
-| evse.getsessiontime     | `():number`               | Get session time in s (deprecated, use `energymeter` module)   |
-| evse.getconsumption     | `():number`               | Get consumption in Wh (deprecated, use `energymeter` module)   |
-| evse.getvoltage         | `():number,number,number` | Get voltages in V (deprecated, use `energymeter` module)       |
-| evse.getcurrent         | `():number,number,number` | Get current in A (deprecated, use `energymeter` module)        |
-| evse.getlowtemperature  | `():number`               | Get low temperature                                            |
-| evse.gethightemperature | `():number`               | Get high temperature                                           |
+| Function                         | Signature                 | Description                                                    |
+| -------------------------------- | ------------------------- | -------------------------------------------------------------- |
+| evse.getstate                    | `():number`               | Get state, possible values `evse.STATE...`                     |
+| evse.geterror                    | `():number`               | Get error bits, possible values `evse.ERR...` bits             |
+| evse.getenabled                  | `():boolean`              | Get charging enabled                                           |
+| evse.setenabled                  | `(boolean):nil`           | Set charging enabled                                           |
+| evse.getavailable                | `():boolean`              | Get controller available                                       |
+| evse.setavailable                | `(boolean):nil`           | Set controller available                                       |
+| evse.getchargingcurrent          | `():number`               | Get charging current in A                                      |
+| evse.setchargingcurrent          | `(number):nil`            | Set charging current in A                                      |
+| evse.getdefaultchargingcurrent   | `():number`               | Get default charging current in A                              |
+| evse.getmaxchargingcurrent       | `():number`               | Get max charging current in A                                  |
+| evse.getpower                    | `():number`               | Get charging power in W (deprecated, use `energymeter` module) |
+| evse.getchargingtime             | `():number`               | Get charging time in s (deprecated, use `energymeter` module)  |
+| evse.getsessiontime              | `():number`               | Get session time in s (deprecated, use `energymeter` module)   |
+| evse.getconsumption              | `():number`               | Get consumption in Wh (deprecated, use `energymeter` module)   |
+| evse.getvoltage                  | `():number,number,number` | Get voltages in V (deprecated, use `energymeter` module)       |
+| evse.getcurrent                  | `():number,number,number` | Get current in A (deprecated, use `energymeter` module)        |
+| evse.getlowtemperature           | `():number`               | Get low temperature                                            |
+| evse.gethightemperature          | `():number`               | Get high temperature                                           |
+| evse.getconsumptionlimit         | `():number`               | Get session consumption limit in Wh                            |
+| evse.getchargingtimelimit        | `():number`               | Get session charging time limit in s                           |
+| evse.getunderpowerlimit          | `():number`               | Get session under power limit in W                             |
+| evse.setconsumptionlimit         | `(number):nil`            | Set session consumption limit in Wh                            |
+| evse.setchargingtimelimit        | `(number):nil`            | Set session charging time limit in s                           |
+| evse.setunderpowerlimit          | `(number):nil`            | Set session under power limit in W                             |
+| evse.getdefaultconsumptionlimit  | `():number`               | Get default session consumption limit in Wh                    |
+| evse.getdefaultchargingtimelimit | `():number`               | Get default session charging time limit in s                   |
+| evse.getdefaultunderpowerlimit   | `():number`               | Get default session under power limit in W                     |
 
 ## Energymeter module
 

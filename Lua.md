@@ -7,6 +7,7 @@ Lua sources also can be edited through WebDAV, just open in file browser url: `d
 In addition to the standard Lua functionality, there is additional modules for controlling charging controller:
 * [component](#component-module)
 * [evse](#evse-module)
+* [energymeter](#energymeter-module)
 * [boardconfig](#boardconfig-module)
 * [aux](#aux-module)
 * [mqtt](#mqtt-module)
@@ -96,24 +97,46 @@ Root level module, for controlling charging controller.
 | evse.ERRTEMPERATUREHIGHBIT  | Error temperature_high   |
 | evse.ERRTEMPERATUREFAULTBIT | Error temperature_fault  |
 
-| Function                | Signature                 | Description                                        |
-| ----------------------- | ------------------------- | -------------------------------------------------- |
-| evse.getstate           | `():number`               | Get state, possible values `evse.STATE...`         |
-| evse.geterror           | `():number`               | Get error bits, possible values `evse.ERR...` bits |
-| evse.getenabled         | `():boolean`              | Get charging enabled                               |
-| evse.setenabled         | `(boolean):nil`           | Set charging enabled                               |
-| evse.getavailable       | `():boolean`              | Get controller available                           |
-| evse.setavailable       | `(boolean):nil`           | Set controller available                           |
-| evse.getchargingcurrent | `():number`               | Get charging current in A                          |
-| evse.setchargingcurrent | `(number):nil`            | Set charging current in A                          |
-| evse.getpower           | `():number`               | Get charging power in W                            |
-| evse.getchargingtime    | `():number`               | Get charging time in s                             |
-| evse.getsessiontime     | `():number`               | Get session time in s                              |
-| evse.getconsumption     | `():number`               | Get consumption in Wh                              |
-| evse.getvoltage         | `():number,number,number` | Get voltages in V                                  |
-| evse.getcurrent         | `():number,number,number` | Get current in A                                   |
-| evse.getlowtemperature  | `():number`               | Get low temperature                                |
-| evse.gethightemperature | `():number`               | Get high temperature                               |
+| Function                | Signature                 | Description                                                    |
+| ----------------------- | ------------------------- | -------------------------------------------------------------- |
+| evse.getstate           | `():number`               | Get state, possible values `evse.STATE...`                     |
+| evse.geterror           | `():number`               | Get error bits, possible values `evse.ERR...` bits             |
+| evse.getenabled         | `():boolean`              | Get charging enabled                                           |
+| evse.setenabled         | `(boolean):nil`           | Set charging enabled                                           |
+| evse.getavailable       | `():boolean`              | Get controller available                                       |
+| evse.setavailable       | `(boolean):nil`           | Set controller available                                       |
+| evse.getchargingcurrent | `():number`               | Get charging current in A                                      |
+| evse.setchargingcurrent | `(number):nil`            | Set charging current in A                                      |
+| evse.getpower           | `():number`               | Get charging power in W (deprecated, use `energymeter` module) |
+| evse.getchargingtime    | `():number`               | Get charging time in s (deprecated, use `energymeter` module)  |
+| evse.getsessiontime     | `():number`               | Get session time in s (deprecated, use `energymeter` module)   |
+| evse.getconsumption     | `():number`               | Get consumption in Wh (deprecated, use `energymeter` module)   |
+| evse.getvoltage         | `():number,number,number` | Get voltages in V (deprecated, use `energymeter` module)       |
+| evse.getcurrent         | `():number,number,number` | Get current in A (deprecated, use `energymeter` module)        |
+| evse.getlowtemperature  | `():number`               | Get low temperature                                            |
+| evse.gethightemperature | `():number`               | Get high temperature                                           |
+
+## Energymeter module
+
+This module providing access to energy meter. Not globally loaded, need require this module.
+
+| Constant               | Description                      |
+| ---------------------- | -------------------------------- |
+| energymeter.MODEDUMMY  | Mode dummy                       |
+| energymeter.MODECUR    | Mode current sensing             |
+| energymeter.MODECURVLT | Mode current and voltage sensing |
+
+| Function                    | Signature                 | Description                                                             |
+| --------------------------- | ------------------------- | ----------------------------------------------------------------------- |
+| energymeter.getmodel        | `():number`               | Get mode, possible values `energymeter.MODEDUMMY...`                    |
+| energymeter.getacvoltage    | `():number`               | AC voltage in V (for power calculation in mode `MODEDUMMY` & `MODECUR`) |
+| energymeter.getthreephases  | `():boolean`              | Get three phases                                                        |
+| energymeter.getpower        | `():number`               | Get charging power in W                                                 |
+| energymeter.getchargingtime | `():number`               | Get charging time in s                                                  |
+| energymeter.getsessiontime  | `():number`               | Get session time in s                                                   |
+| energymeter.getconsumption  | `():number`               | Get consumption in Wh                                                   |
+| energymeter.getvoltage      | `():number,number,number` | Get voltages in V                                                       |
+| energymeter.getcurrent      | `():number,number,number` | Get current in A                                                        |
 
 ## Boardconfig module
 
@@ -290,6 +313,7 @@ return {
 File `/usr/lua/thingsboard.lua`:
 ```lua
 local evse = require("evse")
+local energymeter = require("energymeter")
 local mqtt = require("mqtt")
 local json = require("json")
 
@@ -352,12 +376,12 @@ return {
                 payload["enabled"] = evse.getenabled()
                 payload["available"] = evse.getavailable()
                 payload["error"] = evse.geterror() > 0
-                payload["consumption"] = evse.getconsumption()
-                payload["power"] = evse.getpower()
+                payload["consumption"] = energymeter.getconsumption()
+                payload["power"] = energymeter.getpower()
                 payload["temperature"] = evse.gethightemperature()
                 payload["uptime"] = os.clock()
-                payload["currentL1"], payload["currentL2"], payload["currentL3"] = evse.getcurrent()
-                payload["voltageL1"], payload["voltageL3"], payload["voltageL3"] = evse.getvoltage()
+                payload["currentL1"], payload["currentL2"], payload["currentL3"] = energymeter.getcurrent()
+                payload["voltageL1"], payload["voltageL3"], payload["voltageL3"] = energymeter.getvoltage()
 
                 client:publish("v1/devices/me/telemetry", json.encode(payload))
 
@@ -366,5 +390,4 @@ return {
         end)
     end
 }
-
 ```

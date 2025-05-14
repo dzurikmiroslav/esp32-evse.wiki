@@ -34,6 +34,7 @@ To access variable in Nextion display, must be defined component with objname (v
 | maxChCur  | Maximum charging current in A                                                                            | number |
 | chCur     | Charging current in A*10                                                                                 | number |
 | sesTime   | Session time in s                                                                                        | number |
+| chTime    | Charging time in s                                                                                       | number |
 | power     | Charging power in W                                                                                      | number |
 | consum    | Consumption in Wh                                                                                        | number |
 | totConsum | Total consumption in Wh                                                                                  | number |

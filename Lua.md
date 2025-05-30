@@ -5,14 +5,17 @@ In Files web interface, you can edit Lua sources. At startup file `/usr/lua/init
 Lua sources also can be edited through WebDAV, just open in file browser url: `dav://<IP>/dav/usr/`. I recommended this way, because you can use favorite Lua IDE...
 
 In addition to the standard Lua functionality, there is additional modules for controlling charging controller:
-* [component](#component-module)
-* [evse](#evse-module)
-* [energymeter](#energymeter-module)
-* [boardconfig](#boardconfig-module)
-* [aux](#aux-module)
-* [mqtt](#mqtt-module)
-* [json](#json-module)
-* [serial](#serial-module)
+- [Component module](#component-module)
+  - [Component table definition](#component-table-definition)
+  - [Component parameter table definition](#component-parameter-table-definition)
+- [Evse module](#evse-module)
+- [Energymeter module](#energymeter-module)
+- [Boardconfig module](#boardconfig-module)
+- [Aux module](#aux-module)
+- [Mqtt module](#mqtt-module)
+- [Json module](#json-module)
+- [Serial module](#serial-module)
+- [Complex example](#complex-example)
 
 ## Component module
 
@@ -105,10 +108,16 @@ Root level module, for controlling charging controller.
 | evse.setenabled                  | `(boolean):nil`           | Set charging enabled                                           |
 | evse.getavailable                | `():boolean`              | Get controller available                                       |
 | evse.setavailable                | `(boolean):nil`           | Set controller available                                       |
+| evse.getrequireauth              | `():boolean`              | Get require authorization                                      |
+| evse.setrequireauth              | `(boolean):nil`           | Set require authorization                                      |
+| evse.getpendingauth              | `():boolean`              | Get pending authorization                                      |
+| evse.authorize                   | `():nil`                  | Authorize                                                      |
 | evse.getchargingcurrent          | `():number`               | Get charging current in A                                      |
 | evse.setchargingcurrent          | `(number):nil`            | Set charging current in A                                      |
 | evse.getdefaultchargingcurrent   | `():number`               | Get default charging current in A                              |
+| evse.setdefaultchargingcurrent   | `(number):nil`            | Set default charging current in A                              |
 | evse.getmaxchargingcurrent       | `():number`               | Get max charging current in A                                  |
+| evse.setmaxchargingcurrent       | `(number):nil`            | Set max charging current in A                                  |
 | evse.getpower                    | `():number`               | Get charging power in W (deprecated, use `energymeter` module) |
 | evse.getchargingtime             | `():number`               | Get charging time in s (deprecated, use `energymeter` module)  |
 | evse.getsessiontime              | `():number`               | Get session time in s (deprecated, use `energymeter` module)   |
@@ -126,6 +135,7 @@ Root level module, for controlling charging controller.
 | evse.getdefaultconsumptionlimit  | `():number`               | Get default session consumption limit in Wh                    |
 | evse.getdefaultchargingtimelimit | `():number`               | Get default session charging time limit in s                   |
 | evse.getdefaultunderpowerlimit   | `():number`               | Get default session under power limit in W                     |
+| evse.getlimitreached             | `():boolean`              | Get charging limit reached                                     |
 
 ## Energymeter module
 
@@ -137,17 +147,22 @@ This module providing access to energy meter. Not globally loaded, need require 
 | energymeter.MODECUR    | Mode current sensing             |
 | energymeter.MODECURVLT | Mode current and voltage sensing |
 
-| Function                    | Signature                 | Description                                                             |
-| --------------------------- | ------------------------- | ----------------------------------------------------------------------- |
-| energymeter.getmode         | `():number`               | Get mode, possible values `energymeter.MODEDUMMY...`                    |
-| energymeter.getacvoltage    | `():number`               | AC voltage in V (for power calculation in mode `MODEDUMMY` & `MODECUR`) |
-| energymeter.getthreephases  | `():boolean`              | Get three phases                                                        |
-| energymeter.getpower        | `():number`               | Get charging power in W                                                 |
-| energymeter.getchargingtime | `():number`               | Get charging time in s                                                  |
-| energymeter.getsessiontime  | `():number`               | Get session time in s                                                   |
-| energymeter.getconsumption  | `():number`               | Get consumption in Wh                                                   |
-| energymeter.getvoltage      | `():number,number,number` | Get voltages in V                                                       |
-| energymeter.getcurrent      | `():number,number,number` | Get current in A                                                        |
+| Function                          | Signature                 | Description                                                                 |
+| --------------------------------- | ------------------------- | --------------------------------------------------------------------------- |
+| energymeter.getmode               | `():number`               | Get mode, possible values `energymeter.MODEDUMMY...`                        |
+| energymeter.setmode               | `(number):nil`            | Set mode, possible values `energymeter.MODEDUMMY...`                        |
+| energymeter.getacvoltage          | `():number`               | Get AC voltage in V (for power calculation in mode `MODEDUMMY` & `MODECUR`) |
+| energymeter.setacvoltage          | `(number):nil`            | Set AC voltage in V (for power calculation in mode `MODEDUMMY` & `MODECUR`) |
+| energymeter.getthreephases        | `():boolean`              | Get three phases                                                            |
+| energymeter.setthreephases        | `(boolean):nil`           | Set three phases                                                            |
+| energymeter.getpower              | `():number`               | Get charging power in W                                                     |
+| energymeter.getchargingtime       | `():number`               | Get charging time in s                                                      |
+| energymeter.getsessiontime        | `():number`               | Get session time in s                                                       |
+| energymeter.getconsumption        | `():number`               | Get consumption in Wh                                                       |
+| energymeter.gettotalconsumption   | `():number`               | Get total consumption in Wh                                                 |
+| energymeter.resettotalconsumption | `():nil`                  | Reset total consumption                                                     |
+| energymeter.getvoltage            | `():number,number,number` | Get voltages in V                                                           |
+| energymeter.getcurrent            | `():number,number,number` | Get current in A                                                            |
 
 ## Boardconfig module
 

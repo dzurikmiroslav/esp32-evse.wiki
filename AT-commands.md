@@ -1,16 +1,18 @@
-# AT commands
+## Content
 
-### General commands
+### Basic commands
 * [AT](#at) Attention
-* [ATE](#ate) Reset device
-* [AT+CMD](#at+cmd) AT commands
-* [AT+RST](#at+rst) Reboot device
-* [AT+CHIP](#at+chip) Chip info
-* [AT+HEAP](#at+heap) Memory heap 
-### LoRaWAN commands
+* [ATE](#ate) Echo mode
+* [AT+CMD](#atcmd) AT commands
+  
+### System commands
+* [AT+RST](#atrst) Reboot device
+* [AT+CHIP](#atchip) Chip info
+* [AT+HEAP](#atheap) Memory heap 
 
+## Basic commands
 
-## AT
+### AT
 
 This command is used to check that the communication is working properly.
 
@@ -18,7 +20,7 @@ This command is used to check that the communication is working properly.
 | ------- | ------------ | ----------- |
 | AT      | -            | `OK`        |
 
-## ATE
+### ATE
 
 This command is used to see the AT command input on the Serial Terminal.
 
@@ -30,7 +32,7 @@ This command is used to see the AT command input on the Serial Terminal.
 | --------- | ----- | ----------- |
 | `<echo>`  | uint8 | `0` or `1`  |
 
-## AT+CMD
+### AT+CMD
 
 This command is used to print all AT commands
 
@@ -60,7 +62,9 @@ AT+HEAP=?
 OK
 ```
 
-## AT+RST
+## System commands
+
+### AT+RST
 
 This command is used to reboot device
 
@@ -68,7 +72,7 @@ This command is used to reboot device
 | -------- | ------------ | ----------- |
 | `AT+RST` | -            | `OK`        |
 
-## AT+CHIP
+### AT+CHIP
 
 This command is used to get ESP32 chip model info
 
@@ -92,7 +96,7 @@ AT+CHIP?
 OK
 ```
 
-## AT+HEAP
+### AT+HEAP
 
 This command is used to get mempry heap status
 

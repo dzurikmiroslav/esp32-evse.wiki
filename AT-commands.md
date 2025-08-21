@@ -1,15 +1,3 @@
-## Content
-
-### Basic commands
-* [AT](#at) Attention
-* [ATE](#ate) Echo mode
-* [AT+CMD](#atcmd) AT commands
-  
-### System commands
-* [AT+RST](#atrst) Reboot device
-* [AT+CHIP](#atchip) Chip info
-* [AT+HEAP](#atheap) Memory heap 
-
 ## Basic commands
 
 ### AT
@@ -74,7 +62,7 @@ This command is used to reboot device
 
 ### AT+CHIP
 
-This command is used to get ESP32 chip model info
+This command is used to read ESP32 chip model info
 
 | Command     | Return Value                       | Return Code |
 | ----------- | ---------------------------------- | ----------- |
@@ -98,7 +86,7 @@ OK
 
 ### AT+HEAP
 
-This command is used to get mempry heap status
+This command is used to read mempry heap status
 
 | Command     | Return Value           | Return Code |
 | ----------- | ---------------------- | ----------- |
@@ -115,6 +103,167 @@ Example:
 AT+HEAP?
 
 +HEAP=115992,308884
+
+OK
+```
+
+### AT+VER
+
+This command is used to read esp32-evse version
+
+| Command    | Return Value          | Return Code |
+| ---------- | --------------------- | ----------- |
+| `AT+VER?`  | `+VER=<version>`      | `OK`        |
+| `AT+VER=?` | *Command description* | `OK`        |
+
+| Parameter   | Type   | Description                                    |
+| ----------- | ------ | ---------------------------------------------- |
+| `<version>` | string | Version, commonly in format major.minor.bugfix |
+
+Example:
+```
+AT+VER?
+
++VER="1.3.2"
+
+OK
+```
+
+### AT+IDFVER
+
+This command is used to read ESP-IDF version
+
+| Command       | Return Value          | Return Code |
+| ------------- | --------------------- | ----------- |
+| `AT+IDFVER?`  | `+IDFVER=<version>`   | `OK`        |
+| `AT+IDFVER=?` | *Command description* | `OK`        |
+
+| Parameter   | Type   | Description     |
+| ----------- | ------ | --------------- |
+| `<version>` | string | ESP-IDF version |
+
+Example:
+```
+AT+IDFVER?
+
++IDFVER="v5.5"
+
+OK
+```
+
+### AT+BUILDTIME
+
+This command is used to read datetime of build
+
+| Command          | Return Value               | Return Code |
+| ---------------- | -------------------------- | ----------- |
+| `AT+BUILDTIME?`  | `+BUILDTIME=<date>,<time>` | `OK`        |
+| `AT+BUILDTIME=?` | *Command description*      | `OK`        |
+
+| Parameter | Type   | Description  |
+| --------- | ------ | ------------ |
+| `<date>`  | string | Compile date |
+| `<time>`  | string | Compile time |
+
+Example:
+```
+AT+BUILDTIME?
+
++BUILDTIME="Aug 20 2025","22:13:07"
+
+OK
+```
+
+### AT+TEMP
+
+This command is used to read measured temperature
+
+| Command     | Return Value                 | Return Code |
+| ----------- | ---------------------------- | ----------- |
+| `AT+TEMP?`  | `+TEMP=<count>,<high>,<low>` | `OK`        |
+| `AT+TEMP=?` | *Command description*        | `OK`        |
+
+| Parameter | Type  | Description                    |
+| --------- | ----- | ------------------------------ |
+| `<count>` | uint8 | Count of temperature sensors   |
+| `<high>`  | int32 | Higest temperature in dg.C*100 |
+| `<low>`   | int32 | Lowest temperature in dg.C*100 |
+
+Example:
+```
+AT+TEMP?
+
++TEMP=2,2965,2887
+
+OK
+```
+
+```
+AT+TEMP?
+
++TEMP=1,2875,2875
+
+OK
+```
+
+```
+AT+TEMP?
+
++TEMP=0,0,0
+
+OK
+```
+
+## EVSE commands
+
+### AT+STATE
+
+This command is used to read evse state
+
+| Command      | Return Value          | Return Code |
+| ------------ | --------------------- | ----------- |
+| `AT+STATE?`  | `+STATE=<state>`      | `OK`        |
+| `AT+STATE=?` | *Command description* | `OK`        |
+
+| Parameter | Type  | Description                                                                             |
+| --------- | ----- | --------------------------------------------------------------------------------------- |
+| `<state>` | uint8 | EVSE state number (A=`0`, B1=`1`, B2=`2`, C1=`3`, C2=`4`, D1=`5`, D2=`6`, E=`7`, F=`8`) |
+
+Example:
+```
+AT+STATE?
+
++STATE=4
+
+OK
+```
+
+### AT+STATE
+
+This command is used to read/write evse charging enabled
+
+| Command              | Return Value          | Return Code |
+| -------------------- | --------------------- | ----------- |
+| `AT+ENABLE?`         | `+ENABLE=<enable>`    | `OK`        |
+| `AT+ENABLE=<enable>` | -                     | `OK`        |
+| `AT+ENABLE=?`        | *Command description* | `OK`        |
+
+
+| Parameter  | Type  | Description |
+| ---------- | ----- | ----------- |
+| `<enable>` | uint8 | `0` or `1`  |
+
+Example:
+```
+AT+ENABLE?
+
++ENABLE=0
+
+OK
+```
+
+```
+AT+ENABLE=1
 
 OK
 ```

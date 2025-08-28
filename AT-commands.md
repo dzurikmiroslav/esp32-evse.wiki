@@ -6,7 +6,7 @@ This command is used to check that the communication is working properly.
 
 | Command | Return Value | Return Code |
 | ------- | ------------ | ----------- |
-| AT      | -            | `OK`        |
+| `AT`    | -            | `OK`        |
 
 ### ATE
 
@@ -14,19 +14,19 @@ This command is used to see the AT command input on the Serial Terminal.
 
 | Command     | Return Value | Return Code |
 | ----------- | ------------ | ----------- |
-| ATE`<echo>` | -            | `OK`        |
+| `ATE<echo>` | -            | `OK`        |
 
-| Parameter | Type  | Description |
-| --------- | ----- | ----------- |
-| `<echo>`  | uint8 | `0` or `1`  |
+| Parameter | Access | Type  | Description            |
+| --------- | ------ | ----- | ---------------------- |
+| `<echo>`  | WO     | uint8 | Echo commands (0 or 1) |
 
 ### AT+CMD
 
-This command is used to print all AT commands
+This command is used to print all AT commands.
 
-| Command | Return Value       | Return Code |
-| ------- | ------------------ | ----------- |
-| AT+CMD  | *List of commands* | `OK`        |
+| Command  | Return Value       | Return Code |
+| -------- | ------------------ | ----------- |
+| `AT+CMD` | *List of commands* | `OK`        |
 
 Example:
 
@@ -62,155 +62,160 @@ This command is used to reboot device
 
 ### AT+CHIP
 
-This command is used to read ESP32 chip model info
+This command is used to read ESP32 chip model info.
 
 | Command     | Return Value                       | Return Code |
 | ----------- | ---------------------------------- | ----------- |
 | `AT+CHIP?`  | `+CHIP=<model>,<cores>,<revision>` | `OK`        |
 | `AT+CHIP=?` | *Command description*              | `OK`        |
 
-| Parameter    | Type   | Description                                                                                   |
-| ------------ | ------ | --------------------------------------------------------------------------------------------- |
-| `<model>`    | string | Name of model                                                                                 |
-| `<cores>`    | uint8  | Number of CPU cores                                                                           |
-| `<revision>` | uint16 | Chip revision number (in format MXX; where M - wafer major version, XX - wafer minor version) |
+| Parameter    | Access | Type   | Description                                                                                   |
+| ------------ | ------ | ------ | --------------------------------------------------------------------------------------------- |
+| `<model>`    | RO     | string | Name of model                                                                                 |
+| `<cores>`    | RO     | uint8  | Number of CPU cores                                                                           |
+| `<revision>` | RO     | uint16 | Chip revision number (in format MXX; where M - wafer major version, XX - wafer minor version) |
 
 Example:
 ```
 AT+CHIP?
-
 +CHIP="esp32",2,100
-
 OK
 ```
 
 ### AT+HEAP
 
-This command is used to read mempry heap status
+This command is used to read mempry heap status.
 
 | Command     | Return Value           | Return Code |
 | ----------- | ---------------------- | ----------- |
 | `AT+HEAP?`  | `+HEAP=<used>,<total>` | `OK`        |
 | `AT+HEAP=?` | *Command description*  | `OK`        |
 
-| Parameter | Type   | Description              |
-| --------- | ------ | ------------------------ |
-| `<used>`  | uint32 | Used heap size in bytes  |
-| `<total>` | uint32 | Total heap size in bytes |
+| Parameter | Access | Type   | Description              |
+| --------- | ------ | ------ | ------------------------ |
+| `<used>`  | RO     | uint32 | Used heap size in bytes  |
+| `<total>` | RO     | uint32 | Total heap size in bytes |
 
 Example:
 ```
 AT+HEAP?
-
 +HEAP=115992,308884
-
 OK
 ```
 
 ### AT+VER
 
-This command is used to read esp32-evse version
+This command is used to read esp32-evse version.
 
 | Command    | Return Value          | Return Code |
 | ---------- | --------------------- | ----------- |
 | `AT+VER?`  | `+VER=<version>`      | `OK`        |
 | `AT+VER=?` | *Command description* | `OK`        |
 
-| Parameter   | Type   | Description                                    |
-| ----------- | ------ | ---------------------------------------------- |
-| `<version>` | string | Version, commonly in format major.minor.bugfix |
+| Parameter   | Access | Type   | Description                                    |
+| ----------- | ------ | ------ | ---------------------------------------------- |
+| `<version>` | RO     | string | Version, commonly in format major.minor.bugfix |
 
 Example:
 ```
 AT+VER?
-
 +VER="1.3.2"
-
 OK
 ```
 
 ### AT+IDFVER
 
-This command is used to read ESP-IDF version
+This command is used to read ESP-IDF version.
 
 | Command       | Return Value          | Return Code |
 | ------------- | --------------------- | ----------- |
 | `AT+IDFVER?`  | `+IDFVER=<version>`   | `OK`        |
 | `AT+IDFVER=?` | *Command description* | `OK`        |
 
-| Parameter   | Type   | Description     |
-| ----------- | ------ | --------------- |
-| `<version>` | string | ESP-IDF version |
+| Parameter   | Access | Type   | Description     |
+| ----------- | ------ | ------ | --------------- |
+| `<version>` | RO     | string | ESP-IDF version |
 
 Example:
 ```
 AT+IDFVER?
-
 +IDFVER="v5.5"
-
 OK
 ```
 
 ### AT+BUILDTIME
 
-This command is used to read datetime of build
+This command is used to read datetime of build.
 
 | Command          | Return Value               | Return Code |
 | ---------------- | -------------------------- | ----------- |
 | `AT+BUILDTIME?`  | `+BUILDTIME=<date>,<time>` | `OK`        |
 | `AT+BUILDTIME=?` | *Command description*      | `OK`        |
 
-| Parameter | Type   | Description  |
-| --------- | ------ | ------------ |
-| `<date>`  | string | Compile date |
-| `<time>`  | string | Compile time |
+| Parameter | Access | Type   | Description  |
+| --------- | ------ | ------ | ------------ |
+| `<date>`  | RO     | string | Compile date |
+| `<time>`  | RO     | string | Compile time |
 
 Example:
 ```
 AT+BUILDTIME?
-
 +BUILDTIME="Aug 20 2025","22:13:07"
-
 OK
 ```
 
 ### AT+TEMP
 
-This command is used to read measured temperature
+This command is used to read measured temperature.
 
 | Command     | Return Value                 | Return Code |
 | ----------- | ---------------------------- | ----------- |
 | `AT+TEMP?`  | `+TEMP=<count>,<high>,<low>` | `OK`        |
 | `AT+TEMP=?` | *Command description*        | `OK`        |
 
-| Parameter | Type  | Description                    |
-| --------- | ----- | ------------------------------ |
-| `<count>` | uint8 | Count of temperature sensors   |
-| `<high>`  | int32 | Higest temperature in dg.C*100 |
-| `<low>`   | int32 | Lowest temperature in dg.C*100 |
+| Parameter | Access | Type  | Description                    |
+| --------- | ------ | ----- | ------------------------------ |
+| `<count>` | RO     | uint8 | Count of temperature sensors   |
+| `<high>`  | RO     | int32 | Higest temperature in dg.C*100 |
+| `<low>`   | RO     | int32 | Lowest temperature in dg.C*100 |
 
 Example:
 ```
 AT+TEMP?
-
 +TEMP=2,2965,2887
-
 OK
-```
 
-```
 AT+TEMP?
-
 +TEMP=1,2875,2875
+OK
 
+AT+TEMP?
++TEMP=0,0,0
 OK
 ```
+> **Note** 
+> First reading has 2 temperature sensors.
+> Second reading has 1 temperature sensor.
+> Last reading has no temperature sesnor.
 
+### AT+TIME
+
+This command is used to read/write epoch Unix timestamp.
+
+| Command          | Return Value          | Return Code |
+| ---------------- | --------------------- | ----------- |
+| `AT+TIME?`       | `+TIME=<time>`        | `OK`        |
+| `AT+TIME=<time>` | -                     | `OK`        |
+| `AT+TIME=?`      | *Command description* | `OK`        |
+
+| Parameter | Access | Type   | Description     |
+| --------- | ------ | ------ | --------------- |
+| `<time>`  | RW     | uint64 | Epoch time in s |
+
+Example:
 ```
-AT+TEMP?
-
-+TEMP=0,0,0
-
+AT+TIME?
++TIME=1756129834
 OK
 ```
 
@@ -218,29 +223,27 @@ OK
 
 ### AT+STATE
 
-This command is used to read evse state
+This command is used to read evse state.
 
 | Command      | Return Value          | Return Code |
 | ------------ | --------------------- | ----------- |
 | `AT+STATE?`  | `+STATE=<state>`      | `OK`        |
 | `AT+STATE=?` | *Command description* | `OK`        |
 
-| Parameter | Type  | Description                                                                             |
-| --------- | ----- | --------------------------------------------------------------------------------------- |
-| `<state>` | uint8 | EVSE state number (A=`0`, B1=`1`, B2=`2`, C1=`3`, C2=`4`, D1=`5`, D2=`6`, E=`7`, F=`8`) |
+| Parameter | Access | Type  | Description                                                           |
+| --------- | ------ | ----- | --------------------------------------------------------------------- |
+| `<state>` | RO     | uint8 | EVSE state number (A=0, B1=1, B2=2, C1=3, C2=4, D1=5, D2=6, E=7, F=8) |
 
 Example:
 ```
 AT+STATE?
-
 +STATE=4
-
 OK
 ```
 
-### AT+STATE
+### AT+ENABLE
 
-This command is used to read/write evse charging enabled
+This command is used to read/write evse charging enabled.
 
 | Command              | Return Value          | Return Code |
 | -------------------- | --------------------- | ----------- |
@@ -248,22 +251,833 @@ This command is used to read/write evse charging enabled
 | `AT+ENABLE=<enable>` | -                     | `OK`        |
 | `AT+ENABLE=?`        | *Command description* | `OK`        |
 
-
-| Parameter  | Type  | Description |
-| ---------- | ----- | ----------- |
-| `<enable>` | uint8 | `0` or `1`  |
+| Parameter  | Access | Type  | Description                 |
+| ---------- | ------ | ----- | --------------------------- |
+| `<enable>` | RW     | uint8 | Is enabled charger (0 or 1) |
 
 Example:
 ```
 AT+ENABLE?
-
 +ENABLE=0
+OK
 
+AT+ENABLE=1
 OK
 ```
 
-```
-AT+ENABLE=1
+### AT+AVAILABLE
 
+This command is used to read/write evse charging available (F state).
+
+| Command                    | Return Value             | Return Code |
+| -------------------------- | ------------------------ | ----------- |
+| `AT+AVAILABLE?`            | `+AVAILABLE=<available>` | `OK`        |
+| `AT+AVAILABLE=<available>` | -                        | `OK`        |
+| `AT+AVAILABLE=?`           | *Command description*    | `OK`        |
+
+| Parameter     | Access | Type  | Description                   |
+| ------------- | ------ | ----- | ----------------------------- |
+| `<available>` | RW     | uint8 | Is available charger (0 or 1) |
+
+Example:
+```
+AT+AVAILABLE?
++AVAILABLE=0
+OK
+```
+
+### AT+REQAUTH
+
+This command is used to read/write evse require auhtorization before start charging.
+
+| Command                     | Return Value              | Return Code |
+| --------------------------- | ------------------------- | ----------- |
+| `AT+REQAUTH?`               | `+REQAUTH=<require_auth>` | `OK`        |
+| `AT+REQAUTH=<require_auth>` | -                         | `OK`        |
+| `AT+REQAUTH=?`              | *Command description*     | `OK`        |
+
+| Parameter        | Access | Type  | Description                        |
+| ---------------- | ------ | ----- | ---------------------------------- |
+| `<require_auth>` | RW     | uint8 | Is required auhtorization (0 or 1) |
+
+Example:
+```
+AT+REQAUTH?
++REQAUTH=0
+OK
+```
+
+### AT+PENDAUTH
+
+This command is used to read evse pending auhtorization.
+
+
+| Command         | Return Value               | Return Code |
+| --------------- | -------------------------- | ----------- |
+| `AT+PENDAUTH?`  | `+PENDAUTH=<pending_auth>` | `OK`        |
+| `AT+PENDAUTH=?` | *Command description*      | `OK`        |
+
+| Parameter        | Access | Type  | Description                       |
+| ---------------- | ------ | ----- | --------------------------------- |
+| `<pending_auth>` | RO     | uint8 | Is pending auhtorization (0 or 1) |
+
+Example:
+```
+AT+PENDAUTH?
++PENDAUTH=1
+OK
+```
+
+### AT+AUTH
+
+This command is confirm pending auhtorization.
+
+
+| Command   | Return Value | Return Code |
+| --------- | ------------ | ----------- |
+| `AT+AUTH` | ---          | `OK`        |
+
+Example:
+```
+AT+AUTH
+OK
+```
+
+### AT+CHCUR
+
+This command is used to read/write charging current. Value must be in range 6A - MAXCHCUR.
+
+| Command              | Return Value          | Return Code     |
+| -------------------- | --------------------- | --------------- |
+| `AT+CHCUR?`          | `+CHCUR=<current>`    | `OK`            |
+| `AT+CHCUR=<current>` | -                     | `OK` \| `ERROR` |
+| `AT+CHCUR=?`         | *Command description* | `OK`            |
+
+| Parameter   | Access | Type   | Description              |
+| ----------- | ------ | ------ | ------------------------ |
+| `<current>` | RW     | uint16 | Charging current in A*10 |
+
+Example:
+```
+AT+CHCUR?
++CHCUR=60
+OK
+
+AT+CHCUR=20
+ERROR
+```
+> **Note** 
+> Return error because value 2A out of range (6A is lower limit)
+
+### AT+DEFCHCUR
+
+This command is used to read/write default charging current. Value must be in range 6A - MAXCHCUR.
+
+| Command                 | Return Value          | Return Code     |
+| ----------------------- | --------------------- | --------------- |
+| `AT+DEFCHCUR?`          | `+DEFCHCUR=<current>` | `OK`            |
+| `AT+DEFCHCUR=<current>` | -                     | `OK` \| `ERROR` |
+| `AT+DEFCHCUR=?`         | *Command description* | `OK`            |
+
+| Parameter   | Access | Type   | Description              |
+| ----------- | ------ | ------ | ------------------------ |
+| `<current>` | RW     | uint16 | Charging current in A*10 |
+
+Example:
+```
+AT+DEFCHCUR?
++DEFCHCUR=320
+OK
+```
+
+### AT+MAXCHCUR
+
+This command is used to read/write max charging current. Value must be in range 6A - 63A.
+
+| Command                 | Return Value          | Return Code     |
+| ----------------------- | --------------------- | --------------- |
+| `AT+MAXCHCUR?`          | `+MAXCHCUR=<current>` | `OK`            |
+| `AT+MAXCHCUR=<current>` | -                     | `OK` \| `ERROR` |
+| `AT+MAXCHCUR=?`         | *Command description* | `OK`            |
+
+| Parameter   | Access | Type  | Description           |
+| ----------- | ------ | ----- | --------------------- |
+| `<current>` | RW     | uint8 | Charging current in A |
+
+Example:
+```
+AT+MAXCHCUR?
++MAXCHCUR=63
+OK
+```
+
+### AT+CONSUMLIM
+
+This command is used to read/write consumtion limit.
+
+| Command                     | Return Value              | Return Code |
+| --------------------------- | ------------------------- | ----------- |
+| `AT+CONSUMLIM?`             | `+CONSUMLIM=<consumtion>` | `OK`        |
+| `AT+CONSUMLIM=<consumtion>` | -                         | `OK`        |
+| `AT+CONSUMLIM=?`            | *Command description*     | `OK`        |
+
+| Parameter      | Access | Type   | Description       |
+| -------------- | ------ | ------ | ----------------- |
+| `<consumtion>` | RW     | uint32 | Consumption in Wh |
+
+Example:
+```
+AT+CONSUMLIM?
++CONSUMLIM=0
+OK
+```
+> **Note** 
+> Value 0 mean no limit
+
+### AT+DEFCONSUMLIM
+
+This command is used to read/write default consumtion limit.
+
+| Command                        | Return Value                 | Return Code |
+| ------------------------------ | ---------------------------- | ----------- |
+| `AT+DEFCONSUMLIM?`             | `+DEFCONSUMLIM=<consumtion>` | `OK`        |
+| `AT+DEFCONSUMLIM=<consumtion>` | -                            | `OK`        |
+| `AT+DEFCONSUMLIM=?`            | *Command description*        | `OK`        |
+
+| Parameter      | Access | Type   | Description       |
+| -------------- | ------ | ------ | ----------------- |
+| `<consumtion>` | RW     | uint32 | Consumption in Wh |
+
+Example:
+```
+AT+DEFCONSUMLIM?
++DEFCONSUMLIM=25000
+OK
+```
+> **Note** 
+> This example set 25kWh consumtion limit
+
+> **Note** 
+> Value 0 mean no limit
+
+### AT+CHTIMELIM
+
+This command is used to read/write charging time limit.
+
+| Command               | Return Value          | Return Code |
+| --------------------- | --------------------- | ----------- |
+| `AT+CHTIMELIM?`       | `+CHTIMELIM=<time>`   | `OK`        |
+| `AT+CHTIMELIM=<time>` | -                     | `OK`        |
+| `AT+CHTIMELIM=?`      | *Command description* | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<time>`  | RW     | uint32 | Time in s   |
+
+Example:
+```
+AT+CHTIMELIM=7200
+OK
+```
+
+> **Note** 
+> This example set 2h charging time limit
+
+> **Note** 
+> Value 0 mean no limit
+
+### AT+DEFCHTIMELIM
+
+This command is used to read/write default charging time limit.
+
+| Command                  | Return Value           | Return Code |
+| ------------------------ | ---------------------- | ----------- |
+| `AT+DEFCHTIMELIM?`       | `+DEFCHTIMELIM=<time>` | `OK`        |
+| `AT+DEFCHTIMELIM=<time>` | -                      | `OK`        |
+| `AT+DEFCHTIMELIM=?`      | *Command description*  | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<time>`  | RW     | uint32 | Time in s   |
+
+Example:
+```
+AT+DEFCHTIMELIM?
++DEFCHTIMELIM=0
+OK
+```
+
+> **Note** 
+> Value 0 mean no limit
+
+### AT+UNDERPOWERLIM
+
+This command is used to read/write under power charging limit.
+
+| Command                    | Return Value             | Return Code |
+| -------------------------- | ------------------------ | ----------- |
+| `AT+UNDERPOWERLIM?`        | `+UNDERPOWERLIM=<power>` | `OK`        |
+| `AT+UNDERPOWERLIM=<power>` | -                        | `OK`        |
+| `AT+UNDERPOWERLIM=?`       | *Command description*    | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<power>` | RW     | uint16 | Power in W  |
+
+Example:
+```
+AT+UNDERPOWERLIM?
++UNDERPOWERLIM=0
+OK
+```
+
+> **Note** 
+> Value 0 mean no limit
+
+### AT+DEFUNDERPOWERLIM
+
+This command is used to read/write default under power charging limit.
+
+| Command                       | Return Value                | Return Code |
+| ----------------------------- | --------------------------- | ----------- |
+| `AT+DEFUNDERPOWERLIM?`        | `+DEFUNDERPOWERLIM=<power>` | `OK`        |
+| `AT+DEFUNDERPOWERLIM=<power>` | -                           | `OK`        |
+| `AT+DEFUNDERPOWERLIM=?`       | *Command description*       | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<power>` | RW     | uint16 | Power in W  |
+
+Example:
+```
+AT+DEFUNDERPOWERLIM?
++DEFUNDERPOWERLIM=0
+OK
+```
+
+> **Note** 
+> Value 0 mean no limit
+
+### AT+SOCKETOUTLET
+
+This command is used to read/write socke outlet instalation. 
+Available only with PP board. 
+This enable provided cable max current detection and socket lock functionality (if it's available).
+
+| Command                           | Return Value                    | Return Code     |
+| --------------------------------- | ------------------------------- | --------------- |
+| `AT+SOCKETOUTLET?`                | `+SOCKETOUTLET=<socket_outlet>` | `OK`            |
+| `AT+SOCKETOUTLET=<socket_outlet>` | -                               | `OK` \| `ERROR` |
+| `AT+SOCKETOUTLET=?`               | *Command description*           | `OK`            |
+
+| Parameter         | Access | Type  | Description            |
+| ----------------- | ------ | ----- | ---------------------- |
+| `<socket_outlet>` | RW     | uint8 | Socket outlet (0 or 1) |
+
+Example:
+```
+AT+SOCKETOUTLET?
++SOCKETOUTLET=0
+OK
+```
+
+> **Note** 
+> Value 0 mean no limit
+
+## Energy meter commands
+
+### AT+EMETERMODE
+
+This command is used to read/write energy meter mode. 
+Value CUR require `EMETER=(2|1),x`.
+Value CUR_VLT require `EMETER=2,x`.
+
+| Command                | Return Value          | Return Code     |
+| ---------------------- | --------------------- | --------------- |
+| `AT+EMETERMODE?`       | `+EMETERMODE=<mode>`  | `OK`            |
+| `AT+EMETERMODE=<mode>` | -                     | `OK` \| `ERROR` |
+| `AT+EMETERMODE=?`      | *Command description* | `OK`            |
+
+| Parameter | Access | Type  | Description                             |
+| --------- | ------ | ----- | --------------------------------------- |
+| `<mode>`  | RW     | uint8 | Mode number (DUMMY=0, CUR=1, CUR_VLT=2) |
+
+Example:
+```
+AT+EMETERMODE?
++EMETERMODE=1
+OK
+
+AT+EMETERMODE=5
+ERROR
+```
+
+> **Note** 
+> Set value 5 fail because is out of range
+
+### AT+EMETERACVOLTAGE
+
+This command is used to read/write energy meter voltage. 
+Which is used for calcuation DUMMY and CUR mode (in range 100V - 300V).
+
+| Command                        | Return Value                 | Return Code     |
+| ------------------------------ | ---------------------------- | --------------- |
+| `AT+EMETERACVOLTAGE?`          | `+EMETERACVOLTAGE=<voltage>` | `OK`            |
+| `AT+EMETERACVOLTAGE=<voltage>` | -                            | `OK` \| `ERROR` |
+| `AT+EMETERACVOLTAGE=?`         | *Command description*        | `OK`            |
+
+| Parameter   | Access | Type   | Description  |
+| ----------- | ------ | ------ | ------------ |
+| `<voltage>` | RW     | uint16 | Voltage in V |
+
+Example:
+```
+AT+EMETERACVOLTAGE?
++EMETERACVOLTAGE=253
+OK
+
+AT+EMETERACVOLTAGE=305
+ERROR
+```
+
+> **Note** 
+> Set value 305 fail because is out of range
+
+### AT+EMETERTHREEPHASE
+
+This command is used to read/write energy meter three phases.
+
+| Command                              | Return Value                       | Return Code |
+| ------------------------------------ | ---------------------------------- | ----------- |
+| `AT+EMETERTHREEPHASE?`               | `+EMETERTHREEPHASE=<three_phases>` | `OK`        |
+| `AT+EMETERTHREEPHASE=<three_phases>` | -                                  | `OK`        |
+| `AT+EMETERTHREEPHASE=?`              | *Command description*              | `OK`        |
+
+| Parameter        | Access | Type  | Description           |
+| ---------------- | ------ | ----- | --------------------- |
+| `<three_phases>` | RW     | uint8 | Three phases (0 or 1) |
+
+Example:
+```
+AT+EMETERTHREEPHASE?
++EMETERTHREEPHASE=1
+OK
+```
+
+### AT+EMETERPOWER
+
+This command is used to read actual charging power.
+
+| Command            | Return Value           | Return Code |
+| ------------------ | ---------------------- | ----------- |
+| `AT+EMETERPOWER?`  | `+EMETERPOWER=<power>` | `OK`        |
+| `AT+EMETERPOWER=?` | *Command description*  | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<power>` | RO     | uint16 | Power in W  |
+
+Example:
+```
+AT+EMETERPOWER?
++EMETERPOWER=11085
+OK
+```
+
+### AT+EMETERSESTIME
+
+This command is used to read session time.
+
+| Command              | Return Value            | Return Code |
+| -------------------- | ----------------------- | ----------- |
+| `AT+EMETERSESTIME?`  | `+EMETERSESTIME=<time>` | `OK`        |
+| `AT+EMETERSESTIME=?` | *Command description*   | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<time>`  | RO     | uint32 | Time in s   |
+
+Example:
+```
+AT+EMETERSESTIME?
++EMETERSESTIME=3769
+OK
+```
+
+### AT+EMETERCHTIME
+
+This command is used to read charging time.
+
+| Command             | Return Value           | Return Code |
+| ------------------- | ---------------------- | ----------- |
+| `AT+EMETERCHTIME?`  | `+EMETERCHTIME=<time>` | `OK`        |
+| `AT+EMETERCHTIME=?` | *Command description*  | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<time>`  | RO     | uint32 | Time in s   |
+
+Example:
+```
+AT+EMETERCHTIME?
++EMETERCHTIME=3702
+OK
+```
+
+### AT+EMETERCONSUM
+
+This command is used to read consumption.
+
+| Command             | Return Value                  | Return Code |
+| ------------------- | ----------------------------- | ----------- |
+| `AT+EMETERCONSUM?`  | `+EMETERCONSUM=<consumption>` | `OK`        |
+| `AT+EMETERCONSUM=?` | *Command description*         | `OK`        |
+
+| Parameter       | Access | Type   | Description       |
+| --------------- | ------ | ------ | ----------------- |
+| `<consumption>` | RO     | uint32 | Consumption in Wh |
+
+Example:
+```
+AT+EMETERCONSUM?
++EMETERCONSUM=35547
+OK
+```
+
+### AT+EMETERTOTCONSUM
+
+This command is used to read/reset total consumption.
+
+| Command                            | Return Value                     | Return Code     |
+| ---------------------------------- | -------------------------------- | --------------- |
+| `AT+EMETERTOTCONSUM?`              | `+EMETERTOTCONSUM=<consumption>` | `OK`            |
+| `AT+EMETERTOTCONSUM=<consumption>` | -                                | `OK` \| `ERROR` |
+| `AT+EMETERTOTCONSUM=?`             | *Command description*            | `OK`            |
+
+| Parameter       | Access | Type   | Description       |
+| --------------- | ------ | ------ | ----------------- |
+| `<consumption>` | RW     | uint64 | Consumption in Wh |
+
+Example:
+```
+AT+EMETERTOTCONSUM?
++EMETERTOTCONSUM=915517547
+OK
+
+AT+EMETERCONSUM=0
+OK
+
+AT+EMETERCONSUM=5
+ERROR
+```
+> **Note** 
+> For reset total consumtion write value 0, other values will throw error.
+
+
+### AT+EMETERVOLTAGE
+
+This command is used to read measured or provided voltage.
+
+| Command              | Return Value                                | Return Code |
+| -------------------- | ------------------------------------------- | ----------- |
+| `AT+EMETERVOLTAGE?`  | `+EMETERVOLTAGE=<l1_vlt>,<l2_vlt>,<l3_vlt>` | `OK`        |
+| `AT+EMETERVOLTAGE=?` | *Command description*                       | `OK`        |
+
+| Parameter  | Access | Type   | Description      |
+| ---------- | ------ | ------ | ---------------- |
+| `<l1_vlt>` | RO     | uint32 | L1 voltage in mV |
+| `<l2_vlt>` | RO     | uint32 | L2 voltage in mV |
+| `<l3_vlt>` | RO     | uint32 | L3 voltage in mV |
+
+Example:
+```
+AT+EMETERVOLTAGE?
++EMETERVOLTAGE=255951,254753,255852
+OK
+
+AT+EMETERVOLTAGE?
++EMETERVOLTAGE=250000,0,0
+OK
+```
+
+> **Note** 
+> When energy meter is single phase, L2 and L3 voltage is 0.
+
+### AT+EMETERCURRENT
+
+This command is used to read measured or provided current.
+
+| Command              | Return Value                                | Return Code |
+| -------------------- | ------------------------------------------- | ----------- |
+| `AT+EMETERCURRENT?`  | `+EMETERCURRENT=<l1_cur>,<l2_cur>,<l3_cur>` | `OK`        |
+| `AT+EMETERCURRENT=?` | *Command description*                       | `OK`        |
+
+| Parameter  | Access | Type   | Description      |
+| ---------- | ------ | ------ | ---------------- |
+| `<l1_cur>` | RO     | uint32 | L1 current in mA |
+| `<l2_cur>` | RO     | uint32 | L2 current in mA |
+| `<l3_cur>` | RO     | uint32 | L3 current in mA |
+
+Example:
+```
+AT+EMETERCURRENT?
++EMETERCURRENT=10951,10753,105852
+OK
+
+AT+EMETERCURRENT?
++EMETERCURRENT=32000,0,0
+OK
+```
+
+> **Note** 
+> When energy meter is single phase, L2 and L3 current is 0.
+
+## Wifi commands
+
+### AT+WIFISTACFG
+
+This command is used to read/write WiFi STA confoguration.
+
+| Command                                     | Return Value                              | Return Code     |
+| ------------------------------------------- | ----------------------------------------- | --------------- |
+| `AT+WIFISTACFG?`                            | `+WIFISTACFG=<enabled>,<ssid>,<password>` | `OK`            |
+| `AT+WIFISTACFG=<enabled>,<ssid>,<password>` | -                                         | `OK` \| `ERROR` |
+| `AT+WIFISTACFG=?`                           | *Command description*                     | `OK`            |
+
+| Parameter    | Access | Type   | Description                  |
+| ------------ | ------ | ------ | ---------------------------- |
+| `<enabled>`  | RW     | uint8  | Enabled/disable STA (0 or 1) |
+| `<ssid>`     | RW     | string | SSID (max length 32)         |
+| `<password>` | WO     | string | Password (max length 32)     |
+
+Example:
+```
+AT+WIFISTACFG?
++WIFISTACFG=1,"MirkoTik-E12345",""
+OK
+
+AT+WIFISTACFG=0
+OK
+
+AT+WIFISTACFG?
++WIFISTACFG=0,"MirkoTik-E12345",""
+OK
+
+AT+WIFISTACFG?
++WIFISTACFG=1,"MirkoTik-E99999","topsecret"
+OK
+
+AT+WIFISTACFG?
++WIFISTACFG=1,"MirkoTik-E99999",""
+OK
+```
+
+> **Note** 
+> Calling WIFISTACFG=(0|1) only disable/enable STA, SSID and password will be not modified.
+
+
+### AT+WIFIAPCFG
+
+This command is used to read/write WiFi AP configuration.
+
+| Command                  | Return Value                  | Return Code |
+| ------------------------ | ----------------------------- | ----------- |
+| `AT+WIFIAPCFG?`          | `+WIFIAPCFG=<enabled>,<ssid>` | `OK`        |
+| `AT+WIFIAPCFG=<enabled>` | -                             | `OK`        |
+| `AT+WIFIAPCFG=?`         | *Command description*         | `OK`        |
+
+| Parameter   | Access | Type   | Description                 |
+| ----------- | ------ | ------ | --------------------------- |
+| `<enabled>` | RW     | uint8  | Enabled/disable AP (0 or 1) |
+| `<ssid>`    | RO     | string | SSID (max length 32)        |
+
+Example:
+```
+AT+WIFIAPCFG?
++WIFIAPCFG=0,"evse-03fc60"
+OK
+
+AT+WIFIAPCFG=1
+OK
+
+AT+WIFISTACFG?
++WIFIAPCFG=1,"evse-03fb59"
+OK
+```
+
+> **Note** 
+> After enabling AP if not client connected in 1 minute, AP will be disabled.
+
+### AT+WIFISTACONN
+
+This command is used to read WiFi STA connection state.
+
+| Command            | Return Value                       | Return Code |
+| ------------------ | ---------------------------------- | ----------- |
+| `AT+WIFISTACONN?`  | `+WIFISTACONN=<connection>,<rssi>` | `OK`        |
+| `AT+WIFISTACONN=?` | *Command description*              | `OK`        |
+
+| Parameter      | Access | Type  | Description             |
+| -------------- | ------ | ----- | ----------------------- |
+| `<connection>` | RO     | uint8 | Has connection (0 or 1) |
+| `<rssi>`       | RO     | int8  | RSSI in dB              |
+
+Example:
+```
+AT+WIFISTACONN?
++WIFISTACONN=1,-61
+OK
+```
+
+### AT+WIFIAPCONN
+
+This command is used to read WiFi AP connection state.
+
+| Command           | Return Value               | Return Code |
+| ----------------- | -------------------------- | ----------- |
+| `AT+WIFIAPCONN?`  | `+WIFIAPCONN=<connection>` | `OK`        |
+| `AT+WIFIAPCONN=?` | *Command description*      | `OK`        |
+
+| Parameter      | Access | Type  | Description             |
+| -------------- | ------ | ----- | ----------------------- |
+| `<connection>` | RO     | uint8 | Has connection (0 or 1) |
+
+Example:
+```
+AT+WIFIAPCONN?
++WIFIAPCONN=0
+OK
+```
+
+### AT+WIFISTAIP
+
+This command is used to read WiFi STA ip address.
+
+| Command          | Return Value          | Return Code |
+| ---------------- | --------------------- | ----------- |
+| `AT+WIFISTAIP?`  | `+WIFISTAIP=<ip>`     | `OK`        |
+| `AT+WIFISTAIP=?` | *Command description* | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<ip>`    | RO     | string | IP address  |
+
+Example:
+```
+AT+WIFISTAIP?
++WIFISTAIP="192.168.88.50"
+OK
+```
+
+### AT+WIFISTAMAC
+
+This command is used to read WiFi STA mac address.
+
+| Command           | Return Value          | Return Code |
+| ----------------- | --------------------- | ----------- |
+| `AT+WIFISTAMAC?`  | `+WIFISTAMAC=<mac>`   | `OK`        |
+| `AT+WIFISTAMAC=?` | *Command description* | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<mac>`   | RO     | string | IP address  |
+
+Example:
+```
+AT+WIFISTAMAC?
++WIFISTAMAC="30:c6:f7:x3:ab:5c"
+OK
+```
+
+
+### AT+WIFIAPIP
+
+This command is used to read WiFi AP ip address.
+
+| Command         | Return Value          | Return Code |
+| --------------- | --------------------- | ----------- |
+| `AT+WIFIAPIP?`  | `+WIFIAPIP=<ip>`      | `OK`        |
+| `AT+WIFIAPIP=?` | *Command description* | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<ip>`    | RO     | string | IP address  |
+
+Example:
+```
+AT+WIFIAPIP?
++WIFIAPIP="192.168.4.1"
+OK
+```
+
+### AT+WIFIAPMAC
+
+This command is used to read WiFi AP mac address.
+
+| Command          | Return Value          | Return Code |
+| ---------------- | --------------------- | ----------- |
+| `AT+WIFIAPMAC?`  | `+WIFIAPMAC=<mac>`    | `OK`        |
+| `AT+WIFIAPMAC=?` | *Command description* | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<mac>`   | RO     | string | IP address  |
+
+Example:
+```
+AT+WIFIAPMAC?
++WIFIAPMAC="30:c6:f7:x3:ab:5d"
+OK
+```
+
+### AT+WIFIAPMAC
+
+This command is used to scan WiFi AP.
+
+| Command         | Return Value                       | Return Code |
+| --------------- | ---------------------------------- | ----------- |
+| `AT+WIFIAPSCAN` | `+WIFIAPSCAN=<ssid>,<auth>,<rssi>` | `OK`        |
+
+| Parameter | Access | Type   | Description                        |
+| --------- | ------ | ------ | ---------------------------------- |
+| `<ssid>`  | RO     | string | AP SSID (max length 32)            |
+| `<auth>`  | RO     | uint8  | AP require authentication (0 or 1) |
+| `<rssi>`  | RO     | int8   | AP RSSI in dB                      |
+
+Example:
+```
+AT+WIFIAPSCAN
++WIFIAPSCAN="MirkoTik-E12345",1,-51
++WIFIAPSCAN="Pretty fly for a WiFi",1,-69
++WIFIAPSCAN="Winternet is Coming",1,-72
++WIFIAPSCAN="The LAN Before Time",1,-75
+OK
+```
+
+## Serial commands
+
+### AT+SERIAL
+
+This command is used to read WiFi AP mac address.
+
+| Command                                                             | Return Value                                                      | Return Code |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------- |
+| `AT+SERIAL<id>?`                                                    | `+SERIAL<id>=<mode>,<baud_rate>,<data_bits>,<stop_bits>,<parity>` | `OK`        |
+| `AT+SERIAL<id>=<mode>,<baud_rate>,<data_bits>,<stop_bits>,<parity>` | -                                                                 | `OK`        |
+| `AT+SERIAL<id>=?`                                                   | *Command description*                                             | `OK`        |
+
+| Parameter     | Access | Type   | Description                                                      |
+| ------------- | ------ | ------ | ---------------------------------------------------------------- |
+| `<id>`        | RW     | uint8  | Serial id (0,1,2?, some chips has only 2 uart)                   |
+| `<mode>`      | RW     | uint8  | Serial mode (NONE=0, LOG=1, MODBUS=2, NEXTION=3, SCRIPT=4, AT=5) |
+| `<baud_rate>` | RW     | uint32 | Serial baud rate                                                 |
+| `<data_bits>` | RW     | uint8  | Serial data bits (enum values uart_word_length_t)                |
+| `<stop_bits>` | RW     | uint8  | Serial stop bits (enum values uart_stop_bits_t)                  |
+| `<parity>`    | RW     | uint8  | Serial parity (enum values uart_parity_t)                        |
+
+Example:
+```
+AT+SERIAL1?
++SERIAL0=0,115200,3,1,0
 OK
 ```

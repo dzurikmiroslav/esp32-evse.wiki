@@ -13,7 +13,7 @@ Modbus RTU can be set in serial settings, any serial interface (UART, RS-485) ca
 
 | Register Address | Number Of Registers | Access | Description | Representation |
 |---|---|---|---|---|
-| 100 | 1 | R | EVSE state (A, B0, B1, C0, C1, D0, D1, E, F) | char[2] |
+| 100 | 1 | R | EVSE state (A, B1, B2, C1, C2, D1, D2, E, F) | char[2] |
 | 101 | 2 | R | EVSE error bits | uint32 |
 | 103 | 1 | R/W | Charging enabled (enabled=1, disabled=0) | uint16 |
 | 104 | 1 | R/W | Charger available (available=1, available=0) | uint16 |

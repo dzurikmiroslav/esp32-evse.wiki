@@ -992,7 +992,6 @@ AT+WIFISTAMAC?
 OK
 ```
 
-
 ### AT+WIFIAPIP
 
 This command is used to read WiFi AP ip address.
@@ -1061,7 +1060,7 @@ OK
 
 ### AT+SERIAL
 
-This command is used to read WiFi AP mac address.
+This command is used to read/write serial configuration.
 
 | Command                                                             | Return Value                                                      | Return Code |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------- |
@@ -1080,10 +1079,13 @@ This command is used to read WiFi AP mac address.
 
 Example:
 ```
-AT+SERIAL1?
+AT+SERIAL0?
 +SERIAL0=0,115200,3,1,0
 OK
 ```
+
+> **Note** 
+> Remember which serial are you using for AT commands. Affer changing of you currenty used serial, you will not be able to revert the changes.
 
 <hr/>
 

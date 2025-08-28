@@ -84,7 +84,7 @@ OK
 
 ### AT+HEAP
 
-This command is used to read mempry heap status.
+This command is used to read memory heap status.
 
 | Command     | Return Value           | Return Code |
 | ----------- | ---------------------- | ----------- |
@@ -173,11 +173,11 @@ This command is used to read measured temperature.
 | `AT+TEMP?`  | `+TEMP=<count>,<high>,<low>` | `OK`        |
 | `AT+TEMP=?` | *Command description*        | `OK`        |
 
-| Parameter | Access | Type  | Description                    |
-| --------- | ------ | ----- | ------------------------------ |
-| `<count>` | RO     | uint8 | Count of temperature sensors   |
-| `<high>`  | RO     | int32 | Higest temperature in dg.C*100 |
-| `<low>`   | RO     | int32 | Lowest temperature in dg.C*100 |
+| Parameter | Access | Type  | Description                     |
+| --------- | ------ | ----- | ------------------------------- |
+| `<count>` | RO     | uint8 | Count of temperature sensors    |
+| `<high>`  | RO     | int32 | Highest temperature in dg.C*100 |
+| `<low>`   | RO     | int32 | Lowest temperature in dg.C*100  |
 
 Example:
 ```
@@ -196,7 +196,7 @@ OK
 > **Note** 
 > First reading has 2 temperature sensors.
 > Second reading has 1 temperature sensor.
-> Last reading has no temperature sesnor.
+> Last reading has no temperature sensor.
 
 ### AT+TIME
 
@@ -287,11 +287,11 @@ OK
 ```
 
 > **Note** 
-> When charger is set avaialble=0 it not mean that state always will be F. Error can reset the state to E.
+> When charger is set available=0 it not mean that state always will be F. Error can reset the state to E.
 
 ### AT+REQAUTH
 
-This command is used to read/write evse require auhtorization before start charging.
+This command is used to read/write evse require authorization before start charging.
 
 | Command                     | Return Value              | Return Code |
 | --------------------------- | ------------------------- | ----------- |
@@ -301,7 +301,7 @@ This command is used to read/write evse require auhtorization before start charg
 
 | Parameter        | Access | Type  | Description                        |
 | ---------------- | ------ | ----- | ---------------------------------- |
-| `<require_auth>` | RW     | uint8 | Is required auhtorization (0 or 1) |
+| `<require_auth>` | RW     | uint8 | Is required authorization (0 or 1) |
 
 Example:
 ```
@@ -312,7 +312,7 @@ OK
 
 ### AT+PENDAUTH
 
-This command is used to read evse pending auhtorization.
+This command is used to read evse pending authorization.
 
 
 | Command         | Return Value               | Return Code |
@@ -322,7 +322,7 @@ This command is used to read evse pending auhtorization.
 
 | Parameter        | Access | Type  | Description                       |
 | ---------------- | ------ | ----- | --------------------------------- |
-| `<pending_auth>` | RO     | uint8 | Is pending auhtorization (0 or 1) |
+| `<pending_auth>` | RO     | uint8 | Is pending authorization (0 or 1) |
 
 Example:
 ```
@@ -333,7 +333,7 @@ OK
 
 ### AT+AUTH
 
-This command is confirm pending auhtorization.
+This command is confirm pending authorization.
 
 
 | Command   | Return Value | Return Code |
@@ -416,17 +416,17 @@ OK
 
 ### AT+CONSUMLIM
 
-This command is used to read/write consumtion limit.
+This command is used to read/write consumption limit.
 
-| Command                     | Return Value              | Return Code |
-| --------------------------- | ------------------------- | ----------- |
-| `AT+CONSUMLIM?`             | `+CONSUMLIM=<consumtion>` | `OK`        |
-| `AT+CONSUMLIM=<consumtion>` | -                         | `OK`        |
-| `AT+CONSUMLIM=?`            | *Command description*     | `OK`        |
+| Command                      | Return Value               | Return Code |
+| ---------------------------- | -------------------------- | ----------- |
+| `AT+CONSUMLIM?`              | `+CONSUMLIM=<consumption>` | `OK`        |
+| `AT+CONSUMLIM=<consumption>` | -                          | `OK`        |
+| `AT+CONSUMLIM=?`             | *Command description*      | `OK`        |
 
-| Parameter      | Access | Type   | Description       |
-| -------------- | ------ | ------ | ----------------- |
-| `<consumtion>` | RW     | uint32 | Consumption in Wh |
+| Parameter       | Access | Type   | Description       |
+| --------------- | ------ | ------ | ----------------- |
+| `<consumption>` | RW     | uint32 | Consumption in Wh |
 
 Example:
 ```
@@ -439,17 +439,17 @@ OK
 
 ### AT+DEFCONSUMLIM
 
-This command is used to read/write default consumtion limit.
+This command is used to read/write default consumption limit.
 
-| Command                        | Return Value                 | Return Code |
-| ------------------------------ | ---------------------------- | ----------- |
-| `AT+DEFCONSUMLIM?`             | `+DEFCONSUMLIM=<consumtion>` | `OK`        |
-| `AT+DEFCONSUMLIM=<consumtion>` | -                            | `OK`        |
-| `AT+DEFCONSUMLIM=?`            | *Command description*        | `OK`        |
+| Command                         | Return Value                  | Return Code |
+| ------------------------------- | ----------------------------- | ----------- |
+| `AT+DEFCONSUMLIM?`              | `+DEFCONSUMLIM=<consumption>` | `OK`        |
+| `AT+DEFCONSUMLIM=<consumption>` | -                             | `OK`        |
+| `AT+DEFCONSUMLIM=?`             | *Command description*         | `OK`        |
 
-| Parameter      | Access | Type   | Description       |
-| -------------- | ------ | ------ | ----------------- |
-| `<consumtion>` | RW     | uint32 | Consumption in Wh |
+| Parameter       | Access | Type   | Description       |
+| --------------- | ------ | ------ | ----------------- |
+| `<consumption>` | RW     | uint32 | Consumption in Wh |
 
 Example:
 ```
@@ -458,7 +458,7 @@ AT+DEFCONSUMLIM?
 OK
 ```
 > **Note** 
-> This example set 25kWh consumtion limit
+> This example set 25kWh consumption limit
 
 > **Note** 
 > Value 0 mean no limit
@@ -563,7 +563,7 @@ OK
 
 ### AT+SOCKETOUTLET
 
-This command is used to read/write socke outlet instalation. 
+This command is used to read/write socket outlet installation. 
 Available only with PP board. 
 This enable provided cable max current detection and socket lock functionality (if it's available).
 

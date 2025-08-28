@@ -286,6 +286,9 @@ AT+AVAILABLE?
 OK
 ```
 
+> **Note** 
+> When charger is set avaialble=0 it not mean that state always will be F. Error can reset the state to E.
+
 ### AT+REQAUTH
 
 This command is used to read/write evse require auhtorization before start charging.
@@ -1081,3 +1084,37 @@ AT+SERIAL1?
 +SERIAL0=0,115200,3,1,0
 OK
 ```
+
+<hr/>
+
+TODO descibe commands:
+
+AT+DEVNAME
+AT+DEVNAME=?
+
+AT+SOCKETLOCK?
+AT+SOCKETLOCK=?
+
+AT+SOCKETLOCKMINBREAKTIME?
+AT+SOCKETLOCKMINBREAKTIME=?
+
+AT+PROXIMITY?
+AT+PROXIMITY=?
+
+AT+TEMPSENSOR?
+AT+TEMPSENSOR=?
+
+AT+EMETER?
+AT+EMETER=?
+
+AT+SERIALS?
+AT+SERIALS=?
+
+AT+AUXINPUTS?
+AT+AUXINPUTS=?
+
+AT+AUXOUTPUTS?
+AT+AUXOUTPUTS=?
+
+AT+AUXANALOGINPUTS?
+AT+AUXANALOGINPUTS=?

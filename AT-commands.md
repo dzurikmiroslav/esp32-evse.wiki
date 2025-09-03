@@ -2,7 +2,7 @@
 
 ### AT
 
-This command isaa used to check that the communication is working properly.
+This command is used to check that the communication is working properly.
 
 | Command | Return Value | Return Code |
 | ------- | ------------ | ----------- |
@@ -648,7 +648,7 @@ ERROR
 
 ### AT+EMETERTHREEPHASE
 
-This command is used to read/write energy meter three phases.
+This command is used to read/write energy meter three phase mode.
 
 | Command                              | Return Value                       | Return Code |
 | ------------------------------------ | ---------------------------------- | ----------- |
@@ -866,8 +866,7 @@ AT+WIFISTACFG?
 +WIFISTACFG=0,"MirkoTik-E12345",""
 OK
 
-AT+WIFISTACFG?
-+WIFISTACFG=1,"MirkoTik-E99999","topsecret"
+AT+WIFISTACFG=1,"MirkoTik-E99999","topsecret"
 OK
 
 AT+WIFISTACFG?
@@ -1206,7 +1205,7 @@ This command is used to read energy meter.
 
 | Parameter        | Access | Type  | Description                                                 |
 | ---------------- | ------ | ----- | ----------------------------------------------------------- |
-| `<type>`         | RO     | uint8 | Type of energy meter (none=0, current=1, current_voltage=2) |
+| `<type>`         | RO     | uint8 | Type of energy meter (NONE=0, CURRENT=1, CURRENT_VOLTAGE=2) |
 | `<three_phases>` | RO     | uint8 | Three phases energy meter (0 or 1)                          |
 
 Example:
@@ -1225,10 +1224,10 @@ This command is used to read serial definitions.
 | `AT+SERIALS?`  | `+SERIALS=<type>,<name>` | `OK`        |
 | `AT+SERIALS=?` | *Command description*    | `OK`        |
 
-| Parameter | Access | Type   | Description                     |
-| --------- | ------ | ------ | ------------------------------- |
-| `<type>`  | RO     | uint8  | Type of serial (uart=1 rs485=2) |
-| `<name>`  | RO     | string | Name of serial (max length 32)  |
+| Parameter | Access | Type   | Description                      |
+| --------- | ------ | ------ | -------------------------------- |
+| `<type>`  | RO     | uint8  | Type of serial (UART=1, RS485=2) |
+| `<name>`  | RO     | string | Name of serial (max length 32)   |
 
 Example:
 ```

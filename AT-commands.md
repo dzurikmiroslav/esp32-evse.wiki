@@ -2,7 +2,7 @@
 
 ### AT
 
-This command is used to check that the communication is working properly.
+This command isaa used to check that the communication is working properly.
 
 | Command | Return Value | Return Code |
 | ------- | ------------ | ----------- |
@@ -1087,36 +1087,218 @@ OK
 > **Note** 
 > Remember which serial are you using for AT commands. Affer changing of you currenty used serial, you will not be able to revert the changes.
 
-<hr/>
+## Board config
 
-TODO descibe commands:
+This commands provide functionality to read board config.
 
-AT+DEVNAME
-AT+DEVNAME=?
+### AT+DEVNAME
 
+This command is used to read device name.
+
+| Command        | Return Value             | Return Code |
+| -------------- | ------------------------ | ----------- |
+| `AT+DEVNAME?`  | `+DEVNAME=<device_name>` | `OK`        |
+| `AT+DEVNAME=?` | *Command description*    | `OK`        |
+
+| Parameter       | Access | Type   | Description                 |
+| --------------- | ------ | ------ | --------------------------- |
+| `<device_name>` | RO     | string | Device name (max length 32) |
+
+Example:
+```
+AT+DEVNAME?
++DEVNAME="ESP32-DevKitC EVSE"
+OK
+```
+
+### AT+SOCKETLOCK
+
+This command is used to read has defined socket lock.
+
+| Command           | Return Value                | Return Code |
+| ----------------- | --------------------------- | ----------- |
+| `AT+SOCKETLOCK?`  | `+SOCKETLOCK=<socket_lock>` | `OK`        |
+| `AT+SOCKETLOCK=?` | *Command description*       | `OK`        |
+
+| Parameter       | Access | Type  | Description                      |
+| --------------- | ------ | ----- | -------------------------------- |
+| `<socket_lock>` | RO     | uint8 | Has defined socket lock (0 or 1) |
+
+Example:
+```
 AT+SOCKETLOCK?
-AT+SOCKETLOCK=?
++SOCKETLOCK=1
+OK
+```
 
+### AT+SOCKETLOCKMINBREAKTIME
+
+This command is used to read socket lock min break time.
+
+| Command                       | Return Value                               | Return Code |
+| ----------------------------- | ------------------------------------------ | ----------- |
+| `AT+SOCKETLOCKMINBREAKTIME?`  | `+SOCKETLOCKMINBREAKTIME=<min_break_time>` | `OK`        |
+| `AT+SOCKETLOCKMINBREAKTIME=?` | *Command description*                      | `OK`        |
+
+| Parameter          | Access | Type   | Description                      |
+| ------------------ | ------ | ------ | -------------------------------- |
+| `<min_break_time>` | RO     | uint16 | Socket lock min break time in ms |
+
+Example:
+```
 AT+SOCKETLOCKMINBREAKTIME?
-AT+SOCKETLOCKMINBREAKTIME=?
++SOCKETLOCKMINBREAKTIME=1
+OK
+```
 
+### AT+PROXIMITY
+
+This command is used to read has defined proximity pilot.
+
+| Command          | Return Value             | Return Code |
+| ---------------- | ------------------------ | ----------- |
+| `AT+PROXIMITY?`  | `+PROXIMITY=<proximity>` | `OK`        |
+| `AT+PROXIMITY=?` | *Command description*    | `OK`        |
+
+| Parameter     | Access | Type  | Description                          |
+| ------------- | ------ | ----- | ------------------------------------ |
+| `<proximity>` | RO     | uint8 | Has defined proximity pilot (0 or 1) |
+
+Example:
+```
 AT+PROXIMITY?
-AT+PROXIMITY=?
++PROXIMITY=1
+OK
+```
 
+### AT+TEMPSENSOR
+
+This command is used to read has defined temperature sensor bus.
+
+| Command           | Return Value                       | Return Code |
+| ----------------- | ---------------------------------- | ----------- |
+| `AT+TEMPSENSOR?`  | `+TEMPSENSOR=<temperature_sensor>` | `OK`        |
+| `AT+TEMPSENSOR=?` | *Command description*              | `OK`        |
+
+| Parameter              | Access | Type  | Description                                 |
+| ---------------------- | ------ | ----- | ------------------------------------------- |
+| `<temperature_sensor>` | RO     | uint8 | Has defined temperature sensor bus (0 or 1) |
+
+Example:
+```
 AT+TEMPSENSOR?
-AT+TEMPSENSOR=?
++TEMPSENSOR=1
+OK
+```
 
-AT+EMETER?
-AT+EMETER=?
+> **Note** 
+> When you has defined temperature sensor bus, not automaticaly mean you has connected temperature sensor.
+> Command AT+TEMP return count of active temperature sensors.
 
+### AT+EMETER
+
+This command is used to read energy meter.
+
+| Command       | Return Value                    | Return Code |
+| ------------- | ------------------------------- | ----------- |
+| `AT+EMETER?`  | `+EMETER=<type>,<three_phases>` | `OK`        |
+| `AT+EMETER=?` | *Command description*           | `OK`        |
+
+| Parameter        | Access | Type  | Description                                                 |
+| ---------------- | ------ | ----- | ----------------------------------------------------------- |
+| `<type>`         | RO     | uint8 | Type of energy meter (none=0, current=1, current_voltage=2) |
+| `<three_phases>` | RO     | uint8 | Three phases energy meter (0 or 1)                          |
+
+Example:
+```
+AT+TEMPSENSOR?
++EMETER=2,0
+OK
+```
+
+### AT+SERIALS
+
+This command is used to read serial definitions.
+
+| Command        | Return Value             | Return Code |
+| -------------- | ------------------------ | ----------- |
+| `AT+SERIALS?`  | `+SERIALS=<type>,<name>` | `OK`        |
+| `AT+SERIALS=?` | *Command description*    | `OK`        |
+
+| Parameter | Access | Type   | Description                     |
+| --------- | ------ | ------ | ------------------------------- |
+| `<type>`  | RO     | uint8  | Type of serial (uart=1 rs485=2) |
+| `<name>`  | RO     | string | Name of serial (max length 32)  |
+
+Example:
+```
 AT+SERIALS?
-AT+SERIALS=?
++SERIALS=1,"UART via USB"
++SERIALS=2,"RS485"
++SERIALS=1,"UART"
+OK
+```
 
+### AT+AUXINPUTS
+
+This command is used to read aux input definitions.
+
+| Command          | Return Value          | Return Code |
+| ---------------- | --------------------- | ----------- |
+| `AT+AUXINPUTS?`  | `+AUXINPUTS=<name>`   | `OK`        |
+| `AT+AUXINPUTS=?` | *Command description* | `OK`        |
+
+| Parameter | Access | Type   | Description                  |
+| --------- | ------ | ------ | ---------------------------- |
+| `<name>`  | RO     | string | Name of input (max length 8) |
+
+Example:
+```
 AT+AUXINPUTS?
-AT+AUXINPUTS=?
++AUXINPUTS="IN1"
++AUXINPUTS="IN2"
+OK
+```
 
+### AT+AUXOUTPUTS
+
+This command is used to read aux output definitions.
+
+| Command           | Return Value          | Return Code |
+| ----------------- | --------------------- | ----------- |
+| `AT+AUXOUTPUTS?`  | `+AUXOUTPUTS=<name>`  | `OK`        |
+| `AT+AUXOUTPUTS=?` | *Command description* | `OK`        |
+
+| Parameter | Access | Type   | Description                   |
+| --------- | ------ | ------ | ----------------------------- |
+| `<name>`  | RO     | string | Name of output (max length 8) |
+
+Example:
+```
 AT+AUXOUTPUTS?
-AT+AUXOUTPUTS=?
++AUXOUTPUTS="OUT1"
++AUXOUTPUTS="OUT2"
++AUXOUTPUTS="OUT3"
++AUXOUTPUTS="OUT4"
+OK
+```
 
+### AT+AUXANALOGINPUTS
+
+This command is used to read aux analog input definitions.
+
+| Command                | Return Value              | Return Code |
+| ---------------------- | ------------------------- | ----------- |
+| `AT+AUXANALOGINPUTS?`  | `+AUXANALOGINPUTS=<name>` | `OK`        |
+| `AT+AUXANALOGINPUTS=?` | *Command description*     | `OK`        |
+
+| Parameter | Access | Type   | Description                         |
+| --------- | ------ | ------ | ----------------------------------- |
+| `<name>`  | RO     | string | Name of analog input (max length 8) |
+
+Example:
+```
 AT+AUXANALOGINPUTS?
-AT+AUXANALOGINPUTS=?
++AUXANALOGINPUTS="IN3"
+OK
+```

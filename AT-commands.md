@@ -50,6 +50,80 @@ AT+HEAP=?
 OK
 ```
 
+### AT+SUB
+
+This command is used to subscribe periodical reading other command.
+
+| Command                     | Return Value          | Return Code     |
+| --------------------------- | --------------------- | --------------- |
+| `AT+SUB=<command>,<period>` | -                     | `OK` \| `ERROR` |
+| `AT+SUB=?`                  | *Command description* | `OK`            |
+
+| Parameter   | Access | Type   | Description                     |
+| ----------- | ------ | ------ | ------------------------------- |
+| `<command>` | W      | string | AT command name (max length 32) |
+| `<period>`  | W      | uint32 | Time period in ms               |
+
+Example:
+
+```
+AT+SUB="+ENABLE",1000
+OK
+AT+SUB="+AVAILABLE",2000
+OK
++ENABLE=1
++ENABLE=1
++AVAILABLE=1
++ENABLE=1
++ENABLE=1
++AVAILABLE=1
+```
+
+> **Note** 
+> Only works with read commands (not write, test or execute).
+> When you multiple time subscribe same command, will only update period.
+> AT commands task run in 100ms delay loop, period with lower value has no effect.
+
+### AT+UNSUB
+
+This command is used to unsubscribe periodical reading other command.
+
+| Command              | Return Value          | Return Code |
+| -------------------- | --------------------- | ----------- |
+| `AT+UNSUB=<command>` | -                     | `OK`        |
+| `AT+UNSUB=?`         | *Command description* | `OK`        |
+
+| Parameter   | Access | Type   | Description                     |
+| ----------- | ------ | ------ | ------------------------------- |
+| `<command>` | W      | string | AT command name (max length 32) |
+
+Example:
+
+```
+AT+SUB="+ENABLE",1000
+OK
+AT+SUB="+AVAILABLE",1000
+OK
++ENABLE=1
++AVAILABLE=1
++ENABLE=1
++AVAILABLE=1
+AT+UNSUB="+ENABLE"
++AVAILABLE=1
++AVAILABLE=1
+
+AT+SUB="+ENABLE",1000
+OK
+AT+SUB="+AVAILABLE",1000
+OK
++ENABLE=1
++AVAILABLE=1
+AT+UNSUB=""
+```
+
+> **Note** 
+> Call with empty string remove all command subscription.
+
 ## System commands
 
 ### AT+RST

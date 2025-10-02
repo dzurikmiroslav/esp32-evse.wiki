@@ -134,6 +134,19 @@ This command is used to reboot device
 | -------- | ------------ | ----------- |
 | `AT+RST` | -            | `OK`        |
 
+### AT+UPTIME
+
+This command is used to read time since start.
+
+| Command       | Return Value          | Return Code |
+| ------------- | --------------------- | ----------- |
+| `AT+UPTIME?`  | `+UPTIME=<uptime>`    | `OK`        |
+| `AT+UPTIME=?` | *Command description* | `OK`        |
+
+| Parameter | Access | Type   | Description |
+| --------- | ------ | ------ | ----------- |
+| `<time>`  | RW     | uint32 | Time in s   |
+
 ### AT+CHIP
 
 This command is used to read ESP32 chip model info.
@@ -312,6 +325,26 @@ Example:
 ```
 AT+STATE?
 +STATE=4
+OK
+```
+
+### AT+ERROR
+
+This command is used to read evse error bits.
+
+| Command      | Return Value          | Return Code |
+| ------------ | --------------------- | ----------- |
+| `AT+ERROR?`  | `+ERROR=<error>`      | `OK`        |
+| `AT+ERROR=?` | *Command description* | `OK`        |
+
+| Parameter | Access | Type   | Description    |
+| --------- | ------ | ------ | -------------- |
+| `<error>` | RO     | uint32 | EVSE error bit |
+
+Example:
+```
+AT+ERROR?
++ERROR=0
 OK
 ```
 
@@ -660,6 +693,27 @@ OK
 
 > **Note** 
 > Value 0 mean no limit
+
+### AT+LIMREACH
+
+This command is used to read if any charging limit was reached. 
+
+| Command         | Return Value          | Return Code |
+| --------------- | --------------------- | ----------- |
+| `AT+LIMREACH?`  | `+LIMREACH=<reached>` | `OK`        |
+| `AT+LIMREACH=?` | *Command description* | `OK`        |
+
+| Parameter   | Access | Type  | Description                        |
+| ----------- | ------ | ----- | ---------------------------------- |
+| `<reached>` | R      | uint8 | Is charging limit reached (0 or 1) |
+
+Example:
+```
+AT+LIMREACH?
++LIMREACH=0
+OK
+```
+
 
 ## Energy meter commands
 

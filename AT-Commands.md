@@ -1,8 +1,10 @@
 ## Basic commands
 
+When AT Commands module is enabled, at startup, the device will print automatically on the line the `RDY` message only once, to inform the client that communication can start. Since this mostly happens when the board booted up, it can be useful to detect on the client side a freshly booted state.
+
 ### AT
 
-This command is used to check that the communication is working properly.
+Check that the communication is working properly.
 
 | Command | Return Value | Return Code |
 | ------- | ------------ | ----------- |
@@ -10,7 +12,7 @@ This command is used to check that the communication is working properly.
 
 ### ATE
 
-This command is used to see the AT command input on the Serial Terminal.
+Echo back to the client the AT command input (see the entered commands on a serial console terminal).
 
 | Command     | Return Value | Return Code |
 | ----------- | ------------ | ----------- |
@@ -22,7 +24,7 @@ This command is used to see the AT command input on the Serial Terminal.
 
 ### AT+CMD
 
-This command is used to print all AT commands.
+List all the supported AT commands by the ESP32-EVSE device.
 
 | Command  | Return Value       | Return Code |
 | -------- | ------------------ | ----------- |
@@ -52,7 +54,7 @@ OK
 
 ### AT+SUB
 
-This command is used to subscribe periodical reading other command.
+Subscribe to periodic response to other commands, let ESP32-EVSE send responses automatically, repeatedly.
 
 | Command                     | Return Value          | Return Code     |
 | --------------------------- | --------------------- | --------------- |
@@ -81,12 +83,12 @@ OK
 
 > **Note** 
 > Only works with read commands (not write, test or execute).
-> When you multiple time subscribe same command, will only update period.
-> AT commands task run in 100ms delay loop, period with lower value has no effect.
+> When you subscribe multiple times to the same command, only the period will be updated.
+> AT commands task run in 100ms delay loop, setting any period of lower value has no effect.
 
 ### AT+UNSUB
 
-This command is used to unsubscribe periodical reading other command.
+Unsubscribe periodical reading of a certain command.
 
 | Command              | Return Value          | Return Code |
 | -------------------- | --------------------- | ----------- |
@@ -122,13 +124,13 @@ AT+UNSUB=""
 ```
 
 > **Note** 
-> Call with empty string remove all command subscription.
+> Call with empty string remove all command subscriptions.
 
 ## System commands
 
 ### AT+RST
 
-This command is used to reboot device
+Restart ESP32-EVSE device.
 
 | Command  | Return Value | Return Code |
 | -------- | ------------ | ----------- |
@@ -136,7 +138,7 @@ This command is used to reboot device
 
 ### AT+UPTIME
 
-This command is used to read time since start.
+Print time since last boot, in senconds.
 
 | Command       | Return Value          | Return Code |
 | ------------- | --------------------- | ----------- |
@@ -149,7 +151,7 @@ This command is used to read time since start.
 
 ### AT+CHIP
 
-This command is used to read ESP32 chip model info.
+Print ESP32 chip model information.
 
 | Command     | Return Value                       | Return Code |
 | ----------- | ---------------------------------- | ----------- |
@@ -171,7 +173,7 @@ OK
 
 ### AT+HEAP
 
-This command is used to read memory heap status.
+Print memory heap status.
 
 | Command     | Return Value           | Return Code |
 | ----------- | ---------------------- | ----------- |
@@ -192,7 +194,7 @@ OK
 
 ### AT+VER
 
-This command is used to read esp32-evse version.
+Print ESP32-EVSE firmware version.
 
 | Command    | Return Value          | Return Code |
 | ---------- | --------------------- | ----------- |
@@ -206,13 +208,13 @@ This command is used to read esp32-evse version.
 Example:
 ```
 AT+VER?
-+VER="1.3.2"
++VER="2.0.0"
 OK
 ```
 
 ### AT+IDFVER
 
-This command is used to read ESP-IDF version.
+Print ESP-IDF version that was used to build the firmware.
 
 | Command       | Return Value          | Return Code |
 | ------------- | --------------------- | ----------- |
@@ -232,7 +234,7 @@ OK
 
 ### AT+BUILDTIME
 
-This command is used to read datetime of build.
+Print the datetime of build.
 
 | Command          | Return Value               | Return Code |
 | ---------------- | -------------------------- | ----------- |
@@ -253,7 +255,7 @@ OK
 
 ### AT+TEMP
 
-This command is used to read measured temperature.
+Print the measured temperature values.
 
 | Command     | Return Value                 | Return Code |
 | ----------- | ---------------------------- | ----------- |
@@ -281,13 +283,11 @@ AT+TEMP?
 OK
 ```
 > **Note** 
-> First reading has 2 temperature sensors.
-> Second reading has 1 temperature sensor.
-> Last reading has no temperature sensor.
+> In the example above: first reading has 2 temperature sensors; second reading has 1 temperature sensor; last reading has no temperature sensor.
 
 ### AT+TIME
 
-This command is used to read/write epoch Unix timestamp.
+Read/write epoch Unix timestamp (write to set the system time manually).
 
 | Command          | Return Value          | Return Code |
 | ---------------- | --------------------- | ----------- |
@@ -310,7 +310,7 @@ OK
 
 ### AT+STATE
 
-This command is used to read evse state.
+Print ESP32-EVSE internal state according to J1772 standard.
 
 | Command      | Return Value          | Return Code |
 | ------------ | --------------------- | ----------- |
@@ -330,7 +330,7 @@ OK
 
 ### AT+ERROR
 
-This command is used to read evse error bits.
+Print ESP32-EVSE [error bits](https://github.com/dzurikmiroslav/esp32-evse/blob/2fbb62fade1f56bda89c5875871fef60d9c13a72/components/evse/include/evse.h#L11) in decimal value (use bitmask to decode).
 
 | Command      | Return Value          | Return Code |
 | ------------ | --------------------- | ----------- |
@@ -350,7 +350,7 @@ OK
 
 ### AT+ENABLE
 
-This command is used to read/write evse charging enabled.
+Read/write ESP32-EVSE charging enabled setting.
 
 | Command              | Return Value          | Return Code |
 | -------------------- | --------------------- | ----------- |
@@ -374,7 +374,7 @@ OK
 
 ### AT+AVAILABLE
 
-This command is used to read/write evse charging available (F state).
+Read/write ESP32-EVSE charging available setting (F state).
 
 | Command                    | Return Value             | Return Code |
 | -------------------------- | ------------------------ | ----------- |
@@ -394,11 +394,11 @@ OK
 ```
 
 > **Note** 
-> When charger is set available=0 it not mean that state always will be F. Error can reset the state to E.
+> When ESP32-EVSE is set available=0 it not mean that state always will be F. Error can override the state to E.
 
 ### AT+REQAUTH
 
-This command is used to read/write evse require authorization before start charging.
+Read/write ESP32-EVSE require authorization option before starting to charge.
 
 | Command                     | Return Value              | Return Code |
 | --------------------------- | ------------------------- | ----------- |
@@ -419,7 +419,7 @@ OK
 
 ### AT+PENDAUTH
 
-This command is used to read evse pending authorization.
+Print the state of the ESP32-EVSE pending authorization bit.
 
 
 | Command         | Return Value               | Return Code |
@@ -440,7 +440,7 @@ OK
 
 ### AT+AUTH
 
-This command is confirm pending authorization.
+This command is to confirm the pending authorization, and allow the system to charge.
 
 
 | Command   | Return Value | Return Code |
@@ -455,7 +455,7 @@ OK
 
 ### AT+CHCUR
 
-This command is used to read/write charging current. Value must be in range 6A - MAXCHCUR.
+Read/write the actual charging current value. Value must be in range 6A - MAXCHCUR.
 
 | Command              | Return Value          | Return Code     |
 | -------------------- | --------------------- | --------------- |
@@ -477,11 +477,11 @@ AT+CHCUR=20
 ERROR
 ```
 > **Note** 
-> Return error because value 2A out of range (6A is lower limit)
+> The example above returns error because value 2A is out of range (6A is lower limit)
 
 ### AT+DEFCHCUR
 
-This command is used to read/write default charging current. Value must be in range 6A - MAXCHCUR.
+Read/write default charging current. Value must be in range 6A - MAXCHCUR.
 
 | Command                 | Return Value          | Return Code     |
 | ----------------------- | --------------------- | --------------- |
@@ -502,7 +502,7 @@ OK
 
 ### AT+MAXCHCUR
 
-This command is used to read/write max charging current. Value must be in range 6A - 63A.
+Read/write max charging current. Value must be in range 6A - 63A.
 
 | Command                 | Return Value          | Return Code     |
 | ----------------------- | --------------------- | --------------- |
@@ -521,9 +521,12 @@ AT+MAXCHCUR?
 OK
 ```
 
+> **Note** 
+> Set this to match the electrical limits of your installation!
+
 ### AT+CONSUMLIM
 
-This command is used to read/write consumption limit.
+Read/write energy consumption limit (stop charging session if the limit has been hit).
 
 | Command                      | Return Value               | Return Code |
 | ---------------------------- | -------------------------- | ----------- |
@@ -546,7 +549,7 @@ OK
 
 ### AT+DEFCONSUMLIM
 
-This command is used to read/write default consumption limit.
+Read/write the default consumption limit.
 
 | Command                         | Return Value                  | Return Code |
 | ------------------------------- | ----------------------------- | ----------- |
@@ -565,14 +568,14 @@ AT+DEFCONSUMLIM?
 OK
 ```
 > **Note** 
-> This example set 25kWh consumption limit
+> This example sets a 25kWh amount of energy consumption limit
 
 > **Note** 
 > Value 0 mean no limit
 
 ### AT+CHTIMELIM
 
-This command is used to read/write charging time limit.
+Read/write charging time limit (stop charging session if the limit has been hit).
 
 | Command               | Return Value          | Return Code |
 | --------------------- | --------------------- | ----------- |
@@ -591,14 +594,14 @@ OK
 ```
 
 > **Note** 
-> This example set 2h charging time limit
+> This example sets a 2h charging time limit
 
 > **Note** 
 > Value 0 mean no limit
 
 ### AT+DEFCHTIMELIM
 
-This command is used to read/write default charging time limit.
+Read/write the default charging time limit.
 
 | Command                  | Return Value           | Return Code |
 | ------------------------ | ---------------------- | ----------- |
@@ -622,7 +625,7 @@ OK
 
 ### AT+UNDERPOWERLIM
 
-This command is used to read/write under power charging limit.
+Read/write under power charging limit (stop charging session when power falls under the limit).
 
 | Command                    | Return Value             | Return Code |
 | -------------------------- | ------------------------ | ----------- |
@@ -646,7 +649,7 @@ OK
 
 ### AT+DEFUNDERPOWERLIM
 
-This command is used to read/write default under power charging limit.
+Read/write the default under power charging limit.
 
 | Command                       | Return Value                | Return Code |
 | ----------------------------- | --------------------------- | ----------- |
@@ -668,11 +671,30 @@ OK
 > **Note** 
 > Value 0 mean no limit
 
+### AT+LIMREACH
+
+Print the state of the charging limit bit (any limit was reached). 
+
+| Command         | Return Value          | Return Code |
+| --------------- | --------------------- | ----------- |
+| `AT+LIMREACH?`  | `+LIMREACH=<reached>` | `OK`        |
+| `AT+LIMREACH=?` | *Command description* | `OK`        |
+
+| Parameter   | Access | Type  | Description                        |
+| ----------- | ------ | ----- | ---------------------------------- |
+| `<reached>` | R      | uint8 | Is charging limit reached (0 or 1) |
+
+Example:
+```
+AT+LIMREACH?
++LIMREACH=0
+OK
+```
+
 ### AT+SOCKETOUTLET
 
-This command is used to read/write socket outlet installation. 
-Available only with PP board. 
-This enable provided cable max current detection and socket lock functionality (if it's available).
+Read/write socket outlet installation setting. Set it only for PP board. 
+This enables detection of provided cable max current, and socket lock functionality (if it's available).
 
 | Command                           | Return Value                    | Return Code     |
 | --------------------------------- | ------------------------------- | --------------- |
@@ -694,32 +716,11 @@ OK
 > **Note** 
 > Value 0 mean no limit
 
-### AT+LIMREACH
-
-This command is used to read if any charging limit was reached. 
-
-| Command         | Return Value          | Return Code |
-| --------------- | --------------------- | ----------- |
-| `AT+LIMREACH?`  | `+LIMREACH=<reached>` | `OK`        |
-| `AT+LIMREACH=?` | *Command description* | `OK`        |
-
-| Parameter   | Access | Type  | Description                        |
-| ----------- | ------ | ----- | ---------------------------------- |
-| `<reached>` | R      | uint8 | Is charging limit reached (0 or 1) |
-
-Example:
-```
-AT+LIMREACH?
-+LIMREACH=0
-OK
-```
-
-
 ## Energy meter commands
 
 ### AT+EMETERMODE
 
-This command is used to read/write energy meter mode. 
+Read/write energy meter mode. 
 Value CUR require `EMETER=(2|1),x`.
 Value CUR_VLT require `EMETER=2,x`.
 
@@ -744,12 +745,11 @@ ERROR
 ```
 
 > **Note** 
-> Set value 5 fail because is out of range
+> In the example above, value 5 fails because it is out of range
 
 ### AT+EMETERACVOLTAGE
 
-This command is used to read/write energy meter voltage. 
-Which is used for calcuation DUMMY and CUR mode (in range 100V - 300V).
+Read/write energy meter voltage setting, used for calcuation in DUMMY and CUR mode (use range 100V - 300V).
 
 | Command                        | Return Value                 | Return Code     |
 | ------------------------------ | ---------------------------- | --------------- |
@@ -772,11 +772,11 @@ ERROR
 ```
 
 > **Note** 
-> Set value 305 fail because is out of range
+> In the example above, setting value 305 fails because it is out of range
 
 ### AT+EMETERTHREEPHASE
 
-This command is used to read/write energy meter three phase mode.
+Read/write energy meter three phase mode setting.
 
 | Command                              | Return Value                       | Return Code |
 | ------------------------------------ | ---------------------------------- | ----------- |
@@ -797,7 +797,7 @@ OK
 
 ### AT+EMETERPOWER
 
-This command is used to read actual charging power.
+Print the value of the actual charging power.
 
 | Command            | Return Value           | Return Code |
 | ------------------ | ---------------------- | ----------- |
@@ -817,7 +817,7 @@ OK
 
 ### AT+EMETERSESTIME
 
-This command is used to read session time.
+Print the duration of the current charging session.
 
 | Command              | Return Value            | Return Code |
 | -------------------- | ----------------------- | ----------- |
@@ -837,7 +837,7 @@ OK
 
 ### AT+EMETERCHTIME
 
-This command is used to read charging time.
+Print the amount of time spent with charging.
 
 | Command             | Return Value           | Return Code |
 | ------------------- | ---------------------- | ----------- |
@@ -857,7 +857,7 @@ OK
 
 ### AT+EMETERCONSUM
 
-This command is used to read consumption.
+Print the energy consumption of the actual session.
 
 | Command             | Return Value                  | Return Code |
 | ------------------- | ----------------------------- | ----------- |
@@ -877,7 +877,7 @@ OK
 
 ### AT+EMETERTOTCONSUM
 
-This command is used to read/reset total consumption.
+Read/reset the total energy delivered with this ESP32-EVSE device.
 
 | Command                            | Return Value                     | Return Code     |
 | ---------------------------------- | -------------------------------- | --------------- |
@@ -902,12 +902,12 @@ AT+EMETERCONSUM=5
 ERROR
 ```
 > **Note** 
-> For reset total consumtion write value 0, other values will throw error.
+> To reset total consumtion use value 0, other values will throw error.
 
 
 ### AT+EMETERVOLTAGE
 
-This command is used to read measured or provided voltage.
+Print the measured or preset voltage.
 
 | Command              | Return Value                                | Return Code |
 | -------------------- | ------------------------------------------- | ----------- |
@@ -932,11 +932,11 @@ OK
 ```
 
 > **Note** 
-> When energy meter is single phase, L2 and L3 voltage is 0.
+> When energy meter is single phase, L2 and L3 voltage are 0.
 
 ### AT+EMETERCURRENT
 
-This command is used to read measured or provided current.
+Print the measured or preset current.
 
 | Command              | Return Value                                | Return Code |
 | -------------------- | ------------------------------------------- | ----------- |
@@ -961,13 +961,13 @@ OK
 ```
 
 > **Note** 
-> When energy meter is single phase, L2 and L3 current is 0.
+> When energy meter is single phase, L2 and L3 current are 0.
 
 ## Wifi commands
 
 ### AT+WIFISTACFG
 
-This command is used to read/write WiFi STA confoguration.
+Read/write WiFi client confoguration.
 
 | Command                                     | Return Value                              | Return Code     |
 | ------------------------------------------- | ----------------------------------------- | --------------- |
@@ -1003,12 +1003,12 @@ OK
 ```
 
 > **Note** 
-> Calling WIFISTACFG=(0|1) only disable/enable STA, SSID and password will be not modified.
+> Calling WIFISTACFG=(0|1) only disables/enables client mode, SSID and password will be not modified.
 
 
 ### AT+WIFIAPCFG
 
-This command is used to read/write WiFi AP configuration.
+Read/write WiFi access point mode configuration.
 
 | Command                  | Return Value                  | Return Code |
 | ------------------------ | ----------------------------- | ----------- |
@@ -1024,23 +1024,23 @@ This command is used to read/write WiFi AP configuration.
 Example:
 ```
 AT+WIFIAPCFG?
-+WIFIAPCFG=0,"evse-03fc60"
++WIFIAPCFG=0,"ESP32-EVSE-03fc60"
 OK
 
 AT+WIFIAPCFG=1
 OK
 
 AT+WIFISTACFG?
-+WIFIAPCFG=1,"evse-03fb59"
++WIFIAPCFG=1,"ESP32-EVSE-03fb59"
 OK
 ```
 
 > **Note** 
-> After enabling AP if not client connected in 1 minute, AP will be disabled.
+> After enabling access point mode, if there's no client connected within 1 minute, access point mode will be disabled.
 
 ### AT+WIFISTACONN
 
-This command is used to read WiFi STA connection state.
+Print WiFi client mode connection state.
 
 | Command            | Return Value                       | Return Code |
 | ------------------ | ---------------------------------- | ----------- |
@@ -1061,7 +1061,7 @@ OK
 
 ### AT+WIFIAPCONN
 
-This command is used to read WiFi AP connection state.
+Print WiFi access point mode connection state.
 
 | Command           | Return Value               | Return Code |
 | ----------------- | -------------------------- | ----------- |
@@ -1081,7 +1081,7 @@ OK
 
 ### AT+WIFISTAIP
 
-This command is used to read WiFi STA ip address.
+Print WiFi client IP address.
 
 | Command          | Return Value          | Return Code |
 | ---------------- | --------------------- | ----------- |
@@ -1101,7 +1101,7 @@ OK
 
 ### AT+WIFISTAMAC
 
-This command is used to read WiFi STA mac address.
+Print WiFi client MAC address.
 
 | Command           | Return Value          | Return Code |
 | ----------------- | --------------------- | ----------- |
@@ -1121,7 +1121,7 @@ OK
 
 ### AT+WIFIAPIP
 
-This command is used to read WiFi AP ip address.
+Print WiFi access point IP address.
 
 | Command         | Return Value          | Return Code |
 | --------------- | --------------------- | ----------- |
@@ -1141,7 +1141,7 @@ OK
 
 ### AT+WIFIAPMAC
 
-This command is used to read WiFi AP mac address.
+Print WiFi access point MAC address.
 
 | Command          | Return Value          | Return Code |
 | ---------------- | --------------------- | ----------- |
@@ -1161,7 +1161,7 @@ OK
 
 ### AT+WIFIAPMAC
 
-This command is used to scan WiFi AP.
+Scan WiFi for surrounding access points.
 
 | Command         | Return Value                       | Return Code |
 | --------------- | ---------------------------------- | ----------- |
@@ -1187,7 +1187,7 @@ OK
 
 ### AT+SERIAL
 
-This command is used to read/write serial configuration.
+Read/write serial configuration.
 
 | Command                                                             | Return Value                                                      | Return Code |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------- |
@@ -1212,15 +1212,15 @@ OK
 ```
 
 > **Note** 
-> Remember which serial are you using for AT commands. Affer changing of you currenty used serial, you will not be able to revert the changes.
+> Remember which serial port you are using for AT commands. After changing the currenty used serial port, you will not be able to revert the changes from here.
 
 ## Board config
 
-This commands provide functionality to read board config.
+The commands below provide functionality to read board config.
 
 ### AT+DEVNAME
 
-This command is used to read device name.
+Print device name.
 
 | Command        | Return Value             | Return Code |
 | -------------- | ------------------------ | ----------- |
@@ -1240,7 +1240,7 @@ OK
 
 ### AT+SOCKETLOCK
 
-This command is used to read has defined socket lock.
+Print the definition of socket lock.
 
 | Command           | Return Value                | Return Code |
 | ----------------- | --------------------------- | ----------- |
@@ -1260,7 +1260,7 @@ OK
 
 ### AT+SOCKETLOCKMINBREAKTIME
 
-This command is used to read socket lock min break time.
+Print socket lock minimum break time.
 
 | Command                       | Return Value                               | Return Code |
 | ----------------------------- | ------------------------------------------ | ----------- |
@@ -1280,7 +1280,7 @@ OK
 
 ### AT+PROXIMITY
 
-This command is used to read has defined proximity pilot.
+Print the definition of a proximity pilot.
 
 | Command          | Return Value             | Return Code |
 | ---------------- | ------------------------ | ----------- |
@@ -1300,7 +1300,7 @@ OK
 
 ### AT+TEMPSENSOR
 
-This command is used to read has defined temperature sensor bus.
+Print the definition of a temperature sensor bus.
 
 | Command           | Return Value                       | Return Code |
 | ----------------- | ---------------------------------- | ----------- |
@@ -1319,12 +1319,12 @@ OK
 ```
 
 > **Note** 
-> When you has defined temperature sensor bus, not automaticaly mean you has connected temperature sensor.
-> Command AT+TEMP return count of active temperature sensors.
+> When you have defined temperature sensor bus, it doesn't automaticaly mean you have a connected temperature sensor.
+> Command AT+TEMP returns the count of the active temperature sensors.
 
 ### AT+EMETER
 
-This command is used to read energy meter.
+Print the energy meter settings.
 
 | Command       | Return Value                    | Return Code |
 | ------------- | ------------------------------- | ----------- |
@@ -1345,7 +1345,7 @@ OK
 
 ### AT+SERIALS
 
-This command is used to read serial definitions.
+Print the serial definitions.
 
 | Command        | Return Value             | Return Code |
 | -------------- | ------------------------ | ----------- |
@@ -1368,7 +1368,7 @@ OK
 
 ### AT+AUXINPUTS
 
-This command is used to read aux input definitions.
+Print AUX input definitions.
 
 | Command          | Return Value          | Return Code |
 | ---------------- | --------------------- | ----------- |
@@ -1389,7 +1389,7 @@ OK
 
 ### AT+AUXOUTPUTS
 
-This command is used to read aux output definitions.
+Print AUX output definitions.
 
 | Command           | Return Value          | Return Code |
 | ----------------- | --------------------- | ----------- |
@@ -1412,7 +1412,7 @@ OK
 
 ### AT+AUXANALOGINPUTS
 
-This command is used to read aux analog input definitions.
+Print AUX analog input definitions.
 
 | Command                | Return Value              | Return Code |
 | ---------------------- | ------------------------- | ----------- |

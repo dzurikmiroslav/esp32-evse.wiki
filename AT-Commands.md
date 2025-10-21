@@ -1005,44 +1005,6 @@ OK
 > **Note** 
 > Calling WIFISTACFG=(0|1) only disable/enable STA, SSID and password will be not modified.
 
-### AT+WIFISTASTATIC
-
-This command is used to read/write WiFi STA static IP configuration.
-
-| Command                                                | Return Value                                     | Return Code     |
-| ------------------------------------------------------ | ------------------------------------------------ | --------------- |
-| `AT+WIFISTASTATIC?`                                   | `+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>` | `OK`            |
-| `AT+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>` | -                                                | `OK` \| `ERROR` |
-| `AT+WIFISTASTATIC=?`                                  | *Command description*                            | `OK`            |
-
-| Parameter   | Access | Type   | Description                        |
-| ----------- | ------ | ------ | ---------------------------------- |
-| `<enabled>` | RW     | uint8  | Enabled/disable static IP (0 or 1) |
-| `<ip>`      | RW     | string | IP address (max length 32)         |
-| `<gateway>` | RW     | string | Gateway (max length 32)            |
-| `<netmask>` | RW     | string | Netmask (max length 32)            |
-
-Example:
-```
-OK
-AT+WIFISTASTATIC?
-+WIFISTASTATIC=1,"192.168.88.100","192.168.88.1","255.255.255.0"
-OK
-
-AT+WIFISTASTATIC=0
-OK
-
-AT+WIFISTASTATIC?
-+WIFISTASTATIC=0,"192.168.88.100","192.168.88.1","255.255.255.0"
-OK
-
-AT+WIFISTASTATIC=1,"192.168.88.101"
-OK
-```
-
-> **Note** 
-> Calling WIFISTASTATIC=(0|1) only disable/enable static IP, other parameters will be not modified. 
-
 ### AT+WIFIAPCFG
 
 Read/write WiFi access point mode configuration.
@@ -1115,6 +1077,44 @@ AT+WIFIAPCONN?
 +WIFIAPCONN=0
 OK
 ```
+
+### AT+WIFISTASTATIC
+
+This command is used to read/write WiFi STA static IP configuration.
+
+| Command                                                | Return Value                                     | Return Code     |
+| ------------------------------------------------------ | ------------------------------------------------ | --------------- |
+| `AT+WIFISTASTATIC?`                                   | `+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>` | `OK`            |
+| `AT+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>` | -                                                | `OK` \| `ERROR` |
+| `AT+WIFISTASTATIC=?`                                  | *Command description*                            | `OK`            |
+
+| Parameter   | Access | Type   | Description                        |
+| ----------- | ------ | ------ | ---------------------------------- |
+| `<enabled>` | RW     | uint8  | Enabled/disable static IP (0 or 1) |
+| `<ip>`      | RW     | string | IP address (max length 32)         |
+| `<gateway>` | RW     | string | Gateway (max length 32)            |
+| `<netmask>` | RW     | string | Netmask (max length 32)            |
+
+Example:
+```
+OK
+AT+WIFISTASTATIC?
++WIFISTASTATIC=1,"192.168.88.100","192.168.88.1","255.255.255.0"
+OK
+
+AT+WIFISTASTATIC=0
+OK
+
+AT+WIFISTASTATIC?
++WIFISTASTATIC=0,"192.168.88.100","192.168.88.1","255.255.255.0"
+OK
+
+AT+WIFISTASTATIC=1,"192.168.88.101"
+OK
+```
+
+> **Note** 
+> Calling WIFISTASTATIC=(0|1) only disable/enable static IP, other parameters will be not modified. 
 
 ### AT+WIFISTAIP
 

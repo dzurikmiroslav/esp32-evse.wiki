@@ -963,11 +963,11 @@ OK
 > **Note** 
 > When energy meter is single phase, L2 and L3 current are 0.
 
-## Wifi commands
+## Network commands
 
 ### AT+WIFISTACFG
 
-Read/write WiFi client confoguration.
+This command is used to read/write WiFi STA configuration.
 
 | Command                                     | Return Value                              | Return Code     |
 | ------------------------------------------- | ----------------------------------------- | --------------- |
@@ -1003,8 +1003,47 @@ OK
 ```
 
 > **Note** 
-> Calling WIFISTACFG=(0|1) only disables/enables client mode, SSID and password will be not modified.
+> Calling WIFISTACFG=(0|1) only disable/enable STA, SSID and password will be not modified.
 
+### AT+WIFISTASTATCFG
+
+This command is used to read/write WiFi STA static IP configuration.
+
+| Command                                     | Return Value                              | Return Code     |
+| ------------------------------------------- | ----------------------------------------- | --------------- |
+| `AT+WIFISTACFG?`                            | `+WIFISTACFG=<enabled>,<ssid>,<password>` | `OK`            |
+| `AT+WIFISTACFG=<enabled>,<ssid>,<password>` | -                                         | `OK` \| `ERROR` |
+| `AT+WIFISTACFG=?`                           | *Command description*                     | `OK`            |
+
+| Parameter    | Access | Type   | Description                  |
+| ------------ | ------ | ------ | ---------------------------- |
+| `<enabled>`  | RW     | uint8  | Enabled/disable STA (0 or 1) |
+| `<ssid>`     | RW     | string | SSID (max length 32)         |
+| `<password>` | WO     | string | Password (max length 32)     |
+
+Example:
+```
+AT+WIFISTACFG?
++WIFISTACFG=1,"MirkoTik-E12345",""
+OK
+
+AT+WIFISTACFG=0
+OK
+
+AT+WIFISTACFG?
++WIFISTACFG=0,"MirkoTik-E12345",""
+OK
+
+AT+WIFISTACFG=1,"MirkoTik-E99999","topsecret"
+OK
+
+AT+WIFISTACFG?
++WIFISTACFG=1,"MirkoTik-E99999",""
+OK
+```
+
+> **Note** 
+> Calling WIFISTACFG=(0|1) only disable/enable STA, SSID and password will be not modified.
 
 ### AT+WIFIAPCFG
 

@@ -138,7 +138,7 @@ Restart ESP32-EVSE device.
 
 ### AT+UPTIME
 
-Print time since last boot, in senconds.
+Print time since last boot, in seconds.
 
 | Command       | Return Value          | Return Code |
 | ------------- | --------------------- | ----------- |
@@ -208,7 +208,7 @@ Print ESP32-EVSE firmware version.
 Example:
 ```
 AT+VER?
-+VER="2.0.0"
++VER="v2.0.0"
 OK
 ```
 
@@ -1009,41 +1009,39 @@ OK
 
 This command is used to read/write WiFi STA static IP configuration.
 
-| Command                                     | Return Value                              | Return Code     |
-| ------------------------------------------- | ----------------------------------------- | --------------- |
-| `AT+WIFISTACFG?`                            | `+WIFISTACFG=<enabled>,<ssid>,<password>` | `OK`            |
-| `AT+WIFISTACFG=<enabled>,<ssid>,<password>` | -                                         | `OK` \| `ERROR` |
-| `AT+WIFISTACFG=?`                           | *Command description*                     | `OK`            |
+| Command                                                | Return Value                                     | Return Code     |
+| ------------------------------------------------------ | ------------------------------------------------ | --------------- |
+| `AT+WIFISTASTATCFG?`                                   | `+WIFISTACFG=<enabled>,<ip>,<gateway>,<netmask>` | `OK`            |
+| `AT+WIFISTASTATCFG=<enabled>,<ip>,<gateway>,<netmask>` | -                                                | `OK` \| `ERROR` |
+| `AT+WIFISTASTATCFG=?`                                  | *Command description*                            | `OK`            |
 
-| Parameter    | Access | Type   | Description                  |
-| ------------ | ------ | ------ | ---------------------------- |
-| `<enabled>`  | RW     | uint8  | Enabled/disable STA (0 or 1) |
-| `<ssid>`     | RW     | string | SSID (max length 32)         |
-| `<password>` | WO     | string | Password (max length 32)     |
+| Parameter   | Access | Type   | Description                        |
+| ----------- | ------ | ------ | ---------------------------------- |
+| `<enabled>` | RW     | uint8  | Enabled/disable static IP (0 or 1) |
+| `<ip>`      | RW     | string | IP address (max length 32)         |
+| `<gateway>` | RW     | string | Gateway (max length 32)            |
+| `<netmask>` | RW     | string | Netmask (max length 32)            |
 
 Example:
 ```
-AT+WIFISTACFG?
-+WIFISTACFG=1,"MirkoTik-E12345",""
+OK
+AT+WIFISTASTATCFG?
++WIFISTASTATCFG=1,"192.168.88.100","192.168.88.1","255.255.255.0"
 OK
 
-AT+WIFISTACFG=0
+AT+WIFISTASTATCFG=0
 OK
 
-AT+WIFISTACFG?
-+WIFISTACFG=0,"MirkoTik-E12345",""
+AT+WIFISTASTATCFG?
++WIFISTASTATCFG=0,"192.168.88.100","192.168.88.1","255.255.255.0"
 OK
 
-AT+WIFISTACFG=1,"MirkoTik-E99999","topsecret"
-OK
-
-AT+WIFISTACFG?
-+WIFISTACFG=1,"MirkoTik-E99999",""
+AT+WIFISTASTATCFG=1,"192.168.88.101"
 OK
 ```
 
 > **Note** 
-> Calling WIFISTACFG=(0|1) only disable/enable STA, SSID and password will be not modified.
+> Calling WIFISTASTATCFG=(0|1) only disable/enable static IP, other parameters will be not modified. 
 
 ### AT+WIFIAPCFG
 
@@ -1200,7 +1198,7 @@ OK
 
 ### AT+WIFIAPMAC
 
-Scan WiFi for surrounding access points.
+Scan WiFi for surrounding acc esspoints.
 
 | Command         | Return Value                       | Return Code |
 | --------------- | ---------------------------------- | ----------- |
@@ -1219,6 +1217,54 @@ AT+WIFIAPSCAN
 +WIFIAPSCAN="Pretty fly for a WiFi",1,-69
 +WIFIAPSCAN="Winternet is Coming",1,-72
 +WIFIAPSCAN="The LAN Before Time",1,-75
+OK
+```
+
+### AT+HOSTNAME
+
+Read/write mDNS hostname.
+
+| Command                  | Return Value           | Return Code     |
+| ------------------------ | ---------------------- | --------------- |
+| `AT+HOSTNAME?`           | `+HOSTNAME=<hostname>` | `OK`            |
+| `AT+HOSTNAME=<hostname>` | -                      | `OK` \| `ERROR` |
+| `AT+HOSTNAME=?`          | *Command description*  | `OK`            |
+
+| Parameter    | Access | Type   | Description              |
+| ------------ | ------ | ------ | ------------------------ |
+| `<hostname>` | RO     | string | Hostname (max length 32) |
+
+Example:
+```
+AT+HOSTNAME?
++HOSTNAME="evse"
+OK
+
+AT+HOSTNAME="evse2"
+OK
+```
+
+### AT+INSTNAME
+
+Read/write mDNS instance name.
+
+| Command                       | Return Value                | Return Code     |
+| ----------------------------- | --------------------------- | --------------- |
+| `AT+INSTNAME?`                | `+INSTNAME=<instance_name>` | `OK`            |
+| `AT+INSTNAME=<instance_name>` | -                           | `OK` \| `ERROR` |
+| `AT+INSTNAME=?`               | *Command description*       | `OK`            |
+
+| Parameter         | Access | Type   | Description                   |
+| ----------------- | ------ | ------ | ----------------------------- |
+| `<instance_name>` | RO     | string | Instance name (max length 32) |
+
+Example:
+```
+AT+INSTNAME?
++INSTNAME="evse"
+OK
+
+AT+INSTNAME="evse2"
 OK
 ```
 

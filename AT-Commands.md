@@ -1005,15 +1005,15 @@ OK
 > **Note** 
 > Calling WIFISTACFG=(0|1) only disable/enable STA, SSID and password will be not modified.
 
-### AT+WIFISTASTATCFG
+### AT+WIFISTASTATIC
 
 This command is used to read/write WiFi STA static IP configuration.
 
 | Command                                                | Return Value                                     | Return Code     |
 | ------------------------------------------------------ | ------------------------------------------------ | --------------- |
-| `AT+WIFISTASTATCFG?`                                   | `+WIFISTACFG=<enabled>,<ip>,<gateway>,<netmask>` | `OK`            |
-| `AT+WIFISTASTATCFG=<enabled>,<ip>,<gateway>,<netmask>` | -                                                | `OK` \| `ERROR` |
-| `AT+WIFISTASTATCFG=?`                                  | *Command description*                            | `OK`            |
+| `AT+WIFISTASTATIC?`                                   | `+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>` | `OK`            |
+| `AT+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>` | -                                                | `OK` \| `ERROR` |
+| `AT+WIFISTASTATIC=?`                                  | *Command description*                            | `OK`            |
 
 | Parameter   | Access | Type   | Description                        |
 | ----------- | ------ | ------ | ---------------------------------- |
@@ -1025,23 +1025,23 @@ This command is used to read/write WiFi STA static IP configuration.
 Example:
 ```
 OK
-AT+WIFISTASTATCFG?
-+WIFISTASTATCFG=1,"192.168.88.100","192.168.88.1","255.255.255.0"
+AT+WIFISTASTATIC?
++WIFISTASTATIC=1,"192.168.88.100","192.168.88.1","255.255.255.0"
 OK
 
-AT+WIFISTASTATCFG=0
+AT+WIFISTASTATIC=0
 OK
 
-AT+WIFISTASTATCFG?
-+WIFISTASTATCFG=0,"192.168.88.100","192.168.88.1","255.255.255.0"
+AT+WIFISTASTATIC?
++WIFISTASTATIC=0,"192.168.88.100","192.168.88.1","255.255.255.0"
 OK
 
-AT+WIFISTASTATCFG=1,"192.168.88.101"
+AT+WIFISTASTATIC=1,"192.168.88.101"
 OK
 ```
 
 > **Note** 
-> Calling WIFISTASTATCFG=(0|1) only disable/enable static IP, other parameters will be not modified. 
+> Calling WIFISTASTATIC=(0|1) only disable/enable static IP, other parameters will be not modified. 
 
 ### AT+WIFIAPCFG
 

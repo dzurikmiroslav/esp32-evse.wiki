@@ -281,8 +281,8 @@ port:write("AT?")
 
 ## Complex example
 
-Here is example with two components, first handling stop button, second make integration to ThingsBoard cloud.
-For better code readability, each component is in its own script file, the main script `init.lua` imports them.
+Here is an example with two components, first one handles an emergency stop button, second one implements an integration to ThingsBoard cloud.
+For better code readability, each component is in its own script file, the main script `init.lua` imports them:
 
 File `/usr/lua/init.lua`:
 ```lua
@@ -290,11 +290,13 @@ component.register(require("stopbutton"))
 component.register(require("thingsboard"))
 ```
 
-Fili `/usr/lua/stopbutton.lua`:
+
+Emergency Stop in file `/usr/lua/stopbutton.lua`:
 ```lua
 local evse = require("evse")
 local aux = require("aux")
 local boardconfig = require("boardconfig")
+local stopped_by_button = false
 
 function contains(table, value)
     for _, v in ipairs(table) do
@@ -307,8 +309,8 @@ end
 
 return {
     id = "stopbutton",
-    name = "Stop button",
-    description = "Set charger not available when AUX input has targeted value",
+    name = "Emergency stop button",
+    description = "Set charger to not available when AUX input has targeted value",
     params = {
         aux = { type = "string", name = "Input name", default = "IN1" },
         activehigh = { type = "boolean", name = "Active high", default = true }
@@ -317,17 +319,27 @@ return {
         print("starting stopbutton...")
 
         if not contains(boardconfig.auxinputs, params.aux) then
-            error("unknow aux input")
+            error("unknown aux input")
         end
 
         return coroutine.create(function()
             while true do
                 local value = aux.read(params.aux)
+--                print("Input read: ".. tostring(value))
                 if (not params.activehigh) then
                     value = not value
                 end
-                if not value ~= evse.getavailable() then
-                    evse.setavailable(not value)
+                if not value ~= true then
+                    if not evse.getavailable() == false then
+                        evse.setavailable(false)
+                        stopped_by_button = true
+                    end
+                end
+                if not value ~= false then
+                    if stopped_by_button == true then
+                        evse.setavailable(true)
+                        stopped_by_button = false
+                    end
                 end
                 coroutine.yield(1000)
             end
@@ -335,8 +347,17 @@ return {
     end
 }
 ```
+This will comply with the following:
+- with the emergency button pressed, will turn off the Available switch on EVSE (connected between +12V and IN1)
+- it will force the Available switch off as long as the button is pressed down
+- after the emergency has been solved, the disengage of the button will turn back on the Available switch
+- usage of the the Available switch through the display or the web UI can be independent from the emergency button as long as it's not pressed (eg. can be used to make it "out of order" etc.)
+- if the Available switch was turned off through the display or the web UI, it's not possible to turn it back on by pressing and releasing the emergency button.
 
-File `/usr/lua/thingsboard.lua`:
+Use an NO mushroom button which locks itself in when pressed, rotate its head to disengage.
+
+
+ThingsBoard cloud connection in file `/usr/lua/thingsboard.lua`:
 ```lua
 local evse = require("evse")
 local energymeter = require("energymeter")

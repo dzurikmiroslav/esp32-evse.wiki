@@ -15,7 +15,7 @@ In addition to the standard Lua functionality, there is additional modules for c
 - [Mqtt module](#mqtt-module)
 - [Json module](#json-module)
 - [Serial module](#serial-module)
-- [Complex example](#complex-example)
+- [Complex example: Emergency Stop, ThingsBoard cloud](#complex-example)
 
 ## Component module
 

@@ -1,5 +1,7 @@
 ## Desciption
 
+[EasyEDA project](https://oshwlab.com/dzurik.miroslav/esp32s2-diy-evse)
+
 ![Pinout](https://github.com/dzurikmiroslav/esp32-evse/wiki/images/esp32s2da-terminals.png)
 
 The dimensions of the board are 150x122 mm, designed to fit into the UM122 enclosure.

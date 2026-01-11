@@ -749,7 +749,7 @@ ERROR
 
 ### AT+EMETERACVOLTAGE
 
-Read/write energy meter voltage setting, used for calcuation in DUMMY and CUR mode (use range 100V - 300V).
+Read/write energy meter voltage setting, used for calculation in DUMMY and CUR mode (use range 100V - 300V).
 
 | Command                        | Return Value                 | Return Code     |
 | ------------------------------ | ---------------------------- | --------------- |
@@ -902,7 +902,7 @@ AT+EMETERCONSUM=5
 ERROR
 ```
 > **Note** 
-> To reset total consumtion use value 0, other values will throw error.
+> To reset total consumption use value 0, other values will throw error.
 
 
 ### AT+EMETERVOLTAGE
@@ -1196,7 +1196,7 @@ AT+WIFIAPMAC?
 OK
 ```
 
-### AT+WIFIAPMAC
+### AT+WIFIAPSCAN
 
 Scan WiFi for surrounding acc esspoints.
 
@@ -1297,7 +1297,7 @@ OK
 ```
 
 > **Note** 
-> Remember which serial port you are using for AT commands. After changing the currenty used serial port, you will not be able to revert the changes from here.
+> Remember which serial port you are using for AT commands. After changing the currently used serial port, you will not be able to revert the changes from here.
 
 ## Board config
 

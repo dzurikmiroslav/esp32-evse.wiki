@@ -44,22 +44,22 @@ The dimensions of the board are 150x122 mm, designed to fit into the UM122 enclo
 | 12V    | 12V power supply                       |                                          |
 | A+     | RS-485 A+ pin                          | RS-485 bus with 120Ω terminator resistor |
 | B-     | RS-485 B- pin                          | RS-485 bus with 120Ω terminator resistor |
-| UART   | UART serial bus (with 5V power supply) |                                          |
+| UART   | UART serial bus (with 5V power supply) | RX and TX at 3.3V level directly on ESP  |
 | AR_RLY | Relay output for AC contactor          |                                          |
-| PE     | Protective Earth                       | Conetected to system ground              |
+| PE     | Protective Earth                       | Connected to system ground               |
 | N      | Neutral                                | Neutral conductor, power grid            |
-| L      | Line                                   | Phase, power grid                        |
-| L1     | L1 voltage input                       |                                          |
-| L2     | L2 voltage input                       |                                          |
-| L3     | L3 voltage input                       |                                          |
-| CT1    | L1 current transformer                 |                                          |
-| CT2    | L2 current transformer                 |                                          |
-| CT3    | L3 current transformer                 |                                          |
-| RCM    | Residual current monitor               | RCM14-01                                 |
+| L      | Line                                   | Phase input, for powering the board      |
+| L1     | Energy meter L1 voltage input          |                                          |
+| L2     | Energy meter L2 voltage input          |                                          |
+| L3     | Energy meter L3 voltage input          |                                          |
+| CT1    | Energy meter L1 current transformer    |                                          |
+| CT2    | Energy meter L2 current transformer    |                                          |
+| CT3    | Energy meter L3 current transformer    |                                          |
+| RCM    | Residual current monitor               | RCM14-01, RCM14-03                       |
 
 ## Connection examples
 
-L1 - L3 connection is for measuring charging voltage, they are optional.
+L1 - L3 connection is for measuring charging voltage, they are optional. Use 100mA fuse to connect them to the lines.
 
 CT1 - CT3 are current transformers for measuring charging current, they are optional. Can be used any which has ratio 2000/1 (for example: DL-CT08CL5 or SCT-013-000). 
 
@@ -85,7 +85,7 @@ Set `Max charging current` to the value of the circuit breaker that protects the
 
 Set `Max charging current` to the lower value of the circuit breaker that protects the EVSE or cable maximum current.
 
-## Wallbox build
+## Wallbox build example
 
 Placed in standard plastic electrical box (300x400x200mm). Based on connection with socket outlet with additional features:
 

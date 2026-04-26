@@ -57,3 +57,86 @@ Modbus RTU can be set in serial settings, any serial interface (UART, RS-485) ca
 | 421 | 1 | W | Restart (value 1 must be written) | uint16 |
 
 **Note** Register Address starting at zero, Register Number = Register Address + 1
+
+### Modpoll example
+
+[Modpoll](https://gavinying.github.io/modpoll/) is comandline tool for querying modbus device. I like the docker version because it run everywhere and doesn't downloading any other packages to system.
+
+Modpoll config `evse-modpoll.csv`:
+```csv
+device,esp32-evse,1,,
+poll,holding_register,100,12,BE_BE,
+ref,state,100,string2,r
+ref,error_bits,101,uint32,r
+ref,charging_enabled,103,uint16,rw
+ref,charging_available,104,uint16,rw
+ref,pending_authorization,105,uint16,r
+ref,charging_current,106,uint16,rw,A,0.1
+ref,consumtion_limit,107,uint32,rw,Wh
+ref,charging_time_limit,109,uint32,rw,s
+ref,under_power_limit,111,uint16,rw,W
+ref,authorize,112,uint16,w
+poll,holding_register,200,19,BE_BE,
+ref,charging_power,200,uint16,r,W
+ref,session_time,201,uint32,r,s
+ref,charging_time,203,uint32,r,s
+ref,consumption,205,uint32,r,Wh
+ref,l1_voltage,207,uint32,r,V,0.001
+ref,l2_voltage,209,uint32,r,V,0.001
+ref,l3_voltage,211,uint32,r,V,0.001
+ref,l1_current,213,uint32,r,A,0.001
+ref,l2_current,215,uint32,r,A,0.001
+ref,l3_current,217,uint32,r,A,0.001
+poll,holding_register,400,13,BE_BE,
+ref,uptime,400,uint32,r,s
+ref,low_temperature,402,int16,r,dg.C
+ref,hight_temperature,403,int16,r,dg.C
+ref,temperature_sensor_count,404,uint16,r
+ref,app_versiov,405,string16,r
+ref,reboot,421,uint16,w
+```
+
+Run with docker (set corret serial device `/dev/ttyX` and baud rate):
+```sh
+docker run --rm \
+	--volume ./evse-modpoll.csv:/app/evse-modpoll.csv \
+	--device /dev/ttyUSB1 \
+	topmaker/modpoll \
+	modpoll \
+	--serial /dev/ttyUSB1 \
+	--serial-baud 115200 \
+	--config /app/evse-modpoll.csv
+```
+
+Output should looks like this:
+```
+Device: esp32-evse
++--------------------------+------------------+------+
+| Reference                |            Value | Unit |
++--------------------------+------------------+------+
+| state                    |                A |      |
+| error_bits               |                0 |      |
+| charging_enabled         |                1 |      |
+| charging_available       |                1 |      |
+| pending_authorization    |                0 |      |
+| charging_current         |             32.0 | A    |
+| consumtion_limit         |                0 | Wh   |
+| charging_time_limit      |                0 | s    |
+| under_power_limit        |                0 | W    |
+| charging_power           |                0 | W    |
+| session_time             |                0 | s    |
+| charging_time            |                0 | s    |
+| consumption              |                0 | Wh   |
+| l1_voltage               |              0.0 | V    |
+| l2_voltage               |              0.0 | V    |
+| l3_voltage               |              0.0 | V    |
+| l1_current               |              0.0 | A    |
+| l2_current               |              0.0 | A    |
+| l3_current               |              0.0 | A    |
+| uptime                   |             1257 | s    |
+| low_temperature          |             24.3 | dg.C |
+| hight_temperature        |             24.3 | dg.C |
+| temperature_sensor_count |                1 |      |
+| app_versiov              | v2.1.1-35-g0fd68 |      |
++--------------------------+------------------+------+
+```

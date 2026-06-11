@@ -285,6 +285,30 @@ OK
 > **Note** 
 > In the example above: first reading has 2 temperature sensors; second reading has 1 temperature sensor; last reading has no temperature sensor.
 
+### AT+TZ
+
+Read/write timezone name.
+
+| Command            | Return Value          | Return Code |
+| ------------------ | --------------------- | ----------- |
+| `AT+TZ?`           | `+TZ=<timezone>`      | `OK`        |
+| `AT+TZ=<timezone>` | -                     | `OK`        |
+| `AT+TZ=?`          | *Command description* | `OK`        |
+
+| Parameter    | Access | Type   | Description                   |
+| ------------ | ------ | ------ | ----------------------------- |
+| `<timezone>` | RW     | string | Timezone name (max length 32) |
+
+Example:
+```
+AT+TZ?
++TZ="Etc/UTC"
+OK
+
+AT+TZ="Europe/Prague"
+OK
+```
+
 ### AT+TIME
 
 Read/write epoch Unix timestamp (write to set the system time manually).
@@ -1082,11 +1106,11 @@ OK
 
 This command is used to read/write WiFi STA static IP configuration.
 
-| Command                                                | Return Value                                     | Return Code     |
-| ------------------------------------------------------ | ------------------------------------------------ | --------------- |
+| Command                                               | Return Value                                        | Return Code     |
+| ----------------------------------------------------- | --------------------------------------------------- | --------------- |
 | `AT+WIFISTASTATIC?`                                   | `+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>` | `OK`            |
-| `AT+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>` | -                                                | `OK` \| `ERROR` |
-| `AT+WIFISTASTATIC=?`                                  | *Command description*                            | `OK`            |
+| `AT+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>` | -                                                   | `OK` \| `ERROR` |
+| `AT+WIFISTASTATIC=?`                                  | *Command description*                               | `OK`            |
 
 | Parameter   | Access | Type   | Description                        |
 | ----------- | ------ | ------ | ---------------------------------- |

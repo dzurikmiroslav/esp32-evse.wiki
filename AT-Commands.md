@@ -289,11 +289,11 @@ OK
 
 Read/write timezone name.
 
-| Command            | Return Value          | Return Code |
-| ------------------ | --------------------- | ----------- |
-| `AT+TZ?`           | `+TZ=<timezone>`      | `OK`        |
-| `AT+TZ=<timezone>` | -                     | `OK`        |
-| `AT+TZ=?`          | *Command description* | `OK`        |
+| Command            | Return Value          | Return Code     |
+| ------------------ | --------------------- | --------------- |
+| `AT+TZ?`           | `+TZ=<timezone>`      | `OK`            |
+| `AT+TZ=<timezone>` | -                     | `OK` \| `ERROR` |
+| `AT+TZ=?`          | *Command description* | `OK`            |
 
 | Parameter    | Access | Type   | Description                   |
 | ------------ | ------ | ------ | ----------------------------- |
@@ -306,6 +306,26 @@ AT+TZ?
 OK
 
 AT+TZ="Europe/Prague"
+OK
+```
+
+### AT+TZRULE
+
+Read Posix timezone string.
+
+| Command       | Return Value              | Return Code |
+| ------------- | ------------------------- | ----------- |
+| `AT+TZRULE?`  | `+TZRULE=<timezone_rule>` | `OK`        |
+| `AT+TZRULE=?` | *Command description*     | `OK`        |
+
+| Parameter         | Access | Type   | Description                           |
+| ----------------- | ------ | ------ | ------------------------------------- |
+| `<timezone_rule>` | RO     | string | Posix timezone string (max length 32) |
+
+Example:
+```
+AT+TZRULE?
++TZRULE="CET-1CEST,M3.5.0,M10.5.0/3"
 OK
 ```
 
@@ -1106,11 +1126,11 @@ OK
 
 This command is used to read/write WiFi STA static IP configuration.
 
-| Command                                               | Return Value                                        | Return Code     |
-| ----------------------------------------------------- | --------------------------------------------------- | --------------- |
-| `AT+WIFISTASTATIC?`                                   | `+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>` | `OK`            |
-| `AT+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>` | -                                                   | `OK` \| `ERROR` |
-| `AT+WIFISTASTATIC=?`                                  | *Command description*                               | `OK`            |
+| Command                                                    | Return Value                                              | Return Code     |
+| ---------------------------------------------------------- | --------------------------------------------------------- | --------------- |
+| `AT+WIFISTASTATIC?`                                        | `+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask>,<dns>` | `OK`            |
+| `AT+WIFISTASTATIC=<enabled>,<ip>,<gateway>,<netmask><dns>` | -                                                         | `OK` \| `ERROR` |
+| `AT+WIFISTASTATIC=?`                                       | *Command description*                                     | `OK`            |
 
 | Parameter   | Access | Type   | Description                        |
 | ----------- | ------ | ------ | ---------------------------------- |
@@ -1118,19 +1138,20 @@ This command is used to read/write WiFi STA static IP configuration.
 | `<ip>`      | RW     | string | IP address (max length 32)         |
 | `<gateway>` | RW     | string | Gateway (max length 32)            |
 | `<netmask>` | RW     | string | Netmask (max length 32)            |
+| `<dns>`     | RW     | string | DNS server (max length 32)         |
 
 Example:
 ```
 OK
 AT+WIFISTASTATIC?
-+WIFISTASTATIC=1,"192.168.88.100","192.168.88.1","255.255.255.0"
++WIFISTASTATIC=1,"192.168.88.100","192.168.88.1","255.255.255.0","192.168.88.1"
 OK
 
 AT+WIFISTASTATIC=0
 OK
 
 AT+WIFISTASTATIC?
-+WIFISTASTATIC=0,"192.168.88.100","192.168.88.1","255.255.255.0"
++WIFISTASTATIC=0,"192.168.88.100","192.168.88.1","255.255.255.0","192.168.88.1"
 OK
 
 AT+WIFISTASTATIC=1,"192.168.88.101"
